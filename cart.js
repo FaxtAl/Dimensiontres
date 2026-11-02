@@ -152,10 +152,11 @@ function dtEsDeProveedor(item) {
 function dtFiltrarProductosVisibles(lista) {
   lista = (lista || []).filter(Boolean);
 
-  // 1) Fuera lo que no tiene stock, menos las PlayStation.
+  // 1) Fuera lo que no tiene stock (en 0 o sin dato), menos las PlayStation.
   var conStock = lista.filter(function(item) {
     if (dtEsPlayStation(item)) return true;
-    return getProductStockState(item).status !== 'out';
+    var estado = getProductStockState(item).status;
+    return estado === 'available' || estado === 'low';
   });
 
   // 2) Lo que tenemos en el local con stock tapa al mismo producto de Invid.
@@ -421,7 +422,7 @@ function updateCartBadge() {
     if (!badge) {
       badge = document.createElement('span');
       badge.className = 'dt-badge';
-      badge.style.cssText = 'position:absolute;top:-8px;right:-8px;background:#b90afc;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none;z-index:10;transition:transform .2s cubic-bezier(.34,1.56,.64,1)';
+      badge.style.cssText = 'position:absolute;top:-8px;right:-8px;background:#5b6cff;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none;z-index:10;transition:transform .2s cubic-bezier(.34,1.56,.64,1)';
       btn.appendChild(badge);
     }
     badge.textContent = count > 99 ? '99+' : count;
@@ -438,7 +439,7 @@ function flyToCart(sourceEl, imgSrc) {
   if (!dest) return;
   const s = sourceEl.getBoundingClientRect(), d = dest.getBoundingClientRect();
   const ghost = document.createElement('div');
-  ghost.style.cssText = `position:fixed;width:52px;height:52px;overflow:hidden;background:#ffffff;border:1px solid rgba(143,245,255,.3);box-shadow:0 0 18px rgba(143,245,255,.2);z-index:9999;pointer-events:none;display:flex;align-items:center;justify-content:center;left:${s.left+s.width/2-26}px;top:${s.top+s.height/2-26}px;border-radius:10px`;
+  ghost.style.cssText = `position:fixed;width:52px;height:52px;overflow:hidden;background:#ffffff;border:1px solid rgba(77,163,255,.3);box-shadow:0 0 18px rgba(77,163,255,.2);z-index:9999;pointer-events:none;display:flex;align-items:center;justify-content:center;left:${s.left+s.width/2-26}px;top:${s.top+s.height/2-26}px;border-radius:10px`;
   if (imgSrc) { const img = document.createElement('img'); img.src = imgSrc; img.style.cssText='width:84%;height:84%;object-fit:contain'; ghost.appendChild(img); }
   document.body.appendChild(ghost);
   requestAnimationFrame(() => {
@@ -464,11 +465,11 @@ function cartToast(name) {
   let wrap = document.getElementById('dt-toast-wrap');
   if (!wrap) { wrap = document.createElement('div'); wrap.id='dt-toast-wrap'; wrap.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none'; document.body.appendChild(wrap); }
   const t = document.createElement('div');
-  t.style.cssText = 'background:#1a1919;border-left:2px solid #8ff5ff;border:1px solid rgba(143,245,255,.2);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:11px 18px;display:flex;align-items:center;gap:8px;max-width:min(90vw,420px);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s';
+  t.style.cssText = 'background:#1a1919;border-left:2px solid #4da3ff;border:1px solid rgba(77,163,255,.2);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:11px 18px;display:flex;align-items:center;gap:8px;max-width:min(90vw,420px);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s';
   
   // Crear elementos seguros en lugar de innerHTML
   const iconSpan = document.createElement('span');
-  iconSpan.style.cssText = "color:#8ff5ff;font-family:'Material Symbols Outlined';font-size:15px;vertical-align:middle";
+  iconSpan.style.cssText = "color:#4da3ff;font-family:'Material Symbols Outlined';font-size:15px;vertical-align:middle";
   iconSpan.textContent = 'check_circle';
   
   // El nombre del producto puede ser larguisimo ("PROCESADOR INTEL CORE
@@ -507,10 +508,10 @@ function cartToastMessage(message, tone) {
     document.body.appendChild(wrap);
   }
 
-  const color = tone === 'error' ? '#ff716c' : '#8ff5ff';
+  const color = tone === 'error' ? '#ff716c' : '#4da3ff';
   const icon = tone === 'error' ? 'error' : 'info';
   const t = document.createElement('div');
-  t.style.cssText = 'background:#1a1919;border-left:2px solid ' + color + ';border:1px solid rgba(143,245,255,.2);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:11px 18px;display:flex;align-items:center;gap:8px;max-width:min(92vw,560px);white-space:normal;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s';
+  t.style.cssText = 'background:#1a1919;border-left:2px solid ' + color + ';border:1px solid rgba(77,163,255,.2);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:11px 18px;display:flex;align-items:center;gap:8px;max-width:min(92vw,560px);white-space:normal;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s';
 
   const iconSpan = document.createElement('span');
   iconSpan.style.cssText = "color:" + color + ";font-family:'Material Symbols Outlined';font-size:15px;vertical-align:middle";
@@ -633,8 +634,8 @@ function addToCartUI(btn, product) {
   btn.appendChild(checkSpan);
   btn.appendChild(textSpan);
   
-  btn.style.background = 'rgba(143,245,255,.1)';
-  btn.style.color = '#8ff5ff';
+  btn.style.background = 'rgba(77,163,255,.1)';
+  btn.style.color = '#4da3ff';
   setTimeout(() => { btn.innerHTML=orig; btn.style.background=''; btn.style.color=''; btn.disabled=false; }, 1800);
   cartToast(product.name);
 }

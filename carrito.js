@@ -7,26 +7,90 @@
 // Los precios de Access ya incluyen IVA: el carrito no suma impuestos.
 var TAX         = 0;
 var mercadoPagoInstallments = 12;
-var TRANSFER_PAYMENT = {
-  alias: 'dimension3',
-  holder: 'Carlos Priarollo',
-  email: 'carlos_p4525@hotmail.com'
+
+// Cupones de descuento. El servidor (api/order-create.php) recibe el código
+// en promo_code y es quien debe validarlo y aplicarlo al total real del pedido.
+var CUPONES = {
+  PRIMERACOMPRA: { porcentaje: 5, descripcion: '5% de descuento en tu primera compra' }
 };
+var CUPON_STORAGE_KEY = 'dt_cupon_carrito';
+var cuponAplicado = leerCuponGuardado();
+
+// Se guarda en sessionStorage para no perderlo al ir a iniciar sesión y volver.
+function leerCuponGuardado() {
+  try {
+    var code = sessionStorage.getItem(CUPON_STORAGE_KEY) || '';
+    return CUPONES[code] ? code : '';
+  } catch (error) {
+    return '';
+  }
+}
+
+function guardarCupon(code) {
+  try {
+    if (code) sessionStorage.setItem(CUPON_STORAGE_KEY, code);
+    else sessionStorage.removeItem(CUPON_STORAGE_KEY);
+  } catch (error) {}
+}
 
 function applyCartCoupon(event) {
   if (event) event.preventDefault();
   var input = document.getElementById('coupon-code');
   var status = document.getElementById('coupon-status');
   if (!input || !status) return;
-  var code = String(input.value || '').trim().toUpperCase();
+  var code = String(input.value || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!code) {
     status.className = 'is-error';
     status.textContent = 'Ingresá un código de cupón.';
     input.focus();
     return;
   }
-  status.className = 'is-error';
-  status.textContent = 'Ese cupón no es válido o ya venció.';
+  if (!CUPONES[code]) {
+    status.className = 'is-error';
+    status.textContent = 'Ese cupón no es válido o ya venció.';
+    return;
+  }
+  cuponAplicado = code;
+  guardarCupon(code);
+  updateTotals();
+}
+
+function removeCartCoupon() {
+  cuponAplicado = '';
+  guardarCupon('');
+  var input = document.getElementById('coupon-code');
+  if (input) input.value = '';
+  updateTotals();
+  if (input) input.focus();
+}
+
+// Muestra el estado del cupón en el formulario según cuponAplicado.
+function updateCouponUI() {
+  var input = document.getElementById('coupon-code');
+  var status = document.getElementById('coupon-status');
+  var remove = document.getElementById('coupon-remove');
+  if (!status) return;
+  if (!cuponAplicado) {
+    if (status.className === 'is-success') {
+      status.className = '';
+      status.textContent = '';
+    }
+    if (remove) remove.hidden = true;
+    return;
+  }
+  if (input) input.value = cuponAplicado;
+  status.className = 'is-success';
+  status.textContent = 'Cupón ' + cuponAplicado + ' aplicado: ' + CUPONES[cuponAplicado].descripcion + '.';
+  if (remove) remove.hidden = false;
+}
+
+// Líneas del cupón para los mensajes de WhatsApp.
+function couponMessageLines(totals) {
+  if (!totals || !totals.descuento) return [];
+  return [
+    'Subtotal: ' + formatMoney(totals.subtotal),
+    'Cupón ' + totals.cupon + ' (-' + totals.porcentajeDescuento + '%): -' + formatMoney(totals.descuento)
+  ];
 }
 
 function selectMercadoPagoInstallments() {
@@ -37,63 +101,8 @@ function selectMercadoPagoInstallments() {
 
 function updatePaymentMethodAmounts(totals) {
   var totalText = formatMoney(totals && totals.total ? totals.total : 0);
-  var transferPrice = document.getElementById('transfer-selected-price');
   var mercadoPagoPrice = document.getElementById('mp-selected-price');
-  var transferDetail = document.getElementById('transfer-total-detail');
-  if (transferPrice) transferPrice.textContent = totalText;
   if (mercadoPagoPrice) mercadoPagoPrice.textContent = totalText;
-  if (transferDetail) transferDetail.textContent = totalText;
-}
-
-function fallbackCopy(text) {
-  var input = document.createElement('textarea');
-  input.value = text;
-  input.setAttribute('readonly', 'readonly');
-  input.style.position = 'fixed';
-  input.style.left = '-9999px';
-  document.body.appendChild(input);
-  input.select();
-  try { document.execCommand('copy'); } catch (error) {}
-  document.body.removeChild(input);
-}
-
-function copyTransferAlias(button) {
-  var alias = TRANSFER_PAYMENT.alias;
-  function done() {
-    var texto = button && button.querySelector('.transfer-alias-texto');
-    if (!texto) { alert('Alias copiado: ' + alias); return; }
-    button.classList.add('is-copied');
-    texto.textContent = '¡Copiado!';
-    clearTimeout(button._copiadoTimer);
-    button._copiadoTimer = setTimeout(function() {
-      button.classList.remove('is-copied');
-      texto.textContent = 'Copiar';
-    }, 2000);
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(alias).then(done).catch(function() {
-      fallbackCopy(alias);
-      done();
-    });
-    return;
-  }
-  fallbackCopy(alias);
-  done();
-}
-
-// Los datos de transferencia se muestran al elegir ese medio de pago.
-function focusTransferPanel() {
-  var panel = document.querySelector('.transfer-panel');
-  if (!panel) return;
-
-  panel.classList.add('is-open');
-
-  var boton = document.querySelector('.payment-method.is-active');
-  if (boton) boton.setAttribute('aria-expanded', 'true');
-
-  if (panel.scrollIntoView) {
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
 }
 
 function formatMoney(value) {
@@ -107,12 +116,18 @@ function formatMoney(value) {
 
 function calculateCartTotals() {
   var sub = CartStore.getSubtotal();
+  var cupon = CUPONES[cuponAplicado];
+  var porcentaje = cupon ? cupon.porcentaje : 0;
+  var descuento = Math.round(sub * porcentaje / 100);
 
   return {
     subtotal: sub,
     base: sub,
     iva: 0,
-    total: sub
+    cupon: cupon ? cuponAplicado : '',
+    porcentajeDescuento: porcentaje,
+    descuento: descuento,
+    total: sub - descuento
   };
 }
 
@@ -518,6 +533,13 @@ function updateTotals() {
   updateDelayNote();
 
   if (elSub)   elSub.textContent   = formatMoney(totals.subtotal);
+  var elDiscountLine = document.getElementById('sum-descuento-linea');
+  var elDiscount = document.getElementById('sum-descuento');
+  var elDiscountLabel = document.getElementById('sum-descuento-label');
+  if (elDiscountLine) elDiscountLine.hidden = !totals.descuento;
+  if (elDiscount) elDiscount.textContent = '-' + formatMoney(totals.descuento);
+  if (elDiscountLabel) elDiscountLabel.textContent = 'Descuento (' + totals.porcentajeDescuento + '%)';
+  updateCouponUI();
   if (elTotal) {
     elTotal.textContent = formatMoney(totals.total);
     elTotal.classList.remove('total-flash');
@@ -600,13 +622,14 @@ function checkoutWhatsApp() {
   var items = CartStore.getAll();
   if (!items.length) return;
 
-  var total = CartStore.getSubtotal();
+  var totals = calculateCartTotals();
 
   var lines = items.map(function(i) {
     return '• ' + i.name + ' x' + i.qty + ' — ' + formatMoney(i.price * i.qty);
   });
   lines.push('');
-  lines.push('*TOTAL: ' + formatMoney(total) + '*');
+  lines = lines.concat(couponMessageLines(totals));
+  lines.push('*TOTAL: ' + formatMoney(totals.total) + '*');
 
   var text = '¡Hola! Quiero hacer un pedido en DimensionTres:\n\n' + lines.join('\n');
   var phone = CONFIG.CONTACT_PHONE || '5493534019085';
@@ -664,6 +687,7 @@ async function createSavedOrder(method, notes) {
       total: totals.total
     },
     method: method || 'whatsapp',
+    promoCode: totals.cupon,
     notes: notes || 'Pedido creado desde carrito web.'
   });
 
@@ -748,61 +772,10 @@ async function checkoutSavedOrder(button, method) {
 
   lines.push('');
   if (orderRef) lines.push('Pedido: ' + orderRef);
+  lines = lines.concat(couponMessageLines(totals));
   lines.push('*TOTAL: ' + formatMoney(totals.total) + '*');
 
   var text = 'Hola! Quiero hacer un pedido en DimensionTres:\n\n' + lines.join('\n');
-  var phone = CONFIG.CONTACT_PHONE || '5493534019085';
-  localStorage.setItem('dt_last_order_reference', orderRef || '');
-  window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
-}
-
-// Transferencia: guarda el pedido y abre WhatsApp para enviar el comprobante.
-async function checkoutBankTransfer(button) {
-  var originalHtml = setCheckoutButtonLoading(button, 'Guardando transferencia...');
-
-  var result = await createSavedOrder(
-    'transferencia',
-    'Pedido creado desde carrito web para transferencia bancaria. Alias: ' + TRANSFER_PAYMENT.alias + '.'
-  );
-  restoreCheckoutButton(button, originalHtml);
-
-  if (!result || result.cancelled) return;
-  if (result.error || !result.saved) {
-    if (isPaymentSessionExpiredError(result.error)) {
-      await resetCheckoutSessionAndRedirect('Inicia sesion para guardar el pedido y comprar.');
-      return;
-    }
-    alert((result.error && result.error.message) || 'No se pudo guardar el pedido.');
-    return;
-  }
-
-  var saved = result.saved;
-  if (saved.error) {
-    alert(saved.error.message || 'No se pudo guardar el pedido.');
-    return;
-  }
-
-  notifyStoreOrder(saved, 'created');
-
-  var items = result.items;
-  var totals = result.totals;
-  var orderRef = saved.order && saved.order.external_reference ? saved.order.external_reference : '';
-  var lines = items.map(function(i) {
-    return '- ' + i.name + ' x' + i.qty + ' - ' + formatMoney(i.price * i.qty);
-  });
-
-  lines.push('');
-  if (orderRef) lines.push('Pedido: ' + orderRef);
-  lines.push('Pago: Transferencia bancaria');
-  lines.push('Transferir a:');
-  lines.push('Alias: ' + TRANSFER_PAYMENT.alias);
-  lines.push('Titular: ' + TRANSFER_PAYMENT.holder);
-  lines.push('Email: ' + TRANSFER_PAYMENT.email);
-  lines.push('*Total a transferir: ' + formatMoney(totals.total) + '*');
-  lines.push('');
-  lines.push('Te paso el comprobante por acá 👇');
-
-  var text = 'Hola! Hice este pedido por transferencia en DimensionTres:\n\n' + lines.join('\n');
   var phone = CONFIG.CONTACT_PHONE || '5493534019085';
   localStorage.setItem('dt_last_order_reference', orderRef || '');
   window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
@@ -880,6 +853,7 @@ async function checkoutMercadoPago(button) {
     restoreCheckoutButton(button, originalHtml);
   }
 }
+
 
 /* Inicio */
 window.addEventListener('storage', function(e) { if (e.key === 'dt_cart_v1') render(); });

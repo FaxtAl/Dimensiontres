@@ -24,8 +24,8 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
-<link rel="stylesheet" href="shared.css?v=paneles-livianos-20261016">
-<link rel="stylesheet" href="cookie-notice.css?v=vidrio-20260923">
+<link rel="stylesheet" href="shared.css?v=ps-20261102a">
+<link rel="stylesheet" href="cookie-notice.css?v=ps-20261102a">
 <style>
 body::after {
   content:'';position:fixed;inset:0;
@@ -47,17 +47,17 @@ body::after {
 .main-img-wrap:hover .main-icon { transform:scale(1.08); }
 .main-icon { transition:transform .7s cubic-bezier(.25,.46,.45,.94); display:flex;align-items:center;justify-content:center;width:100%;height:100%; }
 
-.spec-chip { background:#131313;border-left:2px solid #00deec;padding:.75rem 1rem;border-radius:8px; }
+.spec-chip { background:#131313;border-left:2px solid #0a64c8;padding:.75rem 1rem;border-radius:8px; }
 
 .btn-primary {
-  background:linear-gradient(135deg,#8ff5ff 0%,#00eefc 100%);color:#003f43;
+  background:linear-gradient(135deg,#1f86f0 0%,#0060c0 100%);color:#ffffff;
   font-family:'Space Grotesk',sans-serif;font-weight:900;text-transform:uppercase;
   letter-spacing:.12em;font-size:.8rem;border:none;cursor:pointer;
   transition:filter .2s,transform .2s,box-shadow .2s;
-  box-shadow:0 0 20px rgba(0,240,255,.15);border-radius:8px;
+  box-shadow:0 0 20px rgba(26,133,255,.15);border-radius:8px;
 
 }
-.btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 0 32px rgba(0,240,255,.3); }
+.btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 0 32px rgba(26,133,255,.3); }
 .btn-primary:active { transform:scale(.98); }
 .btn-primary:disabled {
   background:#252525;color:#777;cursor:not-allowed;box-shadow:none;filter:none;
@@ -71,7 +71,7 @@ body::after {
   border:1px solid rgba(72,72,71,.3);cursor:pointer;
   transition:color .2s,border-color .2s,background .2s;border-radius:8px;
 }
-.btn-secondary:hover { color:#fff;border-color:rgba(143,245,255,.3);background:#262626; }
+.btn-secondary:hover { color:#fff;border-color:rgba(77,163,255,.3);background:#262626; }
 
 .qty-btn {
   width:36px;height:36px;background:#131313;border:1px solid rgba(72,72,71,.3);
@@ -79,7 +79,7 @@ body::after {
   cursor:pointer;transition:color .2s,border-color .2s,background .2s;border-radius:0;
   font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;user-select:none;border-radius:8px;
 }
-.qty-btn:hover { color:#8ff5ff;border-color:rgba(143,245,255,.4);background:rgba(143,245,255,.05); }
+.qty-btn:hover { color:#4da3ff;border-color:rgba(77,163,255,.4);background:rgba(77,163,255,.05); }
 .qty-btn:disabled {
   color:#555;border-color:rgba(72,72,71,.18);background:#101010;cursor:not-allowed;
 }
@@ -87,19 +87,19 @@ body::after {
   color:#555;border-color:rgba(72,72,71,.18);background:#101010;
 }
 
-.badge-new { background:#b90afc;color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px; }
-.badge-hot { background:rgba(38,38,38,.85);backdrop-filter:blur(8px);border:1px solid rgba(72,72,71,.3);color:#8ff5ff;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px; }
+.badge-new { background:#5b6cff;color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px; }
+.badge-hot { background:rgba(38,38,38,.85);backdrop-filter:blur(8px);border:1px solid rgba(72,72,71,.3);color:#4da3ff;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px; }
 
 .price-tag {
   font-family:'Space Grotesk',sans-serif;font-weight:900;color:#fff;
   font-size:clamp(2rem,3.2vw,2.8rem);line-height:.95;
-  text-shadow:0 0 24px rgba(143,245,255,.08);
+  text-shadow:0 0 24px rgba(77,163,255,.08);
 }
 
 .mobile-sticky-cta {
   position:fixed;bottom:0;left:0;right:0;z-index:100;
   background:rgba(14,14,14,.95);backdrop-filter:blur(20px);
-  border-top:1px solid rgba(0,240,255,.1);padding:12px 16px;display:flex;align-items:center;gap:10px;
+  border-top:1px solid rgba(26,133,255,.1);padding:12px 16px;display:flex;align-items:center;gap:10px;
 }
 .mobile-sticky-price {
   min-width:0;min-height:48px;display:flex;align-items:center;
@@ -113,7 +113,7 @@ body::after {
   background:#1a1919;border:1px solid rgba(72,72,71,.15);cursor:pointer;
   transition:border-color .3s,transform .3s,box-shadow .3s;overflow:hidden;border-radius:2px;
 }
-.acc-card:hover { border-color:rgba(143,245,255,.2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,240,255,.06); }
+.acc-card:hover { border-color:rgba(77,163,255,.2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(26,133,255,.06); }
 .acc-card:hover .acc-img { transform:scale(1.07); }
 .acc-img { transition:transform .5s cubic-bezier(.25,.46,.45,.94);width:100%;height:100%;object-fit:cover; }
 
@@ -139,7 +139,7 @@ body::after {
 }
 .related-products-grid .acc-card:hover {
   transform:none;box-shadow:none;
-  border-color:rgba(143,245,255,.35);background:#161616;
+  border-color:rgba(77,163,255,.35);background:#161616;
 }
 .related-products-grid .acc-card:hover .acc-img { transform:scale(1.03); }
 .related-card-media {
@@ -156,7 +156,7 @@ body::after {
   background:linear-gradient(135deg,#0f0f0f,#1b1b1b);
 }
 .related-card-placeholder .material-symbols-outlined {
-  font-size:52px;color:rgba(143,245,255,0.13);
+  font-size:52px;color:rgba(77,163,255,0.13);
   font-variation-settings:'FILL' 0,'wght' 100;
 }
 .related-card-availability {
@@ -167,7 +167,7 @@ body::after {
   white-space:nowrap;color:#e7e5e4;
 }
 .related-card-availability::before {
-  content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#8ff5ff;
+  content:"";flex:none;width:7px;height:7px;border-radius:50%;background: #1473e6;
 }
 .related-card-availability.is-local::before { background:#4cd964; }
 .related-card-availability.is-provider::before { background:#ffc600; }
@@ -195,7 +195,7 @@ body::after {
 .related-card-available { font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;color:#9ff0b3; }
 .related-card-add {
   flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
-  padding:0;border:0;border-radius:2px;background:#8ff5ff;color:#003f43;font-size:20px;
+  padding:0;border:0;border-radius:2px;background: #1473e6;color:#ffffff;font-size:20px;
   cursor:pointer;transition:background-color .18s;
 }
 .related-card-add:hover { background:#ffffff; }
@@ -203,7 +203,7 @@ body::after {
   background:rgba(76,217,100,.08);border:1px solid rgba(76,217,100,.34);color:#9ff0b3;
 }
 .related-card-add.is-consult:hover { background:rgba(76,217,100,.14);color:#d6ffe0; }
-.related-card-add:focus-visible { outline:2px solid #8ff5ff;outline-offset:2px; }
+.related-card-add:focus-visible { outline:2px solid #4da3ff;outline-offset:2px; }
 .related-card-add:disabled {
   color:#686868;cursor:not-allowed;opacity:.65;
 }
@@ -248,7 +248,7 @@ body::after {
 }
 .product-icon-wrap::before {
   content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at center, rgba(143,245,255,0.06) 0%, transparent 70%);
+  background:radial-gradient(ellipse at center, rgba(77,163,255,0.06) 0%, transparent 70%);
 }
 .product-icon-wrap.has-product-image {
   background:transparent;
@@ -257,7 +257,7 @@ body::after {
   display:none;
 }
 .product-big-icon {
-  font-size:128px;color:rgba(143,245,255,0.16);transition:transform .7s cubic-bezier(.25,.46,.45,.94);
+  font-size:128px;color:rgba(77,163,255,0.16);transition:transform .7s cubic-bezier(.25,.46,.45,.94);
   position:relative;z-index:1;
 }
 .main-img-wrap:hover .product-big-icon { transform:scale(1.07); }
@@ -280,7 +280,7 @@ body::after {
 }
 .main-img-wrap:hover .product-image-stage {
   transform:scale(1.018);filter:saturate(1.04) contrast(1.03);
-  box-shadow:0 26px 70px rgba(0,0,0,.4), 0 0 0 1px rgba(0,222,236,.14) inset;
+  box-shadow:0 26px 70px rgba(0,0,0,.4), 0 0 0 1px rgba(10,100,200,.14) inset;
 }
 @media (max-width: 768px) {
   .product-image-stage { width:90%;height:82%; }
@@ -292,8 +292,8 @@ body::after {
   position:absolute;top:12px;right:12px;z-index:20;
   width:40px;height:40px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#8ff5ff,#00c2d1);
-  color:#0a1a1c;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#4da3ff,#00c2d1);
+  color: #ffffff;border:none;cursor:pointer;
   box-shadow:0 6px 18px rgba(0,0,0,.35);
   transition:transform .2s ease, opacity .2s ease;
 }
@@ -310,7 +310,7 @@ body::after {
 /* Entrega y retiro */
 .prod-delivery-box {
   border:1px solid rgba(255,255,255,.07);
-  border-left:3px solid #8ff5ff;
+  border-left:3px solid #4da3ff;
   background:#131313;
   padding:.85rem 1rem;
 }
@@ -320,7 +320,7 @@ body::after {
   display:flex;align-items:center;gap:8px;margin:0 0 .35rem;
   font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:800;color:#fff;
 }
-.prod-delivery-title .material-symbols-outlined { font-size:18px;color:#8ff5ff; }
+.prod-delivery-title .material-symbols-outlined { font-size:18px;color:#4da3ff; }
 .prod-delivery-box.is-provider .prod-delivery-title .material-symbols-outlined { color:#ffc600; }
 .prod-delivery-text {
   margin:0;font-family:'Manrope',sans-serif;font-size:.85rem;line-height:1.5;color:#adaaaa;
@@ -378,7 +378,7 @@ body::after {
   align-items:center;
   gap:.55rem;
   background:linear-gradient(180deg, rgba(21,21,21,.98), rgba(12,12,12,.98));
-  border:1px solid rgba(143,245,255,.13);
+  border:1px solid rgba(77,163,255,.13);
   padding:.68rem .9rem;
   min-height:auto;
   border-radius:10px;
@@ -422,9 +422,9 @@ body::after {
   display:inline-flex;
   width:auto;
   align-items:center;
-  border-left:3px solid #00f0ff;
-  background:rgba(143,245,255,.055);
-  color:#8ff5ff !important;
+  border-left:3px solid #1a85ff;
+  background:rgba(77,163,255,.055);
+  color:#4da3ff !important;
   padding:.42rem .66rem;
   border-radius:8px;
 }
@@ -457,8 +457,8 @@ body::after {
 #desktop-purchase-block {
   background:
     linear-gradient(180deg, rgba(20,20,20,.94), rgba(12,12,12,.96)),
-    radial-gradient(circle at 20% 0%, rgba(143,245,255,.08), transparent 42%);
-  border:1px solid rgba(143,245,255,.16);
+    radial-gradient(circle at 20% 0%, rgba(77,163,255,.08), transparent 42%);
+  border:1px solid rgba(77,163,255,.16);
   border-radius:14px;
   padding:1.25rem;
   box-shadow:0 20px 58px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.025);
@@ -483,9 +483,9 @@ body::after {
   min-width:0;
   flex:1;
   padding:.52rem .8rem;
-  border:1px solid rgba(143,245,255,.12);
+  border:1px solid rgba(77,163,255,.12);
   border-radius:9px;
-  background:rgba(143,245,255,.045);
+  background:rgba(77,163,255,.045);
   font-family:'Manrope',sans-serif;
   font-size:.78rem;
   color:#7f7d7c;
@@ -527,7 +527,7 @@ body::after {
   gap:.45rem;
 }
 .purchase-note-list .material-symbols-outlined {
-  color:#8ff5ff;
+  color:#4da3ff;
   font-size:16px;
   flex:0 0 auto;
 }
@@ -540,7 +540,7 @@ body::after {
   font-family:'Manrope',sans-serif;
   font-size:.8rem;
 }
-.product-warranty-summary .material-symbols-outlined { font-size:17px; color:#8ff5ff; }
+.product-warranty-summary .material-symbols-outlined { font-size:17px; color:#4da3ff; }
 .product-warranty-summary a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 .product-warranty-summary[hidden] { display:none; }
 @media (max-width: 900px) {
@@ -552,25 +552,27 @@ body::after {
 .side-secondary-block { display:none; }
 
 /* Etiqueta de servicio */
-.is-service .product-big-icon { color:rgba(185,10,252,0.2); }
-.is-service .spec-chip { border-left-color:#d575ff; }
+.is-service .product-big-icon { color:rgba(91,108,255,0.2); }
+.is-service .spec-chip { border-left-color:#8aa4ff; }
 
 /* Producto no encontrado */
 #not-found { display:none; }
 /* Brillo suave de fondo detrás de los paneles. */
 body {
   background-image:
-    radial-gradient(900px 520px at 85% 120px, rgba(0, 240, 255, 0.10), transparent 65%),
+    radial-gradient(900px 520px at 85% 120px, rgba(26,133,255, 0.10), transparent 65%),
     radial-gradient(800px 600px at 5% 700px, rgba(123, 47, 247, 0.09), transparent 65%);
   background-repeat: no-repeat;
 }
 </style>
-<link rel="stylesheet" href="tailwind.generated.css?v=20260804">
+<link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
+<link rel="stylesheet" href="playstation.css?v=ps-20261102a">
+<script src="playstation.js?v=ps-20261102a" defer></script>
 </head>
 <body class="bg-[#0e0e0e] text-white" style="font-family:'Manrope',sans-serif;">
 
 <!-- Nav -->
-<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom:1px solid rgba(0,240,255,0.08);">
+<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom:1px solid rgba(26,133,255,0.08);">
   <!-- Fila 1 (escritorio): logo, buscador y redes -->
   <div class="dt-nav-top">
     <a href="index.html" class="dt-nav-top-logo">DimensionTres</a>
@@ -593,18 +595,18 @@ body {
     <!-- Izquierda (celular): menú y lupa -->
     <div class="dt-nav-side">
       <button id="menu-btn" onclick="toggleMenu()"
-        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#00f0ff] transition-all"
+        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#1a85ff] transition-all"
         aria-label="Abrir menú">
         <span id="ham-1" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
         <span id="ham-2" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
         <span id="ham-3" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
       </button>
       <button id="dt-search-toggle" type="button" onclick="dtToggleMobileSearch()"
-        class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]"
+        class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]"
         aria-label="Buscar" aria-expanded="false">search</button>
     </div>
 
-    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#00f0ff] italic tracking-tighter uppercase shrink-0" style="font-family:'Space Grotesk',sans-serif;">DimensionTres</a>
+    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#1a85ff] italic tracking-tighter uppercase shrink-0" style="font-family:'Space Grotesk',sans-serif;">DimensionTres</a>
     <!-- Desplegable "Productos" (escritorio). Lo completa menu-categorias.js -->
     <div class="dt-mega-wrap">
       <button id="dt-mega-toggle" type="button" class="dt-mega-toggle"
@@ -617,19 +619,19 @@ body {
     </div>
 
     <div class="hidden md:flex items-center space-x-6 lg:space-x-8 uppercase font-bold text-sm lg:text-base" style="font-family:'Space Grotesk',sans-serif;letter-spacing:.05em;">
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html">Inicio</a>
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html#categorias">Categorías</a>
-      <a class="text-[#00f0ff] border-b-2 border-[#00f0ff] pb-1" href="catalogo.html">Catálogo</a>
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html#servicios">Servicios</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html">Inicio</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html#categorias">Categorías</a>
+      <a class="text-[#1a85ff] border-b-2 border-[#1a85ff] pb-1" href="catalogo.html">Catálogo</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html#servicios">Servicios</a>
     </div>
     
     <div class="flex items-center gap-3 md:gap-4">
       <a href="cuenta.html">
-      <button class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]">person</button>
+      <button class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">person</button>
       </a>
       <div class="relative">
         <a href="carrito.html">
-        <button data-cart-btn onclick="window.location.href='carrito.html'" class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]">shopping_cart</button>
+        <button data-cart-btn onclick="window.location.href='carrito.html'" class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">shopping_cart</button>
         </a>  
       </div>
 </div>
@@ -647,25 +649,25 @@ body {
 <!-- Menú lateral de celular -->
 <div id="drawer-backdrop" onclick="closeMenu()" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" style="transition: opacity 0.3s;"></div>
 
-<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(0,240,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
+<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
 
   <div class="dt-drawer-shell">
 
     <!-- Cabecera -->
-    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(0,240,255,0.08)]">
-    <a href="index.html" class="text-lg font-black text-[#00f0ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
-    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]">close</button>
+    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(26,133,255,0.08)]">
+    <a href="index.html" class="text-lg font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
+    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">close</button>
   </div>
 
     <!-- Contenido con scroll: enlaces y categorías -->
     <div class="dt-drawer-body">
 
       <nav class="flex flex-col gap-1 px-5 pt-4 pb-2">
-    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
-    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
-    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
-    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
-    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
+    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
+    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
+    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
+    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
+    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
       </nav>
 
       <p class="dt-menu-titulo">Categorías</p>
@@ -702,13 +704,13 @@ body {
     <!-- Migas de pan -->
     <div class="px-5 md:px-8 py-5 fade-up" style="font-family:'Space Grotesk',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;">
       <div class="flex items-center gap-2 text-[#adaaaa] flex-wrap">
-        <a href="index.html" class="hover:text-[#8ff5ff] transition-colors">Inicio</a>
+        <a href="index.html" class="hover:text-[#4da3ff] transition-colors">Inicio</a>
         <span class="text-[#484847]">/</span>
-        <a href="catalogo.html" class="hover:text-[#8ff5ff] transition-colors">Catálogo</a>
+        <a href="catalogo.html" class="hover:text-[#4da3ff] transition-colors">Catálogo</a>
         <span class="text-[#484847]">/</span>
-        <a id="bc-sub" href="#" class="hover:text-[#8ff5ff] transition-colors"></a>
+        <a id="bc-sub" href="#" class="hover:text-[#4da3ff] transition-colors"></a>
         <span class="text-[#484847]">/</span>
-        <span id="bc-name" class="text-[#8ff5ff]"></span>
+        <span id="bc-name" class="text-[#4da3ff]"></span>
       </div>
     </div>
 
@@ -794,7 +796,7 @@ body {
                 <button class="qty-btn" onclick="changeQty(1)">+</button>
               </div>
             </div>
-            <span id="stock-status" class="product-stock-status">Stock: <strong style="color:#8ff5ff;">Consultar</strong></span>
+            <span id="stock-status" class="product-stock-status">Stock: <strong style="color:#4da3ff;">Consultar</strong></span>
           </div>
           <button id="add-btn-desktop" onclick="handleAddToCart(this)" class="btn-primary py-5 flex items-center justify-center gap-2">
             <span class="material-symbols-outlined" style="font-size:18px;">add_shopping_cart</span>
@@ -815,7 +817,7 @@ body {
     <section id="related-products-section" class="mt-20 md:mt-28 px-5 md:px-8 fade-up-3">
       <div class="flex items-end justify-between mb-8 md:mb-12">
         <div>
-          <span id="related-eyebrow" style="display:block;font-family:'Space Grotesk',sans-serif;font-size:.65rem;font-weight:700;color:#8ff5ff;text-transform:uppercase;letter-spacing:.3em;margin-bottom:6px;">Más productos</span>
+          <span id="related-eyebrow" style="display:block;font-family:'Space Grotesk',sans-serif;font-size:.65rem;font-weight:700;color:#4da3ff;text-transform:uppercase;letter-spacing:.3em;margin-bottom:6px;">Más productos</span>
           <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(1.4rem,3vw,2rem);text-transform:uppercase;letter-spacing:-.02em;">De esta Categoría</h2>
         </div>
         <a id="related-all-link" href="catalogo.html" style="font-family:'Space Grotesk',sans-serif;font-size:.7rem;font-weight:700;color:#adaaaa;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap;" class="hover:text-white transition-colors">
@@ -845,10 +847,10 @@ body {
 
 <footer></footer>
 
-<script src="shared.js?v=redes-20260918"></script>
-<script src="cookie-notice.js?v=20260918"></script>
-<script src="nav.js?v=mobile-menu-whatsapp-fix-20260623"></script>
-<script src="menu-categorias.js?v=notebooks-setup-20260929"></script>
+<script src="shared.js?v=ps-20261102a"></script>
+<script src="cookie-notice.js?v=ps-20261102a"></script>
+<script src="nav.js?v=ps-20261102a"></script>
+<script src="menu-categorias.js?v=ps-20261102a"></script>
 <script src="config.js?v=invid-1515-30-20260810"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="img/producto-imagenes-ml.js?v=ml-csv-20260603"></script>
@@ -858,8 +860,8 @@ body {
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
 <script src="supabase-client.js?v=sin-procesadores-20261016"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
-<script src="search-global.js?v=buscador-20261001"></script>
-<script src="cart.js?v=sin-stock-oculto-20261030c"></script>
+<script src="search-global.js?v=ps-20261102a"></script>
+<script src="cart.js?v=ps-20261102a"></script>
 
 <script>
 // Base de productos
@@ -1248,7 +1250,7 @@ function renderStock(p) {
   if (!stockEl) return;
 
   var label = 'Consultar';
-  var color = '#8ff5ff';
+  var color = '#4da3ff';
   stockEl.classList.remove('is-by-order');
   if (productIsByOrder(p)) {
     stockEl.classList.add('is-by-order');
@@ -1285,7 +1287,7 @@ function renderStock(p) {
   if (!stockEl) return;
 
   var state = getProductStockStateForView(p);
-  var color = '#8ff5ff';
+  var color = '#4da3ff';
   stockEl.classList.remove('is-by-order', 'is-stock-available', 'is-low-stock', 'is-out-of-stock');
 
   if (state.status === 'by-order') {
@@ -1674,7 +1676,7 @@ function renderProduct(p) {
     iconEl.className = 'material-symbols-outlined product-big-icon';
     iconEl.style.fontVariationSettings = "'FILL' 0,'wght' 100";
     iconEl.textContent = p.icon;
-    if (p.source === 'sub-servicios') iconEl.style.color = 'rgba(185,10,252,0.2)';
+    if (p.source === 'sub-servicios') iconEl.style.color = 'rgba(91,108,255,0.2)';
 
     var imageLabel = document.createElement('span');
     imageLabel.className = 'product-placeholder-label';
@@ -1709,7 +1711,7 @@ function renderProduct(p) {
   var displayName = cleanText(p.name);
   var words = displayName.split(' ');
   var last = words.pop();
-  document.getElementById('prod-title').innerHTML = words.join(' ') + ' <span style="color:#8ff5ff;">' + last + '</span>';
+  document.getElementById('prod-title').innerHTML = words.join(' ') + ' <span style="color:#4da3ff;">' + last + '</span>';
   var shortDescription = getProductDescriptionText(p);
   document.getElementById('prod-subtitle-tag').textContent =
     simpleDetail
@@ -1749,9 +1751,9 @@ function renderProduct(p) {
   specs.forEach(function(s) {
     var div = document.createElement('div');
     div.className = 'spec-chip';
-    if (p.source === 'sub-servicios') div.style.borderLeftColor = '#d575ff';
+    if (p.source === 'sub-servicios') div.style.borderLeftColor = '#8aa4ff';
     div.innerHTML = '<span style="display:block;font-family:\'Manrope\',sans-serif;font-size:.6rem;color:#484847;text-transform:uppercase;letter-spacing:.15em;margin-bottom:3px;">' + s[0] + '</span>' +
-      '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:.75rem;font-weight:800;color:' + (p.source==='sub-servicios'?'#d575ff':'#8ff5ff') + ';">' + cleanText(s[1]) + '</span>';
+      '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:.75rem;font-weight:800;color:' + (p.source==='sub-servicios'?'#8aa4ff':'#4da3ff') + ';">' + cleanText(s[1]) + '</span>';
     grid.appendChild(div);
   });
 
@@ -1762,7 +1764,7 @@ function renderProduct(p) {
   feats.forEach(function(f) {
     var li = document.createElement('li');
     li.style.cssText = 'display:flex;align-items:center;gap:10px;font-family:\'Manrope\',sans-serif;font-size:.82rem;color:#adaaaa;';
-    var color = p.source === 'sub-servicios' ? '#d575ff' : '#8ff5ff';
+    var color = p.source === 'sub-servicios' ? '#8aa4ff' : '#4da3ff';
     li.innerHTML = '<span class="material-symbols-outlined" style="color:' + color + ';font-size:16px;flex-shrink:0;font-variation-settings:\'FILL\' 1;">check_circle</span>' + cleanText(f);
     ul.appendChild(li);
   });
@@ -1908,7 +1910,7 @@ function renderRelatedCard(p, i) {
     var card = document.createElement('div');
     card.className = 'acc-card' + (outOfStock ? ' is-out-of-stock' : '');
     card.style.animationDelay = (i * 0.035) + 's';
-    var color = p.source === 'sub-servicios' ? '#d575ff' : '#8ff5ff';
+    var color = p.source === 'sub-servicios' ? '#8aa4ff' : '#4da3ff';
 
     var media = document.createElement('div');
     media.className = 'related-card-media' + (outOfStock ? ' is-out-of-stock' : '');
@@ -2105,8 +2107,8 @@ function handleAddToCart(btn) {
   updateCartBadge();
   cartToast(PRODUCT.name);
   btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:17px;">check</span> Agregado';
-  btn.style.background = 'rgba(143,245,255,0.12)';
-  btn.style.color = '#8ff5ff';
+  btn.style.background = 'rgba(77,163,255,0.12)';
+  btn.style.color = '#4da3ff';
   setTimeout(function() {
     btn.innerHTML = btn.id === 'add-btn-mobile'
       ? '<span class="material-symbols-outlined" style="font-size:17px;">add_shopping_cart</span> Agregar'

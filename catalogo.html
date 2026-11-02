@@ -51,15 +51,17 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
-<link rel="stylesheet" href="shared.css?v=paneles-livianos-20261016">
-<link rel="stylesheet" href="cookie-notice.css?v=vidrio-20260923">
-<link rel="stylesheet" href="catalogo.css?v=sin-entrada-20261001">
-<link rel="stylesheet" href="tailwind.generated.css?v=20260804">
+<link rel="stylesheet" href="shared.css?v=ps-20261102a">
+<link rel="stylesheet" href="cookie-notice.css?v=ps-20261102a">
+<link rel="stylesheet" href="catalogo.css?v=ps-20261102a">
+<link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
+<link rel="stylesheet" href="playstation.css?v=ps-20261102a">
+<script src="playstation.js?v=ps-20261102a" defer></script>
 </head>
 <body style="background:#0e0e0e" class="bg-background text-on-surface font-body">
 
 <!-- Nav -->
-<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom: 1px solid rgba(0,240,255,0.08);">
+<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom: 1px solid rgba(26,133,255,0.08);">
   <!-- Fila 1 (escritorio): logo, buscador y redes -->
   <div class="dt-nav-top">
     <a href="index.html" class="dt-nav-top-logo">DimensionTres</a>
@@ -86,18 +88,18 @@
     <!-- Izquierda (celular): menú y lupa -->
     <div class="dt-nav-side">
       <button id="menu-btn" onclick="toggleMenu()"
-        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#00f0ff] transition-all"
+        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#1a85ff] transition-all"
         aria-label="Abrir menú">
         <span id="ham-1" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
         <span id="ham-2" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
         <span id="ham-3" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
       </button>
       <button id="dt-search-toggle" type="button" onclick="dtToggleMobileSearch()"
-        class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]"
+        class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]"
         aria-label="Buscar" aria-expanded="false">search</button>
     </div>
 
-    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#00f0ff] italic tracking-tighter uppercase font-headline shrink-0">
+    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline shrink-0">
       DimensionTres
     </a>
     <!-- Desplegable "Productos" (escritorio). Lo completa menu-categorias.js -->
@@ -112,16 +114,16 @@
     </div>
 
     <div class="hidden md:flex items-center space-x-6 lg:space-x-8 font-headline tracking-tight uppercase font-bold text-sm lg:text-base">
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html">Inicio</a>
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html#categorias">Categorías</a>
-      <a class="text-[#00f0ff] border-b-2 border-[#00f0ff] pb-1 transition-all" href="catalogo.html">Catálogo</a>
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html#servicios">Servicios</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html">Inicio</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html#categorias">Categorías</a>
+      <a class="text-[#1a85ff] border-b-2 border-[#1a85ff] pb-1 transition-all" href="catalogo.html">Catálogo</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html#servicios">Servicios</a>
     </div>
     
     <div class="flex items-center gap-3 md:gap-4">
-      <a href="cuenta.html"><button class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]">person</button></a>
+      <a href="cuenta.html"><button class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">person</button></a>
       <div class="relative">
-        <button data-cart-btn class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px] relative" onclick="window.location.href='carrito.html'">shopping_cart</button>
+        <button data-cart-btn class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px] relative" onclick="window.location.href='carrito.html'">shopping_cart</button>
       </div>
 </div>
   </div>
@@ -147,25 +149,25 @@
 <!-- Menú lateral de celular -->
 <div id="drawer-backdrop" onclick="closeMenu()" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" style="transition: opacity 0.3s;"></div>
 
-<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(0,240,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
+<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
 
   <div class="dt-drawer-shell">
 
     <!-- Cabecera -->
-    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(0,240,255,0.08)]">
-    <a href="index.html" class="text-lg font-black text-[#00f0ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
-    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]">close</button>
+    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(26,133,255,0.08)]">
+    <a href="index.html" class="text-lg font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
+    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">close</button>
   </div>
 
     <!-- Contenido con scroll: enlaces y categorías -->
     <div class="dt-drawer-body">
 
       <nav class="flex flex-col gap-1 px-5 pt-4 pb-2">
-    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
-    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#00f0ff] bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
-    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
-    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
-    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
+    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
+    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#1a85ff] bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
+    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
+    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
+    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
       </nav>
 
       <p class="dt-menu-titulo">Categorías</p>
@@ -191,18 +193,18 @@
   <!-- Encabezado de la página -->
   <section class="relative overflow-hidden" style="background: linear-gradient(180deg, #0a0a0a 0%, #0e0e0e 100%); border-bottom: 1px solid rgba(72,72,71,0.15);">
     <div style="position:absolute; top:-80px; left:-80px; width:400px; height:400px;
-      background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(26,133,255,0.06) 0%, transparent 70%);
       pointer-events:none;"></div>
     <div style="position:absolute; bottom:-60px; right:5%; width:300px; height:300px;
-      background: radial-gradient(circle, rgba(143,245,255,0.04) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(77,163,255,0.04) 0%, transparent 70%);
       pointer-events:none;"></div>
 
     <div id="dt-cabecera" class="dt-cabecera container mx-auto px-5 md:px-8 py-4 md:py-4 max-w-[1920px]">
       <!-- Migas de pan -->
       <div id="breadcrumb-trail" class="font-headline text-xs uppercase tracking-widest mb-3">
-        <span class="bc-item text-[#adaaaa] hover:text-[#00f0ff] transition-colors" onclick="goToRoot()">Inicio</span>
+        <span class="bc-item text-[#adaaaa] hover:text-[#1a85ff] transition-colors" onclick="goToRoot()">Inicio</span>
         <span class="breadcrumb-sep">/</span>
-        <span id="bc-catalog" class="bc-item text-[#8ff5ff]" onclick="goToRoot()">Catálogo</span>
+        <span id="bc-catalog" class="bc-item text-[#4da3ff]" onclick="goToRoot()">Catálogo</span>
         <!-- Niveles adicionales (dinámicos) -->
       </div>
 
@@ -214,7 +216,7 @@
       <div class="dt-cabecera-texto flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div class="flex items-center gap-3 mb-2">
-            <div style="width:3px; height:26px; background:linear-gradient(180deg,#8ff5ff,#00deec); border-radius:2px;"></div>
+            <div style="width:3px; height:26px; background:linear-gradient(180deg,#4da3ff,#0a64c8); border-radius:2px;"></div>
             <div>
               
               <div id="level-label"></div>
@@ -229,7 +231,7 @@
         </div>
         <div class="dt-contador-viejo flex items-center gap-3">
           <div class="px-4 py-2 font-headline text-xs uppercase tracking-widest"
-            style="background:rgba(143,245,255,0.06); border:1px solid rgba(143,245,255,0.15); border-radius:6px; color:#8ff5ff;">
+            style="background:rgba(77,163,255,0.06); border:1px solid rgba(77,163,255,0.15); border-radius:6px; color:#4da3ff;">
             <span id="visible-count">7</span> <span id="count-label">categorías</span>
           </div>
         </div>
@@ -506,10 +508,10 @@
 
 <footer></footer>
 
-<script src="shared.js?v=redes-20260918"></script>
-<script src="cookie-notice.js?v=20260918"></script>
-<script src="nav.js?v=mobile-menu-whatsapp-fix-20260623"></script>
-<script src="menu-categorias.js?v=notebooks-setup-20260929"></script>
+<script src="shared.js?v=ps-20261102a"></script>
+<script src="cookie-notice.js?v=ps-20261102a"></script>
+<script src="nav.js?v=ps-20261102a"></script>
+<script src="menu-categorias.js?v=ps-20261102a"></script>
 <script src="config.js?v=invid-1515-30-20260810"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="img/producto-imagenes-ml.js?v=ml-csv-20260603"></script>
@@ -519,7 +521,7 @@
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
 <script src="supabase-client.js?v=sin-procesadores-20261016"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
-<script src="cart.js?v=sin-stock-oculto-20261030c"></script>
+<script src="cart.js?v=ps-20261102a"></script>
 
 <script>
 /* Árbol de categorías y subcategorías */
@@ -4938,7 +4940,7 @@ async function showSubcategoryComingSoon(found, options) {
   sep.className = 'breadcrumb-sep';
   sep.textContent = '/';
   var current = document.createElement('span');
-  current.className = 'bc-item text-[#8ff5ff]';
+  current.className = 'bc-item text-[#4da3ff]';
   current.textContent = found.child.name;
   trail.appendChild(sep);
   trail.appendChild(current);
@@ -5266,7 +5268,7 @@ function buildCard(item, delay) {
   }
 
   var arrow = document.createElement('span');
-  arrow.className = 'cat-arrow material-symbols-outlined text-[#8ff5ff] text-[18px] md:text-[24px] mt-0.5 md:mt-1';
+  arrow.className = 'cat-arrow material-symbols-outlined text-[#4da3ff] text-[18px] md:text-[24px] mt-0.5 md:mt-1';
   arrow.textContent = hasChildren ? 'chevron_right' : 'arrow_forward';
 
   row.appendChild(left);
@@ -5465,9 +5467,9 @@ function goToRoot(options) {
     // Restaura las migas de pan
     var trail = document.getElementById('breadcrumb-trail');
     trail.innerHTML =
-      '<span class="bc-item text-[#adaaaa] hover:text-[#00f0ff] transition-colors" onclick="goToRoot()">Inicio</span>' +
+      '<span class="bc-item text-[#adaaaa] hover:text-[#1a85ff] transition-colors" onclick="goToRoot()">Inicio</span>' +
       '<span class="breadcrumb-sep">/</span>' +
-      '<span id="bc-catalog" class="bc-item text-[#8ff5ff]" onclick="goToRoot()">Catálogo</span>';
+      '<span id="bc-catalog" class="bc-item text-[#4da3ff]" onclick="goToRoot()">Catálogo</span>';
 
     // Muestra los controles de la raíz
     var deskCtrl = document.getElementById('desktop-controls');
@@ -5495,11 +5497,11 @@ function goToRoot(options) {
 function updateBreadcrumb(item) {
   var trail = document.getElementById('breadcrumb-trail');
   trail.innerHTML =
-    '<span class="bc-item text-[#adaaaa] hover:text-[#00f0ff] transition-colors" onclick="goToRoot()">Inicio</span>' +
+    '<span class="bc-item text-[#adaaaa] hover:text-[#1a85ff] transition-colors" onclick="goToRoot()">Inicio</span>' +
     '<span class="breadcrumb-sep">/</span>' +
-    '<span class="bc-item text-[#adaaaa] hover:text-[#00f0ff] transition-colors" onclick="goToRoot()">Catálogo</span>' +
+    '<span class="bc-item text-[#adaaaa] hover:text-[#1a85ff] transition-colors" onclick="goToRoot()">Catálogo</span>' +
     '<span class="breadcrumb-sep">/</span>' +
-    '<span class="bc-item text-[#8ff5ff]">' + item.name + '</span>';
+    '<span class="bc-item text-[#4da3ff]">' + item.name + '</span>';
 }
 
 /* Filtros */
@@ -5681,9 +5683,9 @@ function showRootRoute(filter, query, options) {
 
   var trail = document.getElementById('breadcrumb-trail');
   trail.innerHTML =
-    '<span class="bc-item text-[#adaaaa] hover:text-[#00f0ff] transition-colors" onclick="goToRoot()">Inicio</span>' +
+    '<span class="bc-item text-[#adaaaa] hover:text-[#1a85ff] transition-colors" onclick="goToRoot()">Inicio</span>' +
     '<span class="breadcrumb-sep">/</span>' +
-    '<span id="bc-catalog" class="bc-item text-[#8ff5ff]" onclick="goToRoot()">Catálogo</span>';
+    '<span id="bc-catalog" class="bc-item text-[#4da3ff]" onclick="goToRoot()">Catálogo</span>';
 
   var deskCtrl = document.getElementById('desktop-controls');
   var mobileBar = document.getElementById('filter-bar-mobile');

@@ -36,8 +36,8 @@ textarea, [contenteditable="true"] { cursor: text; }
   max-height: min(72vh, 560px);
   overflow-y: auto;
   background: rgba(14, 14, 14, 0.98);
-  border: 1px solid rgba(143, 245, 255, 0.22);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(77,163,255, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 22px rgba(26,133,255, 0.08);
   border-radius: 8px;
 }
 
@@ -63,14 +63,14 @@ textarea, [contenteditable="true"] { cursor: text; }
 .global-search-suggestion:focus,
 .global-search-suggestion.is-active {
   outline: none;
-  background: rgba(143, 245, 255, 0.08);
+  background: rgba(77,163,255, 0.08);
 }
-.global-search-suggestion.is-active { box-shadow: inset 2px 0 0 #8ff5ff; }
+.global-search-suggestion.is-active { box-shadow: inset 2px 0 0 #4da3ff; }
 
 /* Palabras buscadas resaltadas en el nombre. */
 .global-search-hl {
   background: none;
-  color: #8ff5ff;
+  color: #4da3ff;
 }
 
 /* Etiqueta de disponibilidad en las sugerencias. */
@@ -97,7 +97,7 @@ textarea, [contenteditable="true"] { cursor: text; }
   justify-content: center;
   overflow: hidden;
   background: var(--dt-product-image-bg);
-  border: 1px solid rgba(143, 245, 255, 0.16);
+  border: 1px solid rgba(77,163,255, 0.16);
   border-radius: 6px;
 }
 
@@ -109,7 +109,7 @@ textarea, [contenteditable="true"] { cursor: text; }
 }
 
 .global-search-thumb .material-symbols-outlined {
-  color: #8ff5ff;
+  color: #4da3ff;
   font-size: 21px;
   opacity: 0.72;
 }
@@ -141,7 +141,7 @@ textarea, [contenteditable="true"] { cursor: text; }
 }
 
 .global-search-price {
-  color: #8ff5ff;
+  color: #4da3ff;
   font-family: "Space Grotesk", sans-serif;
   font-size: 12px;
   font-weight: 900;
@@ -156,11 +156,11 @@ textarea, [contenteditable="true"] { cursor: text; }
 }
 
 .global-search-view-all {
-  background: rgba(143, 245, 255, 0.06);
+  background: rgba(77,163,255, 0.06);
 }
 
 .global-search-view-all .global-search-name {
-  color: #8ff5ff;
+  color: #4da3ff;
 }
 
 @media (max-width: 640px) {
@@ -257,17 +257,17 @@ textarea, [contenteditable="true"] { cursor: text; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #061111;
-  background: linear-gradient(135deg, #8ff5ff, #00deec);
-  border: 1px solid rgba(143, 245, 255, 0.58);
+  color: #ffffff;
+  background: linear-gradient(135deg,#1f86f0,#0060c0);
+  border: 1px solid rgba(77,163,255, 0.58);
   border-radius: 999px;
-  box-shadow: 0 14px 32px rgba(0, 240, 255, 0.18), 0 0 0 6px rgba(143, 245, 255, 0.05);
+  box-shadow: 0 14px 32px rgba(26,133,255, 0.18), 0 0 0 6px rgba(77,163,255, 0.05);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .dt-whatsapp-float:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 18px 40px rgba(0, 240, 255, 0.26), 0 0 0 8px rgba(143, 245, 255, 0.07);
+  box-shadow: 0 18px 40px rgba(26,133,255, 0.26), 0 0 0 8px rgba(77,163,255, 0.07);
 }
 
 body.dt-mobile-menu-open .dt-whatsapp-float,
@@ -312,10 +312,10 @@ body.dt-modal-open .dt-whatsapp-float {
 .dt-contact-modal__panel {
   position: relative;
   width: min(560px, 100%);
-  border: 1px solid rgba(143, 245, 255, 0.24);
+  border: 1px solid rgba(77,163,255, 0.24);
   border-radius: 18px;
   background: linear-gradient(145deg, rgba(22, 24, 24, 0.98), rgba(8, 9, 9, 0.98));
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.44), 0 0 60px rgba(0, 240, 255, 0.08);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.44), 0 0 60px rgba(26,133,255, 0.08);
   padding: clamp(22px, 4vw, 34px);
 }
 
@@ -336,13 +336,13 @@ body.dt-modal-open .dt-whatsapp-float {
 }
 
 .dt-contact-modal__close:hover {
-  color: #8ff5ff;
-  border-color: rgba(143, 245, 255, 0.35);
+  color: #4da3ff;
+  border-color: rgba(77,163,255, 0.35);
 }
 
 .dt-contact-modal__eyebrow {
   margin: 0 0 8px;
-  color: #8ff5ff;
+  color: #4da3ff;
   font-family: "Space Grotesk", sans-serif;
   font-size: 11px;
   font-weight: 900;
@@ -402,8 +402,8 @@ body.dt-modal-open .dt-whatsapp-float {
 
 .dt-contact-modal__form input:focus,
 .dt-contact-modal__form textarea:focus {
-  border-color: rgba(143, 245, 255, 0.78);
-  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+  border-color: rgba(77,163,255, 0.78);
+  box-shadow: 0 0 0 3px rgba(26,133,255, 0.1);
 }
 
 .dt-contact-modal__submit {
@@ -414,7 +414,7 @@ body.dt-modal-open .dt-whatsapp-float {
   min-height: 52px;
   margin-top: 4px;
   color: #071111;
-  background: linear-gradient(135deg, #8ff5ff, #00deec);
+  background: linear-gradient(135deg,#1f86f0,#0060c0);
   border: 0;
   border-radius: 10px;
   cursor: pointer;
@@ -542,7 +542,7 @@ body.dt-modal-open .dt-whatsapp-float {
   transition: color 0.2s, background 0.2s;
 }
 
-.dt-cat-head:hover { color: #00f0ff; background: #1a1919; }
+.dt-cat-head:hover { color: #1a85ff; background: #1a1919; }
 
 .dt-cat-chevron {
   font-size: 20px;
@@ -553,7 +553,7 @@ body.dt-modal-open .dt-whatsapp-float {
 
 .dt-cat-head[aria-expanded="true"] .dt-cat-chevron {
   transform: rotate(180deg);
-  color: #00f0ff;
+  color: #1a85ff;
 }
 
 .dt-cat-body { display: none; padding-bottom: 0.5rem; }
@@ -569,18 +569,18 @@ body.dt-modal-open .dt-whatsapp-float {
   transition: color 0.15s, background 0.15s;
 }
 
-.dt-cat-link:hover { color: #00f0ff; background: #1a1919; }
+.dt-cat-link:hover { color: #1a85ff; background: #1a1919; }
 
 /* "Ver todo" al comienzo de cada lista. */
 .dt-cat-link-todo {
-  color: #00f0ff;
+  color: #1a85ff;
   font-weight: 600;
 }
 
 .dt-cat-link.is-active {
-  color: #00f0ff;
-  background: rgba(0, 240, 255, 0.07);
-  box-shadow: inset 2px 0 0 #00f0ff;
+  color: #1a85ff;
+  background: rgba(26,133,255, 0.07);
+  box-shadow: inset 2px 0 0 #1a85ff;
 }
 
 /* Desplegable "Productos" del nav de escritorio. */
@@ -597,7 +597,7 @@ body.dt-modal-open .dt-whatsapp-float {
   gap: 0.5rem;
   padding: 0.5rem 0.9rem;
   background: #1a1919;
-  border: 1px solid rgba(0, 240, 255, 0.18);
+  border: 1px solid rgba(26,133,255, 0.18);
   border-radius: 6px;
   cursor: pointer;
   font-family: 'Space Grotesk', sans-serif;
@@ -612,8 +612,8 @@ body.dt-modal-open .dt-whatsapp-float {
 
 .dt-mega-toggle:hover,
 .dt-mega-toggle[aria-expanded="true"] {
-  color: #00f0ff;
-  border-color: rgba(0, 240, 255, 0.45);
+  color: #1a85ff;
+  border-color: rgba(26,133,255, 0.45);
   background: #131313;
 }
 
@@ -630,7 +630,7 @@ body.dt-modal-open .dt-whatsapp-float {
   background: rgba(7, 8, 9, 0.96);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
-  border: 1px solid rgba(143, 245, 255, 0.12);
+  border: 1px solid rgba(77,163,255, 0.12);
   border-radius: 10px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   overflow: hidden;
@@ -666,7 +666,7 @@ body.dt-modal-open .dt-whatsapp-float {
 
 .dt-mega-cat:hover,
 .dt-mega-cat.is-active {
-  color: #00f0ff;
+  color: #1a85ff;
   background: #1a1919;
 }
 
@@ -689,10 +689,10 @@ body.dt-modal-open .dt-whatsapp-float {
   transition: color 0.15s, background 0.15s;
 }
 
-.dt-mega-sub:hover { color: #00f0ff; background: #1a1919; }
+.dt-mega-sub:hover { color: #1a85ff; background: #1a1919; }
 
 .dt-mega-sub-todo {
-  color: #00f0ff;
+  color: #1a85ff;
   font-weight: 600;
   border-bottom: 1px solid rgba(72, 72, 71, 0.25);
   margin-bottom: 0.35rem;
@@ -700,9 +700,9 @@ body.dt-modal-open .dt-whatsapp-float {
 }
 
 .dt-mega-sub.is-active {
-  color: #00f0ff;
-  background: rgba(0, 240, 255, 0.07);
-  box-shadow: inset 2px 0 0 #00f0ff;
+  color: #1a85ff;
+  background: rgba(26,133,255, 0.07);
+  box-shadow: inset 2px 0 0 #1a85ff;
 }
 
 /* Nav de escritorio en dos filas: logo, buscador y redes arriba;
@@ -742,7 +742,7 @@ body.dt-modal-open .dt-whatsapp-float {
   font-style: italic;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: #00f0ff;
+  color: #1a85ff;
   text-decoration: none;
 }
 
@@ -770,7 +770,7 @@ body.dt-modal-open .dt-whatsapp-float {
   transition: color 0.2s;
 }
 
-.dt-nav-redes a:hover { color: #00f0ff; }
+.dt-nav-redes a:hover { color: #1a85ff; }
 .dt-nav-redes .material-symbols-outlined { font-size: 22px; }
 
 .dt-social-link {
@@ -781,15 +781,15 @@ body.dt-modal-open .dt-whatsapp-float {
   text-decoration: none;
   transition: color 0.2s;
 }
-.dt-social-link:hover { color: #00f0ff; }
-.dt-social-link:focus-visible { outline: 2px solid #8ff5ff; outline-offset: 3px; }
+.dt-social-link:hover { color: #1a85ff; }
+.dt-social-link:focus-visible { outline: 2px solid #4da3ff; outline-offset: 3px; }
 .dt-social-link svg { display: block; width: 22px; height: 22px; }
 
 /* Nav compacto y translúcido (alturas fijadas aquí). */
 
 body > nav.fixed {
   background: rgba(7, 8, 9, 0.82) !important;
-  border-bottom: 1px solid rgba(143, 245, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(77,163,255, 0.12) !important;
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
@@ -863,7 +863,7 @@ body > nav.fixed {
   background: rgba(7, 8, 9, 0.82);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
-  border-left: 1px solid rgba(143, 245, 255, 0.12);
+  border-left: 1px solid rgba(77,163,255, 0.12);
   box-shadow: -6px 0 34px rgba(0, 0, 0, 0.6);
   transform: translateX(100%);
   transition: transform 0.28s ease;
@@ -877,7 +877,7 @@ body > nav.fixed {
   align-items: center;
   justify-content: space-between;
   padding: 1.1rem 1.35rem;
-  border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+  border-bottom: 1px solid rgba(26,133,255, 0.1);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
@@ -895,21 +895,21 @@ body > nav.fixed {
   cursor: pointer;
 }
 
-.dt-minicart-head button:hover { color: #00f0ff; }
+.dt-minicart-head button:hover { color: #1a85ff; }
 
 .dt-minicart-head button:focus-visible,
 .dt-minicart-share:focus-visible,
 .dt-minicart-ver:focus-visible,
 .dt-minicart-pagar:focus-visible,
 .dt-minicart-quitar:focus-visible {
-  outline: 2px solid #8ff5ff;
+  outline: 2px solid #4da3ff;
   outline-offset: 3px;
 }
 
 .dt-minicart-share-wrap {
   flex: 0 0 auto;
   padding: 1rem 1.25rem .7rem;
-  border-bottom: 1px solid rgba(143, 245, 255, .08);
+  border-bottom: 1px solid rgba(77,163,255, .08);
 }
 
 .dt-minicart-share {
@@ -919,10 +919,10 @@ body > nav.fixed {
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  border: 1px solid rgba(143, 245, 255, .32);
+  border: 1px solid rgba(77,163,255, .32);
   border-radius: 5px;
-  background: rgba(143, 245, 255, .1);
-  color: #8ff5ff;
+  background: rgba(77,163,255, .1);
+  color: #4da3ff;
   font-family: 'Space Grotesk', sans-serif;
   font-size: .78rem;
   font-weight: 800;
@@ -931,9 +931,9 @@ body > nav.fixed {
 }
 
 .dt-minicart-share:hover {
-  background: #8ff5ff;
-  border-color: #8ff5ff;
-  color: #003f43;
+  background: #1473e6;
+  border-color: #4da3ff;
+  color: #ffffff;
 }
 
 .dt-minicart-share .material-symbols-outlined { font-size: 18px; }
@@ -995,7 +995,7 @@ body > nav.fixed {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #00f0ff;
+  color: #1a85ff;
 }
 
 .dt-minicart-quitar {
@@ -1013,7 +1013,7 @@ body > nav.fixed {
 .dt-minicart-foot {
   flex: 0 0 auto;
   padding: 1.2rem 1.35rem 1.5rem;
-  border-top: 1px solid rgba(0, 240, 255, 0.1);
+  border-top: 1px solid rgba(26,133,255, 0.1);
 }
 
 .dt-minicart-linea {
@@ -1033,7 +1033,7 @@ body > nav.fixed {
 }
 
 .dt-minicart-total { margin-bottom: 1.1rem; }
-.dt-minicart-total strong { font-size: 1.35rem; color: #00f0ff; }
+.dt-minicart-total strong { font-size: 1.35rem; color: #1a85ff; }
 
 .dt-minicart-botones { display: flex; gap: 0.6rem; }
 
@@ -1075,11 +1075,11 @@ body > nav.fixed {
   color: #adaaaa;
 }
 
-.dt-minicart-ver:hover { color: #00f0ff; border-color: rgba(0, 240, 255, 0.4); }
+.dt-minicart-ver:hover { color: #1a85ff; border-color: rgba(26,133,255, 0.4); }
 
 .dt-minicart-pagar {
-  background: linear-gradient(135deg, #8ff5ff 0%, #00eefc 100%);
-  color: #003f43;
+  background: linear-gradient(135deg, #1f86f0 0%, #0060c0 100%);
+  color: #ffffff;
 }
 
 .dt-minicart-pagar:hover { filter: brightness(1.08); }
@@ -1100,7 +1100,7 @@ body > nav.fixed {
 /* Menú lateral con el mismo fondo translúcido que el nav. */
 #mobile-drawer {
   background: rgba(7, 8, 9, 0.82);
-  border-right: 1px solid rgba(143, 245, 255, 0.12);
+  border-right: 1px solid rgba(77,163,255, 0.12);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
 }

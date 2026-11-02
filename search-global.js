@@ -116,7 +116,10 @@
       results.forEach(function(result) {
         if (result.status === 'fulfilled') products = products.concat(result.value || []);
       });
-      productCache = uniqueProducts(products);
+      products = uniqueProducts(products);
+      // Mismas reglas que el catálogo: sin stock no se muestra.
+      if (typeof window.dtFiltrarProductosVisibles === 'function') products = window.dtFiltrarProductosVisibles(products);
+      productCache = products;
       return productCache;
     })();
 

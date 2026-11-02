@@ -78,6 +78,9 @@ supabase_*.sql
 !robots.txt
 *.md
 !README.md
+!AGENTS.md
+!CLAUDE.md
+!MEMORY.md
 *.vbs
 *.csv
 .vscode/
