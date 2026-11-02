@@ -14,13 +14,13 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
-<link rel="stylesheet" href="shared.css?v=paneles-livianos-20261016">
-<link rel="stylesheet" href="cookie-notice.css?v=vidrio-20260923">
+<link rel="stylesheet" href="shared.css?v=ps-20261102a">
+<link rel="stylesheet" href="cookie-notice.css?v=ps-20261102a">
 <style>
   :root {
-    --cyan: #8ff5ff;
-    --cyan-dark: #00deec;
-    --purple: #b90afc;
+    --cyan: #4da3ff;
+    --cyan-dark: #0a64c8;
+    --purple: #5b6cff;
     --bg: #0e0e0e;
     --surface: #131313;
     --surface-high: #1a1919;
@@ -77,7 +77,7 @@
     left: -200px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(143,245,255,0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(77,163,255,0.06) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -88,7 +88,7 @@
     right: -100px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(185,10,252,0.05) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(91,108,255,0.05) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -144,8 +144,8 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgba(143,245,255,0.08);
-    border: 1px solid rgba(143,245,255,0.15);
+    background: rgba(77,163,255,0.08);
+    border: 1px solid rgba(77,163,255,0.15);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -214,7 +214,7 @@
 
   .auth-tab.active {
     background: var(--cyan-dark);
-    color: #003f43;
+    color: #ffffff;
   }
 
   .auth-tab:not(.active):hover { color: var(--text); }
@@ -328,7 +328,7 @@
   .input-field {
     width: 100%;
     background: #fff;
-    border: 1px solid rgba(143,245,255,0.18);
+    border: 1px solid rgba(77,163,255,0.18);
     color: #0d0d0d;
     font-family: 'Manrope', sans-serif;
     font-size: 0.9rem;
@@ -340,8 +340,8 @@
   }
 
   .input-field:focus {
-    border-color: rgba(143,245,255,0.4);
-    box-shadow: 0 0 0 3px rgba(143,245,255,0.06);
+    border-color: rgba(77,163,255,0.4);
+    box-shadow: 0 0 0 3px rgba(77,163,255,0.06);
   }
 
   .input-field::placeholder { color: #6a6a6a; }
@@ -363,7 +363,7 @@
   .input-field:-webkit-autofill:hover,
   .input-field:-webkit-autofill:focus {
     -webkit-text-fill-color: #0d0d0d;
-    box-shadow: 0 0 0 1000px #fff inset, 0 0 0 3px rgba(143,245,255,0.06);
+    box-shadow: 0 0 0 1000px #fff inset, 0 0 0 3px rgba(77,163,255,0.06);
     caret-color: #0d0d0d;
   }
 
@@ -382,7 +382,7 @@
     width: 100%;
     padding: 0.95rem;
     background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
-    color: #003f43;
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     font-family: 'Space Grotesk', sans-serif;
@@ -392,12 +392,12 @@
     letter-spacing: 0.1em;
     cursor: pointer;
     transition: all .2s ease;
-    box-shadow: 0 0 20px rgba(0,240,255,0.2);
+    box-shadow: 0 0 20px rgba(26,133,255,0.2);
     margin-top: 0.5rem;
   }
 
   .submit-btn:hover {
-    box-shadow: 0 0 30px rgba(0,240,255,0.4);
+    box-shadow: 0 0 30px rgba(26,133,255,0.4);
     transform: translateY(-1px);
   }
 
@@ -456,9 +456,9 @@
 
   .status-msg.info {
     display: block;
-    background: rgba(0,240,255,0.08);
-    border: 1px solid rgba(0,240,255,0.25);
-    color: #8ff5ff;
+    background: rgba(26,133,255,0.08);
+    border: 1px solid rgba(26,133,255,0.25);
+    color: #4da3ff;
   }
 
   /* Panel de la cuenta (con sesión) */
@@ -558,7 +558,7 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    border: 2px solid rgba(143,245,255,0.3);
+    border: 2px solid rgba(77,163,255,0.3);
     object-fit: cover;
     background: var(--surface-high);
   }
@@ -567,7 +567,7 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    border: 2px solid rgba(143,245,255,0.3);
+    border: 2px solid rgba(77,163,255,0.3);
     background: var(--surface-high);
     display: flex;
     align-items: center;
@@ -684,13 +684,13 @@
     transition: border-color .2s;
   }
 
-  .stat-card:hover { border-color: rgba(143,245,255,0.2); }
+  .stat-card:hover { border-color: rgba(77,163,255,0.2); }
 
   .stat-icon {
     width: 36px;
     height: 36px;
     border-radius: 8px;
-    background: rgba(143,245,255,0.08);
+    background: rgba(77,163,255,0.08);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -727,7 +727,7 @@
   }
 
   .order-item:hover {
-    border-color: rgba(143,245,255,0.25);
+    border-color: rgba(77,163,255,0.25);
     transform: translateY(-2px);
   }
 
@@ -771,9 +771,9 @@
   }
 
   .order-badge.shipped {
-    background: rgba(143,245,255,0.1);
+    background: rgba(77,163,255,0.1);
     color: var(--cyan);
-    border: 1px solid rgba(143,245,255,0.2);
+    border: 1px solid rgba(77,163,255,0.2);
   }
 
   .order-badge.pending {
@@ -789,9 +789,9 @@
   }
 
   .order-badge.refunded {
-    background: rgba(143,245,255,0.1);
+    background: rgba(77,163,255,0.1);
     color: var(--cyan);
-    border: 1px solid rgba(143,245,255,0.22);
+    border: 1px solid rgba(77,163,255,0.22);
   }
 
   .order-date {
@@ -886,7 +886,7 @@
   .order-actions {
     margin-top: 0.75rem;
     padding-top: 0.9rem;
-    border-top: 1px solid rgba(143,245,255,0.08);
+    border-top: 1px solid rgba(77,163,255,0.08);
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -899,9 +899,9 @@
     gap: 0.45rem;
     min-height: 36px;
     padding: 0.65rem 0.9rem;
-    border: 1px solid rgba(143,245,255,0.35);
+    border: 1px solid rgba(77,163,255,0.35);
     border-radius: 8px;
-    background: rgba(143,245,255,0.08);
+    background: rgba(77,163,255,0.08);
     color: var(--cyan);
     font-family: 'Space Grotesk', sans-serif;
     font-size: 0.68rem;
@@ -912,8 +912,8 @@
   }
 
   .order-receipt-btn:hover {
-    background: rgba(143,245,255,0.14);
-    border-color: rgba(143,245,255,0.65);
+    background: rgba(77,163,255,0.14);
+    border-color: rgba(77,163,255,0.65);
     transform: translateY(-1px);
   }
 
@@ -982,7 +982,7 @@
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
-    color: #003f43;
+    color: #ffffff;
     border-radius: 8px;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 900;
@@ -991,10 +991,10 @@
     letter-spacing: 0.1em;
     text-decoration: none;
     transition: all .2s;
-    box-shadow: 0 0 20px rgba(0,240,255,0.2);
+    box-shadow: 0 0 20px rgba(26,133,255,0.2);
   }
 
-  .empty-action:hover { box-shadow: 0 0 30px rgba(0,240,255,0.4); transform: translateY(-1px); }
+  .empty-action:hover { box-shadow: 0 0 30px rgba(26,133,255,0.4); transform: translateY(-1px); }
 
   /* Formulario de datos */
   .profile-form {
@@ -1013,7 +1013,7 @@
     color: var(--text);
     padding: 1.25rem 1.5rem;
     border-bottom: 1px solid var(--border);
-    background: rgba(143,245,255,0.02);
+    background: rgba(77,163,255,0.02);
   }
 
   .profile-form-grid {
@@ -1043,7 +1043,7 @@
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
-    color: #003f43;
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     font-family: 'Space Grotesk', sans-serif;
@@ -1053,10 +1053,10 @@
     letter-spacing: 0.1em;
     cursor: pointer;
     transition: all .2s;
-    box-shadow: 0 0 15px rgba(0,240,255,0.2);
+    box-shadow: 0 0 15px rgba(26,133,255,0.2);
   }
 
-  .save-btn:hover { box-shadow: 0 0 25px rgba(0,240,255,0.4); transform: translateY(-1px); }
+  .save-btn:hover { box-shadow: 0 0 25px rgba(26,133,255,0.4); transform: translateY(-1px); }
 
   .save-msg {
     font-size: 0.75rem;
@@ -1116,7 +1116,7 @@
 
   .change-pass-btn:hover {
     color: var(--cyan);
-    border-color: rgba(143,245,255,0.3);
+    border-color: rgba(77,163,255,0.3);
   }
 
   /* Barra de desplazamiento */
@@ -1207,7 +1207,7 @@
       margin-bottom: 1.25rem;
       border-radius: 16px;
       background:
-        linear-gradient(135deg, rgba(143,245,255,0.06), transparent 42%),
+        linear-gradient(135deg, rgba(77,163,255,0.06), transparent 42%),
         var(--surface);
     }
 
@@ -1269,15 +1269,15 @@
     .section-tab .material-symbols-outlined { font-size: 16px; }
 
     .section-tab.active {
-      border-color: rgba(143,245,255,0.65);
-      background: rgba(143,245,255,0.1);
-      box-shadow: 0 0 18px rgba(0,240,255,0.08);
+      border-color: rgba(77,163,255,0.65);
+      background: rgba(77,163,255,0.1);
+      box-shadow: 0 0 18px rgba(26,133,255,0.08);
     }
 
     .order-item {
       border-radius: 16px;
       background:
-        linear-gradient(135deg, rgba(143,245,255,0.04), transparent 48%),
+        linear-gradient(135deg, rgba(77,163,255,0.04), transparent 48%),
         var(--surface);
     }
 
@@ -1333,9 +1333,9 @@
       order: 2;
       width: 32px;
       height: 32px;
-      border: 1px solid rgba(143,245,255,0.12);
+      border: 1px solid rgba(77,163,255,0.12);
       border-radius: 999px;
-      background: rgba(143,245,255,0.05);
+      background: rgba(77,163,255,0.05);
     }
 
     .order-details {
@@ -1412,8 +1412,8 @@
     overflow: hidden;
     isolation: isolate;
     background:
-      radial-gradient(circle at 26% 18%, rgba(143,245,255,.1), transparent 27%),
-      radial-gradient(circle at 78% 78%, rgba(185,10,252,.07), transparent 30%),
+      radial-gradient(circle at 26% 18%, rgba(77,163,255,.1), transparent 27%),
+      radial-gradient(circle at 78% 78%, rgba(91,108,255,.07), transparent 30%),
       linear-gradient(145deg, #050607 0%, #0b0c0e 48%, #050506 100%);
   }
 
@@ -1454,7 +1454,7 @@
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.12),
       0 28px 80px rgba(0,0,0,.62),
-      0 0 48px rgba(143,245,255,.055);
+      0 0 48px rgba(77,163,255,.055);
     -webkit-backdrop-filter: blur(24px) saturate(125%);
     backdrop-filter: blur(24px) saturate(125%);
   }
@@ -1466,11 +1466,11 @@
     display: grid;
     place-items: center;
     margin: 0 auto .7rem;
-    border: 1px solid rgba(143,245,255,.28);
+    border: 1px solid rgba(77,163,255,.28);
     border-radius: 50%;
     color: var(--cyan);
-    background: rgba(143,245,255,.07);
-    box-shadow: 0 0 24px rgba(0,240,255,.08);
+    background: rgba(77,163,255,.07);
+    box-shadow: 0 0 24px rgba(26,133,255,.08);
   }
   .auth-brand {
     font: 900 .67rem/1 'Space Grotesk', sans-serif;
@@ -1488,8 +1488,8 @@
   #auth-view .auth-tab { padding: .68rem .45rem; font-size: .65rem; }
   #auth-view .auth-tab.active {
     color: #eaffff;
-    background: rgba(143,245,255,.13);
-    box-shadow: inset 0 0 0 1px rgba(143,245,255,.24);
+    background: rgba(77,163,255,.13);
+    box-shadow: inset 0 0 0 1px rgba(77,163,255,.24);
   }
 
   #auth-view .form-card {
@@ -1512,14 +1512,14 @@
   }
   #auth-view .input-field::placeholder { color: #717479; }
   #auth-view .input-field:focus {
-    border-color: rgba(143,245,255,.6);
-    box-shadow: 0 0 0 3px rgba(143,245,255,.09);
+    border-color: rgba(77,163,255,.6);
+    box-shadow: 0 0 0 3px rgba(77,163,255,.09);
   }
   #auth-view .input-field:-webkit-autofill,
   #auth-view .input-field:-webkit-autofill:hover,
   #auth-view .input-field:-webkit-autofill:focus {
     -webkit-text-fill-color: #f4f6f7;
-    box-shadow: 0 0 0 1000px #151719 inset, 0 0 0 3px rgba(143,245,255,.08);
+    box-shadow: 0 0 0 1000px #151719 inset, 0 0 0 3px rgba(77,163,255,.08);
     caret-color: var(--cyan);
   }
   #auth-view .submit-btn {
@@ -1527,7 +1527,7 @@
     color: #071012;
     border-radius: 10px;
     background: linear-gradient(135deg, #effeff, var(--cyan));
-    box-shadow: 0 10px 28px rgba(0,240,255,.13);
+    box-shadow: 0 10px 28px rgba(26,133,255,.13);
   }
   #auth-view .google-btn {
     min-height: 42px;
@@ -1581,7 +1581,9 @@
   /* Material Symbols */
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 </style>
-<link rel="stylesheet" href="tailwind.generated.css?v=20260804">
+<link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
+<link rel="stylesheet" href="playstation.css?v=ps-20261102a">
+<script src="playstation.js?v=ps-20261102a" defer></script>
 </head>
 <body>
 
@@ -1873,7 +1875,7 @@
 </div>
 
 <!-- Nav -->
-<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom:1px solid rgba(0,240,255,0.08);">
+<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom:1px solid rgba(26,133,255,0.08);">
   <!-- Fila 1 (escritorio): logo, buscador y redes -->
   <div class="dt-nav-top">
     <a href="index.html" class="dt-nav-top-logo">DimensionTres</a>
@@ -1896,18 +1898,18 @@
     <!-- Izquierda (celular): menú y lupa -->
     <div class="dt-nav-side">
       <button id="menu-btn" onclick="toggleMenu()"
-        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#00f0ff] transition-all"
+        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#1a85ff] transition-all"
         aria-label="Abrir menú">
         <span id="ham-1" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
         <span id="ham-2" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
         <span id="ham-3" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
       </button>
       <button id="dt-search-toggle" type="button" onclick="dtToggleMobileSearch()"
-        class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]"
+        class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]"
         aria-label="Buscar" aria-expanded="false">search</button>
     </div>
 
-    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#00f0ff] italic tracking-tighter uppercase font-headline shrink-0">DimensionTres</a>
+    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline shrink-0">DimensionTres</a>
     <!-- Desplegable "Productos" (escritorio). Lo completa menu-categorias.js -->
     <div class="dt-mega-wrap">
       <button id="dt-mega-toggle" type="button" class="dt-mega-toggle"
@@ -1920,15 +1922,15 @@
     </div>
 
     <div class="hidden md:flex items-center space-x-6 lg:space-x-8 font-headline tracking-tight uppercase font-bold text-sm lg:text-base">
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="index.html">Inicio</a>
-      <a class="text-[#adaaaa] hover:text-[#00f0ff] transition-all" href="catalogo.html">Catálogo</a>
-      <a class="text-[#00f0ff] border-b-2 border-[#00f0ff] pb-1 transition-all" href="cuenta.html">Mi Cuenta</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html">Inicio</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="catalogo.html">Catálogo</a>
+      <a class="text-[#1a85ff] border-b-2 border-[#1a85ff] pb-1 transition-all" href="cuenta.html">Mi Cuenta</a>
     </div>
     
     <div class="flex items-center gap-3 md:gap-4">
-      <a href="cuenta.html"><button class="material-symbols-outlined text-[#00f0ff] hover:text-[#00f0ff] transition-all text-[22px]">person</button></a>
+      <a href="cuenta.html"><button class="material-symbols-outlined text-[#1a85ff] hover:text-[#1a85ff] transition-all text-[22px]">person</button></a>
       <div class="relative">
-        <button data-cart-btn class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px] relative" onclick="window.location.href='carrito.html'">shopping_cart</button>
+        <button data-cart-btn class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px] relative" onclick="window.location.href='carrito.html'">shopping_cart</button>
       </div>
 </div>
   </div>
@@ -1945,25 +1947,25 @@
 <!-- Menú lateral de celular -->
 <div id="drawer-backdrop" onclick="closeMenu()" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" style="transition: opacity 0.3s;"></div>
 
-<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(0,240,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
+<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
 
   <div class="dt-drawer-shell">
 
     <!-- Cabecera -->
-    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(0,240,255,0.08)]">
-    <a href="index.html" class="text-lg font-black text-[#00f0ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
-    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#00f0ff] transition-all text-[22px]">close</button>
+    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(26,133,255,0.08)]">
+    <a href="index.html" class="text-lg font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
+    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">close</button>
   </div>
 
     <!-- Contenido con scroll: enlaces y categorías -->
     <div class="dt-drawer-body">
 
       <nav class="flex flex-col gap-1 px-5 pt-4 pb-2">
-    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
-    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
-    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
-    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
-    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#00f0ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
+    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
+    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
+    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
+    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
+    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
       </nav>
 
       <p class="dt-menu-titulo">Categorías</p>
@@ -1985,10 +1987,10 @@
 
 <footer></footer>
 
-<script src="shared.js?v=redes-20260918"></script>
-<script src="cookie-notice.js?v=20260918"></script>
-<script src="nav.js?v=mobile-menu-whatsapp-fix-20260623"></script>
-<script src="menu-categorias.js?v=notebooks-setup-20260929"></script>
+<script src="shared.js?v=ps-20261102a"></script>
+<script src="cookie-notice.js?v=ps-20261102a"></script>
+<script src="nav.js?v=ps-20261102a"></script>
+<script src="menu-categorias.js?v=ps-20261102a"></script>
 <script src="config.js?v=invid-1515-30-20260810"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="img/producto-imagenes-ml.js?v=ml-csv-20260603"></script>
@@ -1998,8 +2000,8 @@
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
 <script src="supabase-client.js?v=sin-procesadores-20261016"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
-<script src="search-global.js?v=buscador-20261001"></script>
-<script src="cart.js?v=sin-stock-oculto-20261030c"></script>
+<script src="search-global.js?v=ps-20261102a"></script>
+<script src="cart.js?v=ps-20261102a"></script>
 <script>
 // Cuenta del cliente
 
@@ -2471,7 +2473,7 @@ function downloadOrderReceipt(orderKey, event) {
     .top { display: flex; justify-content: space-between; gap: 24px; border-bottom: 2px solid #00d8e8; padding-bottom: 18px; }
     h1 { margin: 0; font-size: 26px; text-transform: uppercase; }
     h2 { margin: 4px 0 0; font-size: 15px; color: #555; font-weight: 400; }
-    .brand { color: #00aebd; font-weight: 800; letter-spacing: .08em; }
+    .brand { color: #4da3ff; font-weight: 800; letter-spacing: .08em; }
     .meta { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .box { border: 1px solid #e2e6e8; border-radius: 12px; padding: 14px; }
     .label { display: block; color: #6b7280; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
@@ -2482,7 +2484,7 @@ function downloadOrderReceipt(orderKey, event) {
     small { display: block; margin-top: 4px; color: #777; }
     .totals { margin-left: auto; margin-top: 24px; width: min(340px, 100%); }
     .line { display: flex; justify-content: space-between; padding: 8px 0; color: #444; }
-    .total { font-size: 24px; font-weight: 900; color: #00aebd; border-top: 1px solid #e5e7eb; margin-top: 8px; padding-top: 14px; }
+    .total { font-size: 24px; font-weight: 900; color: #4da3ff; border-top: 1px solid #e5e7eb; margin-top: 8px; padding-top: 14px; }
     .note { margin-top: 28px; color: #666; font-size: 13px; line-height: 1.5; }
     @media print { body { background: #fff; padding: 0; } .receipt { box-shadow: none; border-radius: 0; } }
   </style>

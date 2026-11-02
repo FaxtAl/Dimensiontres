@@ -80,9 +80,40 @@ function initHomeHeroCarousel() {
   var current = 0;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Miniaturas debajo del banner: tocar una lleva a ese banner.
+  var thumbsEl = document.getElementById('home-hero-miniaturas');
+  var thumbs = [];
+  if (thumbsEl) {
+    HOME_HERO_IMAGES.forEach(function(item, index) {
+      var thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'home-hero-miniatura';
+      thumb.setAttribute('aria-label', item.alt);
+      var img = document.createElement('img');
+      img.src = item.srcSmall || item.src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      thumb.appendChild(img);
+      thumb.addEventListener('click', function() {
+        normalize();
+        if (index !== current) goTo(index, true);
+        restart();
+      });
+      thumbsEl.appendChild(thumb);
+      thumbs.push(thumb);
+    });
+  }
+
   function setActiveDot() {
     dots.forEach(function(dot, index) {
       dot.classList.toggle('is-active', index === current % total);
+    });
+    thumbs.forEach(function(thumb, index) {
+      var activa = index === current % total;
+      thumb.classList.toggle('is-active', activa);
+      if (activa) thumb.setAttribute('aria-current', 'true');
+      else thumb.removeAttribute('aria-current');
     });
   }
 
@@ -176,7 +207,7 @@ function initHomeHeroCarousel() {
     track.style.transform = 'translateX(' + (-(current * (cardW + gap))) + 'px)';
 
     dots.forEach(function(dot, index) {
-      dot.style.background = index === current ? '#8ff5ff' : '#262626';
+      dot.style.background = index === current ? '#4da3ff' : '#262626';
       dot.style.width = index === current ? '20px' : '8px';
     });
   }
@@ -303,7 +334,7 @@ function checkStoreStatus() {
     badge.innerHTML = '<span style="color:#00f0e0">&bull;</span> Abierto ahora';
     badge.style.color = '#00f0e0';
     badge.style.borderColor = '#00f0e0';
-    badge.style.background = 'rgba(0,240,224,0.07)';
+    badge.style.background = 'rgba(10,100,200,0.07)';
   } else {
     var closedText = status.reason === 'holiday' ? 'Cerrado por feriado' :
                      (status.reason === 'sunday' ? 'Cerrado hoy' : 'Cerrado ahora');
@@ -1158,7 +1189,7 @@ function setHomeAdminBadge(cantidad) {
     if (!badge) {
       badge = document.createElement('span');
       badge.className = 'dt-badge';
-      badge.style.cssText = 'position:absolute;top:-8px;right:-14px;background:#b90afc;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none;z-index:10;border-radius:9px;';
+      badge.style.cssText = 'position:absolute;top:-8px;right:-14px;background:#5b6cff;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none;z-index:10;border-radius:9px;';
       link.appendChild(badge);
     }
     badge.textContent = cantidad > 99 ? '99+' : cantidad;

@@ -1,0 +1,175 @@
+/* playstation.css - Estilo inspirado en PlayStation: azul sobre base oscura.
+   Se carga después de shared.css y de los estilos de cada página.
+   Los efectos de fondo usan solo transform y opacity (sin desenfoque) para que el scroll sea fluido. */
+
+:root {
+  --ps-azul: #0070d1;
+  --ps-azul-claro: #4da3ff;
+  --ps-azul-hondo: #003791;
+  --ps-indigo: #5b6cff;
+  --ps-fondo: #070b14;
+}
+
+html, html.dark { background-color: var(--ps-fondo) !important; }
+body, body.bg-background { background-color: transparent !important; }
+
+/* ---------- Fondo: resplandor + ondas + símbolos ---------- */
+.ps-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 85% -10%, rgba(0, 112, 209, .38), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(0, 55, 145, .45), transparent 70%),
+    linear-gradient(180deg, #070b14 0%, #060a12 100%);
+}
+
+.ps-ondas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 46vh;
+  opacity: .5;
+  will-change: transform;
+}
+.ps-ondas svg { display: block; width: 100%; height: 100%; }
+.ps-ondas-1 { animation: ps-onda 46s linear infinite; }
+.ps-ondas-2 { animation: ps-onda 72s linear infinite reverse; opacity: .32; bottom: 2vh; }
+@keyframes ps-onda { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+.ps-simbolo {
+  position: absolute;
+  color: var(--ps-azul-claro);
+  opacity: .07;
+  will-change: transform;
+  animation: ps-deriva 26s ease-in-out infinite alternate;
+}
+.ps-simbolo svg { display: block; width: 100%; height: 100%; }
+.ps-simbolo-i { transform: translate3d(0, calc(var(--ps-scroll, 0) * var(--ps-vel, -.1) * 1px), 0); }
+@keyframes ps-deriva {
+  from { translate: 0 0; rotate: -6deg; }
+  to   { translate: 14px -22px; rotate: 8deg; }
+}
+
+/* ---------- Escuadras y halos viejos por sección ---------- */
+.dt-seccion::before,
+.dt-seccion::after { display: none !important; }
+.dt-seccion > .dt-halo {
+  background: radial-gradient(ellipse at center, rgba(0, 112, 209, .12), transparent 70%) !important;
+}
+#destacados { background: rgba(4, 12, 32, .62) !important; border-color: rgba(77, 163, 255, .14) !important; }
+
+/* ---------- Títulos: más livianos, como playstation.com ---------- */
+main h2, main .setup-section-head h2 {
+  font-style: normal !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: -.01em !important;
+}
+#inicio h1 { font-style: normal !important; }
+
+/* ---------- Botones en píldora ---------- */
+button.bg-gradient-to-br,
+a.bg-gradient-to-br,
+.feat-btn,
+.home-ver-catalogo { border-radius: 9999px !important; }
+button.bg-gradient-to-br,
+a.bg-gradient-to-br {
+  color: #fff !important;
+  box-shadow: 0 8px 26px rgba(0, 112, 209, .38);
+}
+#inicio .home-hero-texto button:nth-child(2),
+#inicio .home-hero-texto .flex button:last-child {
+  background: #fff !important;
+  color: #0b0d12 !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+}
+
+/* ---------- Tarjetas de producto y juego ---------- */
+.featured-card {
+  border-radius: 12px !important;
+  transition: box-shadow .28s ease, border-color .28s ease !important;
+  border: 1px solid rgba(77, 163, 255, .1);
+}
+.featured-card:hover {
+  border-color: rgba(77, 163, 255, .85) !important;
+  box-shadow: inset 0 0 0 1px rgba(77, 163, 255, .55), inset 0 -40px 50px -30px rgba(0, 112, 209, .45);
+}
+.featured-card .feat-img-wrap { position: relative; overflow: hidden; }
+.featured-card .feat-card-img { transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+.featured-card:hover .feat-card-img { transform: scale(1.07); }
+.featured-card .feat-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+.featured-card:hover .feat-img-wrap::after { transform: translateX(120%); }
+
+.ps-plataforma {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #fff;
+  color: #0b0d12;
+  font: 800 .68rem/1.4 "Space Grotesk", sans-serif;
+  letter-spacing: .04em;
+}
+
+.home-category-card { transition: filter .28s ease; }
+.home-category-card:hover { filter: brightness(1.12); }
+
+/* ---------- Móvil y accesibilidad ---------- */
+@media (max-width: 767px) {
+  .ps-ondas { height: 30vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-ondas, .ps-simbolo { animation: none !important; }
+  .ps-simbolo-i { transform: none !important; }
+  .featured-card, .featured-card .feat-card-img, .home-category-card { transition: none !important; }
+  .featured-card .feat-img-wrap::after { display: none; }
+}
+
+/* ---------- Cintas de título de cada fila ---------- */
+.setup-cat-banner h3 { color: #fff !important; font-weight: 700; }
+
+/* ---------- Dejar ver el fondo en las demás páginas ---------- */
+main.legal-page,
+main.payment-result-page { background: transparent !important; }
+.payment-result-card { background: rgba(10, 18, 36, .72) !important; border-color: rgba(77, 163, 255, .18) !important; }
+
+/* ---------- Cabecera de "Componentes para tu próxima PC" ---------- */
+.setup-section-head {
+  max-width: 760px;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+.setup-section-eyebrow {
+  display: inline-block;
+  margin-bottom: .6rem;
+  color: var(--ps-azul-claro);
+  font: 800 .75rem "Space Grotesk", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+main .setup-section-head h2 {
+  margin: 0 0 .75rem;
+  color: #fff;
+  font-size: clamp(1.75rem, 4.2vw, 2.75rem) !important;
+  line-height: 1.12;
+}
+.setup-section-head p {
+  margin: 0;
+  color: #b4c3dc;
+  font: 500 clamp(.95rem, 2vw, 1.1rem)/1.5 "Manrope", sans-serif;
+}

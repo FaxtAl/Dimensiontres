@@ -30,20 +30,20 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0,240,255,0.04) 0%, transparent 60%);
+  background: linear-gradient(135deg, rgba(26,133,255,0.04) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
   z-index: 1;
 }
 .cat-card:hover {
-  border-color: rgba(143,245,255,0.25);
+  border-color: rgba(77,163,255,0.25);
   transform: translateY(-3px);
-  box-shadow: 0 12px 40px rgba(0,240,255,0.08);
+  box-shadow: 0 12px 40px rgba(26,133,255,0.08);
 }
 .cat-card:hover::before { opacity: 1; }
 .cat-card:hover .cat-img { transform: scale(1.07); }
 .cat-card:hover .cat-line { width: 100%; }
-.cat-card:hover .cat-icon { color: #8ff5ff; }
+.cat-card:hover .cat-icon { color: #4da3ff; }
 .cat-card:hover .cat-arrow { opacity: 1; transform: translateX(0); }
 
 .cat-img {
@@ -57,7 +57,7 @@ body::after {
   bottom: 0; left: 0;
   height: 2px;
   width: 0;
-  background: linear-gradient(90deg, #8ff5ff, #00deec);
+  background: linear-gradient(90deg, #4da3ff, #0a64c8);
   transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   z-index: 5;
 }
@@ -92,15 +92,15 @@ body::after {
 }
 .filter-pill:hover,
 .filter-pill.active {
-  border-color: rgba(143,245,255,0.4);
-  color: #8ff5ff;
-  background: rgba(143,245,255,0.06);
+  border-color: rgba(77,163,255,0.4);
+  color: #4da3ff;
+  background: rgba(77,163,255,0.06);
 }
 
 /* ── Search glow on focus ── */
 #search-catalog:focus {
-  box-shadow: 0 0 0 1px rgba(143,245,255,0.3), 0 0 20px rgba(143,245,255,0.06);
-  border-color: rgba(143,245,255,0.4) !important;
+  box-shadow: 0 0 0 1px rgba(77,163,255,0.3), 0 0 20px rgba(77,163,255,0.06);
+  border-color: rgba(77,163,255,0.4) !important;
 }
 
 /* ── Hidden cards for filter ── */
