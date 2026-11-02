@@ -2,7 +2,7 @@
 Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo que ya no aporte.
 
 ## Estado actual
-- Rama `rediseno-playstation` con el rediseño PlayStation y la regla de stock (commit `6d98c39`). Aún sin combinar; el repo no tiene rama `dev`.
+- Rediseño PlayStation y regla de stock ya combinados en `dev` (commit `1378ef5`). `main` sigue sin esos cambios y no se subió nada con push.
 - Versión de caché actual: `ps-20261102a`. Zip para DonWeb: `despliegue-sin-stock.zip` (ignorado por git).
 
 ## Decisiones (y por qué)
@@ -17,4 +17,5 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 ## Próximos pasos
 - Revisar en el local el programa que sube Access a Supabase (PC1 y PC2).
 - Migración a WooCommerce por etapas (Access sigue mandando); empezar en WordPress Stage.
-- Proponer crear `dev` y combinar `rediseno-playstation` ahí tras revisar.
+- Subir a DonWeb lo de `dev` (zip `despliegue-sin-stock.zip` cubre solo parte) y después pasar a `main` cuando el responsable lo pida.
+- Borrar la rama `rediseno-playstation` si ya no se necesita.
