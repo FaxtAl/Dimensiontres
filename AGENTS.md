@@ -21,7 +21,7 @@ Tienda online de DimensionTres (hardware, gaming y servicio técnico, Villa Mar�
 - La regla vive en `dtFiltrarProductosVisibles` (`cart.js`). Toda lista nueva de productos debe pasar por ella.
 - Si el local tiene stock de un producto, se esconde el mismo producto de Invid.
 - Las fichas con link directo se abren aunque no haya stock.
-- Invid: dólar 1515, margen 30 %, mínimo $30.000.
+- Invid: dólar 1570, margen 30 %, mínimo $30.000.
 
 ## Forma de trabajar
 - Cambios pequeños y enfocados. Tareas grandes o refactors: plan antes de código.
