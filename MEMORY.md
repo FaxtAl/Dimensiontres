@@ -13,6 +13,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 ## Aprendizajes y errores a evitar
 - El buscador global no filtraba y mostraba productos "Sin stock": toda lista nueva debe pasar por el filtro.
 - Sin dato de stock cuenta como sin stock; si Access no manda número, el producto desaparece.
+- Fotos de Invid rotas (2026-11-05): `catalogo_invid_producto` devuelve `imagen_url` sin la barra ("www.invidcomputers.comimages/..."). Se repara en `normalizeRemoteImageUrl` (`supabase-client.js`, versión `fotos-invid-20261105`); el origen del error está en el programa de sincronización del local (PC2) y sigue sin corregir.
 
 ## Próximos pasos
 - Revisar en el local el programa que sube Access a Supabase (PC1 y PC2).

@@ -531,6 +531,8 @@
     var value = String(url || '').trim().replace(/^["']|["']$/g, '');
     if (!value) return '';
     value = value.replace(/\\\//g, '/').replace(/\s+/g, '%20');
+    // Algunas URL de Invid llegan sin la barra tras el dominio ("...comimages/x.png").
+    value = value.replace(/(invidcomputers\.com)(?=[A-Za-z0-9])/i, '$1/');
     if (value.indexOf('//') === 0) value = 'https:' + value;
     if (/^http:\/\//i.test(value)) value = value.replace(/^http:\/\//i, 'https://');
     if (/^(www\.|invidcomputers\.com|api\.|cdn\.)/i.test(value)) value = 'https://' + value;
