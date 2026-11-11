@@ -91,9 +91,10 @@ window.isOutOfStockProduct = isOutOfStockProduct;
 /* Reglas de que se muestra en el catalogo.
    1) Sin stock no se muestra (vuelve solo cuando Access manda stock otra vez).
       Las consolas PlayStation son la excepcion: se venden por encargo.
-   2) Si tenemos el producto en el local con stock, se esconde el mismo
-      producto de Invid. Cuando el local se queda sin unidades, el de Invid
-      vuelve a aparecer solo, porque todo se calcula con el stock del momento. */
+   2) Si el mismo producto esta en el local con stock y en Invid, se muestra
+      el de precio mas alto y se esconde el mas barato (empate: el del local).
+      Cuando el local se queda sin unidades, el de Invid vuelve a aparecer
+      solo, porque todo se calcula con el stock del momento. */
 
 // Palabras que no distinguen un producto de otro: no sirven para comparar.
 var DT_PALABRAS_COMUNES = [
@@ -167,11 +168,26 @@ function dtFiltrarProductosVisibles(lista) {
   });
   if (!localesConStock.length) return conStock;
 
-  return conStock.filter(function(item) {
-    if (!dtEsDeProveedor(item)) return true;
-    return !localesConStock.some(function(local) {
-      return dtEsElMismoProducto(local, item);
+  // 3) Si el mismo producto esta en el local y en Invid, se muestra el de
+  //    precio mas alto y se esconde el mas barato. Si el precio es igual o
+  //    falta alguno de los dos, gana el del local.
+  var escondidos = [];
+  conStock.forEach(function(item) {
+    if (!dtEsDeProveedor(item)) return;
+    localesConStock.forEach(function(local) {
+      if (!dtEsElMismoProducto(local, item)) return;
+      var precioLocal = Number(local.price) || 0;
+      var precioInvid = Number(item.price) || 0;
+      if (precioLocal > 0 && precioInvid > precioLocal) {
+        escondidos.push(local);
+      } else {
+        escondidos.push(item);
+      }
     });
+  });
+
+  return conStock.filter(function(item) {
+    return escondidos.indexOf(item) === -1;
   });
 }
 
