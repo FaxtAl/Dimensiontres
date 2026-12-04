@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #02030a; }
+    #k-bg { position: absolute; inset: 0;
+      background: radial-gradient(60% 34% at 50% 60%, rgba(0,110,255,.6), rgba(40,0,160,.25) 55%, transparent 80%), #02030a; }
+    #k-rays { position: absolute; left: -460px; top: 200px; width: 2000px; height: 2000px; opacity: .35;
+      background: repeating-conic-gradient(from 0deg, rgba(120,170,255,.55) 0deg 4deg, transparent 4deg 18deg);
+      -webkit-mask: radial-gradient(circle, #000 10%, transparent 60%); mask: radial-gradient(circle, #000 10%, transparent 60%); }
+    #k-stage { position: absolute; inset: 0; }
+    #k-ps5-wrap { position: absolute; left: 60px; top: 760px; width: 960px; }
+    #k-ps5 { width: 100%; display: block; filter: drop-shadow(0 40px 60px rgba(0,80,255,.5)); }
+    #k-pad-wrap { position: absolute; left: 520px; top: 1000px; width: 500px; }
+    #k-pad { width: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.7)); }
+    .k-word { position: absolute; left: 0; width: 100%; text-align: center; font-family: "Space Grotesk"; font-weight: 700;
+      line-height: .9; letter-spacing: -0.04em; text-transform: uppercase; }
+    #k-w1 { top: 250px; font-size: 140px; color: #fff; }
+    #k-w2 { top: 380px; font-size: 200px; color: #2b7bff; text-shadow: 0 0 70px rgba(43,123,255,.9); }
+    #k-wave { position: absolute; left: 40px; top: 120px; width: 1000px; height: 1000px; border-radius: 50%;
+      border: 10px solid #fff; }
+    #k-flash { position: absolute; inset: 0; background: #fff; }
+  </style>
+  <div id="root" data-composition-id="combo" data-width="1080" data-height="1920">
+    <div id="k-bg"></div>
+    <div id="k-rays" data-layout-ignore></div>
+    <div id="k-stage">
+      <div id="k-ps5-wrap"><img id="k-ps5" src="assets/img/ps5.png" alt="Consola PlayStation 5" /></div>
+      <div id="k-pad-wrap" data-layout-allow-overlap><img id="k-pad" src="assets/img/dualsense.png" alt="Joystick DualSense" /></div>
+      <div id="k-wave" data-layout-ignore></div>
+      <div id="k-w1" class="k-word">El combo</div>
+      <div id="k-w2" class="k-word">perfecto</div>
+    </div>
+    <div id="k-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k-flash", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+    tl.fromTo("#k-rays", { rotation: 0, scale: 0.8 }, { rotation: 40, scale: 1.1, duration: 3.2, ease: "none" }, 0);
+    // Los dos productos se juntan desde lados opuestos.
+    tl.fromTo("#k-ps5-wrap", { x: -1100, scale: 0.8 }, { x: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0.05);
+    tl.fromTo("#k-pad-wrap", { x: 900, y: 200, rotation: 40 }, { x: 0, y: 0, rotation: -8, duration: 0.55, ease: "expo.out" }, 0.15);
+    // Impacto del título.
+    tl.fromTo("#k-w1", { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.in" }, 0.45);
+    tl.fromTo("#k-w2", { scale: 3.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.in" }, 0.6);
+    tl.fromTo("#k-wave", { scale: 0.2, opacity: 0.9 }, { scale: 1.8, opacity: 0, duration: 0.7, ease: "expo.out" }, 0.9);
+    tl.fromTo("#k-stage", { x: 0 }, { keyframes: [{ x: 20, duration: 0.04 }, { x: -16, duration: 0.04 }, { x: 10, duration: 0.04 }, { x: -4, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 0.9);
+    // Respiración lenta mientras se mira.
+    tl.fromTo("#k-ps5", { scale: 1 }, { scale: 1.05, duration: 2.1, ease: "sine.inOut" }, 1.0);
+    tl.fromTo("#k-pad", { y: 0, rotation: 0 }, { y: -20, rotation: 4, duration: 2.1, ease: "sine.inOut" }, 1.0);
+    // Salida hacia el cierre.
+    tl.to("#k-stage", { scale: 0.6, opacity: 0, duration: 0.35, ease: "power3.in" }, 2.85);
+    window.__timelines["combo"] = tl;
+  </script>
+</template>

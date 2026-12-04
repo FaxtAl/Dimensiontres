@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #03030c; }
+    #j-bg { position: absolute; inset: 0;
+      background: radial-gradient(55% 32% at 50% 48%, rgba(70,60,255,.55), rgba(0,80,255,.2) 50%, transparent 78%), #03030c; }
+    #j-stage { position: absolute; inset: 0; }
+    .j-sym { position: absolute; width: 150px; height: 150px; left: 465px; top: 684px; }
+    .j-sym svg { width: 100%; height: 100%; overflow: visible; }
+    .j-sym * { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    #j-ring { position: absolute; left: 140px; top: 359px; width: 800px; height: 800px; border-radius: 50%;
+      border: 6px solid #8fb8ff; box-shadow: 0 0 60px rgba(120,160,255,.8), inset 0 0 60px rgba(120,160,255,.5); }
+    #j-pad-wrap { position: absolute; left: 160px; top: 500px; width: 760px; }
+    #j-pad { width: 100%; display: block; filter: drop-shadow(0 40px 70px rgba(60,90,255,.6)); }
+    #j-title { position: absolute; top: 240px; left: 0; width: 100%; text-align: center; white-space: nowrap;
+      font-family: "Space Grotesk"; font-weight: 700; font-size: 150px; letter-spacing: -0.02em; color: #fff; line-height: 1; }
+    #j-title span { display: inline-block; }
+    #j-sub { position: absolute; top: 410px; left: 0; width: 100%; text-align: center;
+      font-family: "Manrope"; font-weight: 700; font-size: 46px; color: #a9c6ff; }
+    .j-chip { position: absolute; left: 50%; font-family: "Manrope"; font-weight: 800; font-size: 44px; color: #fff;
+      padding: 18px 40px; border-radius: 999px; border: 2px solid rgba(160,170,255,.85);
+      background: rgba(40,30,140,.55); box-shadow: 0 0 30px rgba(90,90,255,.5); white-space: nowrap; }
+    #j-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="joystick" data-width="1080" data-height="1920">
+    <div id="j-bg"></div>
+    <div id="j-stage">
+      <div id="j-ring" data-layout-ignore></div>
+      <div id="j-y1" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><path d="M50 12 L90 82 L10 82 Z" stroke="#3ee0b0"/></svg></div>
+      <div id="j-y2" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" stroke="#ff5a6e"/></svg></div>
+      <div id="j-y3" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#7aa8ff"/></svg></div>
+      <div id="j-y4" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><rect x="16" y="16" width="68" height="68" stroke="#ff8ad8"/></svg></div>
+      <div id="j-y5" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><path d="M50 12 L90 82 L10 82 Z" stroke="#3ee0b0"/></svg></div>
+      <div id="j-y6" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" stroke="#ff5a6e"/></svg></div>
+      <div id="j-y7" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#7aa8ff"/></svg></div>
+      <div id="j-y8" class="j-sym" data-layout-ignore><svg viewBox="0 0 100 100"><rect x="16" y="16" width="68" height="68" stroke="#ff8ad8"/></svg></div>
+      <div id="j-pad-wrap"><img id="j-pad" src="assets/img/dualsense.png" alt="Joystick DualSense" /></div>
+      <div id="j-title"><span>D</span><span>U</span><span>A</span><span>L</span><span>S</span><span>E</span><span>N</span><span>S</span><span>E</span></div>
+      <div id="j-sub">Sentí cada disparo en tus manos</div>
+      <div id="j-chip1" class="j-chip" style="top:1040px">Respuesta háptica</div>
+      <div id="j-chip2" class="j-chip" style="top:1130px">Gatillos adaptativos</div>
+      <div id="j-chip3" class="j-chip" style="top:1220px">Micrófono integrado</div>
+    </div>
+    <div id="j-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // El joystick cae girando desde arriba y aterriza con golpe.
+    tl.fromTo("#j-pad-wrap", { y: -1300, rotation: -35, scale: 1.5 }, { y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "power4.in" }, 0.05);
+    tl.fromTo("#j-stage", { y: 0 }, { keyframes: [{ y: 22, duration: 0.05 }, { y: -14, duration: 0.05 }, { y: 7, duration: 0.05 }, { y: 0, duration: 0.05 }] }, 0.65);
+    tl.fromTo("#j-ring", { scale: 0.3, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.8, ease: "expo.out" }, 0.65);
+    tl.fromTo("#j-pad", { scale: 1, rotation: 0 }, { scale: 1.08, rotation: 3, duration: 3.4, ease: "sine.inOut" }, 0.8);
+    // Los símbolos explotan hacia afuera desde el joystick.
+    const dest = [[-430,-240,-40],[430,-220,30],[-440,150,60],[440,170,-50],[-330,330,90],[330,330,-80],[460,-20,120],[-460,-30,-110]];
+    dest.forEach(([x, y, r], i) => {
+      const id = "#j-y" + (i + 1);
+      tl.fromTo(id, { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: 0 }, { x, y, scale: i < 4 ? 1 : 0.65, opacity: 1, rotation: r, duration: 0.9, ease: "expo.out" }, 0.66 + i * 0.03);
+      tl.to(id, { x: x * 1.15, y: y * 1.15 - 40, rotation: r * 1.6, duration: 3.0, ease: "none" }, 1.56 + i * 0.03);
+    });
+    // Título letra por letra.
+    tl.fromTo("#j-title span", { y: 120, opacity: 0, rotationX: -90 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.45, ease: "back.out(2)", stagger: 0.04 }, 0.75);
+    tl.fromTo("#j-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.15);
+    ["#j-chip1", "#j-chip2", "#j-chip3"].forEach((id, i) => {
+      const t = 1.45 + i * 0.35;
+      tl.fromTo(id, { xPercent: -50, scale: 0.3, opacity: 0, y: 30 }, { xPercent: -50, scale: 1, opacity: 1, y: 0, duration: 0.35, ease: "back.out(2.5)" }, t);
+    });
+    // Salida: zoom hacia el joystick y destello.
+    tl.to("#j-pad-wrap", { scale: 3.5, duration: 0.45, ease: "power3.in" }, 4.3);
+    tl.to(["#j-title", "#j-sub", "#j-chip1", "#j-chip2", "#j-chip3"], { opacity: 0, duration: 0.25 }, 4.3);
+    tl.fromTo("#j-flash", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.in" }, 4.6);
+    window.__timelines["joystick"] = tl;
+  </script>
+</template>

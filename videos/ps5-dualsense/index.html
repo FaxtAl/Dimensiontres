@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02030a; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html"
+        data-start="0" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="consola" data-composition-id="consola" data-composition-src="compositions/consola.html"
+        data-start="2.6" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="joystick" data-composition-id="joystick" data-composition-src="compositions/joystick.html"
+        data-start="7.6" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="combo" data-composition-id="combo" data-composition-src="compositions/combo.html"
+        data-start="12.4" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html"
+        data-start="15.6" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Efectos de sonido: cada uno cae un cuadro después de su golpe en pantalla -->
+      <audio id="sfx-salida-gancho" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.2" data-duration="0.575" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-golpe-consola" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="3.15" data-duration="2.116" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-chip-c1" class="clip" src="assets/sfx/pop.mp3" data-start="3.9" data-duration="0.72" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="sfx-chip-c2" class="clip" src="assets/sfx/pop.mp3" data-start="4.25" data-duration="0.72" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="sfx-chip-c3" class="clip" src="assets/sfx/pop.mp3" data-start="4.6" data-duration="0.72" data-track-index="8" data-volume="0.7"></audio>
+      <audio id="sfx-salida-consola" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.2" data-duration="0.575" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-golpe-joystick" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="8.18" data-duration="2.116" data-track-index="4" data-volume="0.42"></audio>
+      <audio id="sfx-chip-j1" class="clip" src="assets/sfx/pop.mp3" data-start="9.05" data-duration="0.72" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="sfx-chip-j2" class="clip" src="assets/sfx/pop.mp3" data-start="9.4" data-duration="0.72" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="sfx-chip-j3" class="clip" src="assets/sfx/pop.mp3" data-start="9.75" data-duration="0.72" data-track-index="8" data-volume="0.7"></audio>
+      <audio id="sfx-salida-joystick" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.9" data-duration="0.575" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-subida-combo" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="10.8" data-duration="5.544" data-track-index="6" data-volume="0.6"></audio>
+      <audio id="sfx-entrada-combo" class="clip" src="assets/sfx/whoosh.mp3" data-start="12.42" data-duration="0.575" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-golpe-combo" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="13.23" data-duration="2.116" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-salida-combo" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="15.2" data-duration="0.575" data-track-index="3" data-volume="0.55"></audio>
+      <audio id="sfx-brillo-marca" class="clip" src="assets/sfx/sparkle.mp3" data-start="15.85" data-duration="1.802" data-track-index="5" data-volume="0.5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

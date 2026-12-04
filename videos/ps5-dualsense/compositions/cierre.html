@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #02030a; }
+    #e-bg { position: absolute; inset: 0;
+      background: radial-gradient(70% 30% at 50% 45%, rgba(0,100,255,.45), transparent 75%), #02030a; }
+    #e-prods { position: absolute; left: 0; top: 1010px; width: 100%; height: 360px; }
+    #e-ps5 { position: absolute; left: 60px; top: 30px; width: 640px; filter: drop-shadow(0 30px 40px rgba(0,80,255,.45)); }
+    #e-pad { position: absolute; left: 640px; top: 90px; width: 380px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.7)); }
+    #e-kicker { position: absolute; top: 300px; left: 0; width: 100%; text-align: center;
+      font-family: "Manrope"; font-weight: 700; font-size: 48px; color: #a9c6ff; }
+    #e-brand { position: absolute; top: 380px; left: 0; width: 100%; text-align: center; white-space: nowrap;
+      font-family: "Space Grotesk"; font-weight: 700; font-size: 136px; letter-spacing: -0.04em; color: #fff; line-height: 1; }
+    #e-brand b { margin-left: -0.05em; color: #2b7bff; text-shadow: 0 0 50px rgba(43,123,255,.8); font-weight: 700; }
+    #e-place { position: absolute; top: 540px; left: 0; width: 100%; text-align: center;
+      font-family: "Manrope"; font-weight: 700; font-size: 42px; color: #fff; letter-spacing: .08em; }
+    #e-cta { position: absolute; top: 680px; left: 50%; font-family: "Space Grotesk"; font-weight: 700; font-size: 58px;
+      color: #fff; background: linear-gradient(90deg, #0a5cff, #2b7bff); padding: 26px 64px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 0 50px rgba(43,123,255,.75); }
+    #e-pay { position: absolute; top: 860px; left: 0; width: 100%; text-align: center;
+      font-family: "Manrope"; font-weight: 700; font-size: 38px; color: #a9c6ff; }
+    #e-flash { position: absolute; inset: 0; background: #fff; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="e-bg"></div>
+    <div id="e-prods">
+      <img id="e-ps5" src="assets/img/ps5.png" alt="Consola PlayStation 5" />
+      <img id="e-pad" src="assets/img/dualsense.png" alt="Joystick DualSense" data-layout-allow-overlap />
+    </div>
+    <div id="e-kicker">Llevalos hoy en</div>
+    <div id="e-brand">Dimension<b>Tres</b></div>
+    <div id="e-place">VILLA MARÍA · CÓRDOBA</div>
+    <div id="e-cta">dimensiontres.com</div>
+    <div id="e-pay">Pagá con Mercado Pago</div>
+    <div id="e-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-flash", { opacity: 0.7 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+    tl.fromTo("#e-kicker", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+    tl.fromTo("#e-brand", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.25);
+    tl.fromTo("#e-place", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.6);
+    tl.fromTo("#e-cta", { xPercent: -50, scale: 0.2, opacity: 0 }, { xPercent: -50, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, 0.9);
+    tl.fromTo("#e-cta", { boxShadow: "0 0 50px rgba(43,123,255,.75)" }, { boxShadow: "0 0 110px rgba(43,123,255,1)", duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.4);
+    tl.fromTo("#e-pay", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.2);
+    tl.fromTo("#e-ps5", { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.4);
+    tl.fromTo("#e-pad", { x: 600, opacity: 0, rotation: 30 }, { x: 0, opacity: 1, rotation: -8, duration: 0.6, ease: "expo.out" }, 0.5);
+    tl.fromTo("#e-prods", { y: 0 }, { y: -16, duration: 3.4, ease: "sine.inOut" }, 1.0);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

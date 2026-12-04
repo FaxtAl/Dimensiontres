@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #02030a; }
+    #c-bg { position: absolute; inset: 0;
+      background: radial-gradient(70% 30% at 50% 66%, rgba(0,95,255,.5), transparent 70%),
+                  linear-gradient(180deg, #02030a 0%, #050b24 55%, #02030a 100%); }
+    #c-floor { position: absolute; left: -10%; width: 120%; top: 960px; height: 6px;
+      background: linear-gradient(90deg, transparent, #2b7bff 30%, #9fd0ff 50%, #2b7bff 70%, transparent);
+      box-shadow: 0 0 40px 10px rgba(43,123,255,.6); }
+    #c-giant { position: absolute; left: 0; width: 100%; top: 420px; text-align: center;
+      font-family: "Space Grotesk"; font-weight: 700; font-size: 560px; line-height: 1; letter-spacing: -0.06em;
+      color: transparent; -webkit-text-stroke: 3px rgba(120,170,255,.35); }
+    .c-streak { position: absolute; height: 4px; border-radius: 4px;
+      background: linear-gradient(90deg, transparent, #6fb0ff, #fff); }
+    #c-s1 { top: 600px; width: 700px; } #c-s2 { top: 820px; width: 500px; } #c-s3 { top: 1000px; width: 900px; }
+    #c-s4 { top: 520px; width: 400px; }
+    #c-ps5-wrap { position: absolute; left: 50px; top: 560px; width: 980px; }
+    #c-ps5 { width: 100%; display: block; filter: drop-shadow(0 50px 60px rgba(0,80,255,.45)); }
+    #c-kicker { position: absolute; top: 250px; left: 0; width: 100%; text-align: center;
+      font-family: "Manrope"; font-weight: 800; font-size: 40px; letter-spacing: .4em; color: #6fb0ff; }
+    #c-title { position: absolute; top: 310px; left: 0; width: 100%; text-align: center;
+      font-family: "Space Grotesk"; font-weight: 700; font-size: 150px; line-height: .95; color: #fff; letter-spacing: -0.03em; }
+    #c-chips { position: absolute; top: 1240px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .c-chip { position: absolute; left: 50%; font-family: "Manrope"; font-weight: 800; font-size: 44px; color: #fff;
+      padding: 18px 40px; border-radius: 999px; border: 2px solid rgba(111,176,255,.8);
+      background: rgba(10,40,120,.55); box-shadow: 0 0 30px rgba(43,123,255,.45); white-space: nowrap; }
+    #c-stage { position: absolute; inset: 0; }
+    #c-flash { position: absolute; inset: 0; background: #fff; }
+  </style>
+  <div id="root" data-composition-id="consola" data-width="1080" data-height="1920">
+    <div id="c-bg"></div>
+    <div id="c-stage">
+    <div id="c-giant" data-layout-ignore>PS5</div>
+    <div id="c-floor" data-layout-ignore></div>
+    <div id="c-s1" class="c-streak" data-layout-ignore></div>
+    <div id="c-s2" class="c-streak" data-layout-ignore></div>
+    <div id="c-s3" class="c-streak" data-layout-ignore></div>
+    <div id="c-s4" class="c-streak" data-layout-ignore></div>
+    <div id="c-ps5-wrap" data-layout-allow-overlap><img id="c-ps5" src="assets/img/ps5.png" alt="Consola PlayStation 5" /></div>
+    <div id="c-kicker">Llegó la bestia</div>
+    <div id="c-title">PlayStation 5</div>
+    <div id="c-chip1" class="c-chip" style="top:1010px">SSD ultrarrápido</div>
+    <div id="c-chip2" class="c-chip" style="top:1105px">4K hasta 120 fps</div>
+    <div id="c-chip3" class="c-chip" style="top:1200px">Con lectora de discos</div>
+    </div>
+    <div id="c-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Sale del destello blanco de la escena anterior.
+    tl.fromTo("#c-flash", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+    // Rayos de velocidad cruzando.
+    [["#c-s1", 0.0, 1], ["#c-s2", 0.08, -1], ["#c-s3", 0.15, 1], ["#c-s4", 0.22, -1]].forEach(([id, t, dir], i) => {
+      tl.fromTo(id, { x: dir > 0 ? -1000 : 1200, scaleX: dir }, { x: dir > 0 ? 1200 : -1000, duration: 0.55, ease: "power2.in" }, t);
+      tl.fromTo(id, { x: dir > 0 ? -1000 : 1200 }, { x: dir > 0 ? 1200 : -1000, duration: 0.5, ease: "power2.in" }, 2.0 + i * 0.12);
+    });
+    // Letras gigantes PS5 al fondo.
+    tl.fromTo("#c-giant", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.1);
+    tl.fromTo("#c-giant", { y: 0 }, { y: -60, duration: 4.2, ease: "none" }, 0.8);
+    // La consola entra derrapando desde la derecha y aterriza.
+    tl.fromTo("#c-ps5-wrap", { x: 1300, skewX: -18, scale: 0.7 }, { x: 0, skewX: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.15);
+    tl.fromTo("#c-stage", { y: 0 }, { keyframes: [{ y: 18, duration: 0.05 }, { y: -12, duration: 0.05 }, { y: 6, duration: 0.05 }, { y: 0, duration: 0.05 }] }, 0.62);
+    tl.fromTo("#c-floor", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.6);
+    tl.fromTo("#c-ps5", { y: 0 }, { y: -18, duration: 3.2, ease: "sine.inOut" }, 0.9);
+    // Títulos.
+    tl.fromTo("#c-kicker", { y: 40, opacity: 0, scaleX: 1.6 }, { y: 0, opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.55);
+    tl.fromTo("#c-title", { y: 80, opacity: 0, scale: 1.2 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.7);
+    // Chips: cada uno entra, se queda y sale para dar paso al siguiente.
+    ["#c-chip1", "#c-chip2", "#c-chip3"].forEach((id, i) => {
+      const t = 1.3 + i * 0.35;
+      tl.fromTo(id, { xPercent: -50, scale: 0.3, opacity: 0, y: 30 }, { xPercent: -50, scale: 1, opacity: 1, y: 0, duration: 0.35, ease: "back.out(2.5)" }, t);
+    });
+    // Salida: la consola se va disparada a la izquierda.
+    tl.to("#c-ps5-wrap", { x: -1400, skewX: 20, duration: 0.4, ease: "power3.in" }, 4.55);
+    tl.to(["#c-title", "#c-kicker", "#c-chip1", "#c-chip2", "#c-chip3", "#c-giant"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.6);
+    window.__timelines["consola"] = tl;
+  </script>
+</template>
