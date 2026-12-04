@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="translation-guard.js?v=20260921"></script>
+<title>Tu Arsenal | DimensionTres</title>
+<meta name="description" content="Revisá tu carrito y completá tu pedido de forma segura en DimensionTres."/>
+<link rel="canonical" href="https://dimensiontres.com/carrito.html"/>
+<link rel="icon" href="favicon.ico?v=d3-transparente-20261022" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=d3-transparente-20261022">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d3-transparente-20261022">
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
+<link rel="stylesheet" href="shared.css?v=invid-20261202a">
+<link rel="stylesheet" href="cookie-notice.css?v=invid-20261202a">
+<link rel="stylesheet" href="carrito.css?v=invid-20261202a">
+<link rel="stylesheet" href="tailwind.generated.css?v=invid-20261202a">
+<link rel="stylesheet" href="playstation.css?v=invid-20261202a">
+<script src="playstation.js?v=invid-20261202a" defer></script>
+</head>
+<body class="bg-background text-on-surface font-body">
+
+<!-- Nav -->
+<nav class="fixed top-0 w-full z-50 " style="background:#f8f9fa; border-bottom: 1px solid rgba(0, 174, 239, 0.08);">
+  <!-- Fila 1 (escritorio): logo, buscador y redes -->
+  <div class="dt-nav-top">
+    <a href="index.html" class="dt-nav-top-logo">DimensionTres</a>
+<div class="dt-nav-buscador">
+      <div class="relative w-full flex items-center">
+        <input id="search-input" type="text" placeholder="Buscar productos..." class="w-full bg-[#1a1919] border border-outline-variant/30 text-on-surface placeholder:text-outline font-body text-sm px-4 py-2.5 pr-12 focus:ring-0 focus:border-primary/50 transition-colors outline-none" style="border-radius:6px;"/>
+        <button type="button" class="absolute right-0 h-full px-3.5 flex items-center justify-center text-[#8f8e8d] hover:text-primary transition-colors" style="border-radius:0 6px 6px 0;" aria-label="Buscar">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+      </div>
+    </div>
+    <div class="dt-nav-redes">
+      <a href="https://wa.me/5493534019085?text=Hola!%20Quiero%20consultar%20disponibilidad" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+        <span class="material-symbols-outlined">chat</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="dt-nav-row flex items-center justify-between px-5 md:px-8 h-16 md:h-20 w-full max-w-[1920px] mx-auto">
+    <!-- Izquierda (celular): menú y lupa -->
+    <div class="dt-nav-side">
+      <button id="menu-btn" onclick="toggleMenu()"
+        class="flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-[#adaaaa] hover:text-[#1a85ff] transition-all"
+        aria-label="Abrir menú">
+        <span id="ham-1" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
+        <span id="ham-2" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
+        <span id="ham-3" class="block w-5 h-0.5 bg-current transition-all duration-300"></span>
+      </button>
+      <button id="dt-search-toggle" type="button" onclick="dtToggleMobileSearch()"
+        class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]"
+        aria-label="Buscar" aria-expanded="false">search</button>
+    </div>
+
+
+    <a href="index.html" class="dt-nav-logo text-xl md:text-2xl font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline shrink-0">
+      DimensionTres
+    </a>
+
+    <!-- Desplegable "Productos" (escritorio). Lo completa menu-categorias.js -->
+    <div class="dt-mega-wrap">
+      <button id="dt-mega-toggle" type="button" class="dt-mega-toggle"
+              onclick="dtToggleMegaMenu()" aria-expanded="false" aria-haspopup="true">
+        <span class="material-symbols-outlined" style="font-size:18px;">menu</span>
+        Productos
+        <span class="material-symbols-outlined dt-mega-caret">expand_more</span>
+      </button>
+      <div id="dt-mega-menu" class="dt-mega-panel"></div>
+    </div>
+
+    <div class="hidden md:flex items-center space-x-6 lg:space-x-8 font-headline tracking-tight uppercase font-bold text-sm lg:text-base">
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html">Inicio</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html#categorias">Categorías</a>
+      <a class="text-[#1a85ff] border-b-2 border-[#1a85ff] pb-1 transition-all" href="catalogo.html">Catálogo</a>
+      <a class="text-[#adaaaa] hover:text-[#1a85ff] transition-all" href="index.html#servicios">Servicios</a>
+    </div>
+    
+
+    <div class="flex items-center gap-3 md:gap-4">
+      <a href="cuenta.html">
+      <button class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">person</button>
+      </a>
+      <div class="relative">
+        <button data-cart-btn class="material-symbols-outlined text-[#1a85ff] border-b-2 border-[#1a85ff] pb-1 transition-all text-[22px] relative">shopping_cart</button>
+      </div>
+</div>
+  </div>
+
+  <div id="dt-mobile-search" class="dt-mobile-search md:hidden px-5 pb-3">
+    <div class="relative w-full flex items-center global-search-host">
+      <input data-global-search type="text" placeholder="Buscar productos..." class="w-full bg-[#1a1919] border border-outline-variant/30 text-on-surface placeholder:text-outline font-body text-sm px-4 py-2.5 pr-12 focus:ring-0 focus:border-primary/50 transition-colors outline-none" style="border-radius:6px;"/>
+      <button type="button" class="absolute right-0 h-full px-3.5 flex items-center justify-center text-[#8f8e8d] hover:text-primary transition-colors" style="border-radius:0 6px 6px 0;" aria-label="Buscar">
+        <span class="material-symbols-outlined text-[20px]">search</span>
+      </button>
+    </div>
+  </div>
+
+</nav>
+
+<!-- Menú lateral de celular -->
+<div id="drawer-backdrop" onclick="closeMenu()" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" style="transition: opacity 0.3s;"></div>
+
+<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(15, 23, 42, 0.18);">
+
+  <div class="dt-drawer-shell">
+
+    <!-- Cabecera -->
+    <div class="shrink-0 flex items-center justify-between px-5 h-16 border-b border-[rgba(26,133,255,0.08)]">
+    <a href="index.html" class="text-lg font-black text-[#1a85ff] italic tracking-tighter uppercase font-headline">DimensionTres</a>
+    <button onclick="closeMenu()" class="material-symbols-outlined text-[#adaaaa] hover:text-[#1a85ff] transition-all text-[22px]">close</button>
+  </div>
+
+    <!-- Contenido con scroll: enlaces y categorías -->
+    <div class="dt-drawer-body">
+
+      <nav class="flex flex-col gap-1 px-5 pt-4 pb-2">
+    <a onclick="closeMenu()" href="index.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Inicio</a>
+    <a onclick="closeMenu()" href="catalogo.html" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Catálogo</a>
+    <a onclick="closeMenu()" href="index.html#categorias" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Categorías</a>
+    <a onclick="closeMenu()" href="index.html#destacados" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Destacados</a>
+    <a onclick="closeMenu()" href="index.html#servicios" class="py-3.5 px-4 font-headline text-sm uppercase tracking-widest text-[#adaaaa] hover:text-[#1a85ff] hover:bg-[#1a1919] transition-all rounded-lg">Servicios</a>
+      </nav>
+
+      <p class="dt-menu-titulo">Categorías</p>
+
+      <!-- Lo completa menu-categorias.js -->
+      <div id="dt-menu-categorias"></div>
+
+    </div>
+
+    <!-- Pie del menú -->
+    <div class="dt-drawer-foot p-5 border-t border-[rgba(72,72,71,0.15)]">
+      <a href="https://wa.me/5493534019085?text=Hola!%20Quiero%20consultar%20por%20un%20servicio%20técnico" target="_blank" class="flex items-center justify-center gap-2 py-3 bg-primary/10 border border-primary/30 text-primary font-headline text-xs uppercase tracking-widest hover:bg-primary hover:text-on-primary-fixed transition-all rounded-lg">
+      <span class="material-symbols-outlined text-[18px]">chat</span> Consultar por WhatsApp
+    </a>
+    </div>
+
+  </div>
+</div>
+
+<main class="dt-cart-page">
+  <header class="dt-cart-heading fade-up">
+    <p class="dt-cart-kicker">Revisá tu compra</p>
+    <h1>Mi carrito</h1>
+    <p>Modificá cantidades o quitá productos antes de continuar.</p>
+  </header>
+
+  <div id="cart-empty" style="display:none" class="dt-cart-empty">
+    <span class="material-symbols-outlined">shopping_cart</span>
+    <h2>Tu carrito está vacío</h2>
+    <p>Explorá el catálogo y elegí tus productos.</p>
+    <a href="catalogo.html">Ver catálogo</a>
+  </div>
+
+  <div id="cart-grid" style="display:none" class="dt-cart-layout">
+    <section class="dt-cart-products" aria-labelledby="cart-products-title">
+      <div class="dt-cart-section-head">
+        <h2 id="cart-products-title">Productos</h2>
+        <button type="button" onclick="clearCartUI()">
+          <span class="material-symbols-outlined">delete_sweep</span>
+          Vaciar carrito
+        </button>
+      </div>
+
+      <div class="dt-cart-table-wrap">
+        <table class="dt-cart-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th><span class="dt-sr-only">Quitar</span></th>
+            </tr>
+          </thead>
+          <tbody id="cart-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="dt-cart-summary" aria-labelledby="cart-summary-title">
+      <h2 id="cart-summary-title">Resumen</h2>
+      <div class="dt-cart-summary-line"><span>Subtotal</span><strong id="sum-sub">$0</strong></div>
+      <div class="dt-cart-summary-line"><span>Extras</span><strong>$0</strong></div>
+      <div id="sum-descuento-linea" class="dt-cart-summary-line dt-cart-summary-discount" hidden><span id="sum-descuento-label">Descuento</span><strong id="sum-descuento">-$0</strong></div>
+      <div class="dt-cart-summary-line dt-cart-summary-total"><span>Total</span><strong id="sum-total">$0</strong></div>
+
+      <!-- Aviso de demora para productos del proveedor (lo muestra updateTotals) -->
+      <p id="cart-delay-note" class="dt-cart-delay-note" hidden>
+        <span class="material-symbols-outlined">schedule</span>
+        <span id="cart-delay-note-text"></span>
+      </p>
+
+      <form class="dt-coupon" onsubmit="applyCartCoupon(event)" novalidate>
+        <label for="coupon-code">¿Tenés un cupón?</label>
+        <div class="dt-coupon-row">
+          <input id="coupon-code" type="text" maxlength="32" autocomplete="off" placeholder="Ingresá el código">
+          <button type="submit">Aplicar</button>
+        </div>
+        <p id="coupon-status" role="status" aria-live="polite"></p>
+        <button id="coupon-remove" type="button" class="dt-coupon-remove" onclick="removeCartCoupon()" hidden>Quitar cupón</button>
+      </form>
+
+      <div id="pago" class="dt-payment-brand-block" aria-label="Medios de pago y cuotas">
+        <div class="dt-payment-brand-title">
+          <span class="material-symbols-outlined">credit_card</span>
+          <div><strong>Medios de pago y cuotas</strong><small>Elegí una opción para finalizar</small></div>
+        </div>
+        <div class="dt-payment-logos" aria-label="Visa, American Express, Mastercard, Mercado Pago y transferencia">
+          <span class="dt-pay-logo is-visa">VISA</span>
+          <span class="dt-pay-logo is-amex">AMEX</span>
+          <span class="dt-pay-logo is-mastercard"><i></i><i></i><b>Mastercard</b></span>
+          <span class="dt-pay-logo is-mp">mercado pago</span>
+          <span class="dt-pay-logo is-transfer"><span class="material-symbols-outlined">account_balance</span></span>
+        </div>
+      </div>
+
+      <div class="payment-methods dt-cart-payment-methods">
+        <button type="button" onclick="focusTransferPanel()" class="payment-method is-active" aria-expanded="false">
+          <span class="material-symbols-outlined">account_balance</span>
+          <span class="payment-method-copy"><strong>Transferencia bancaria</strong><small>Alias: dimension3 · mismo precio</small></span>
+          <span id="transfer-selected-price" class="payment-method-price">$0</span>
+        </button>
+        <button type="button" onclick="checkoutMercadoPago(this)" class="payment-method">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="payment-method-copy"><strong>Tarjeta / Mercado Pago</strong><small id="mp-selected-label">Hasta 12 cuotas en Mercado Pago</small><span id="mp-cuotas" class="mp-cuotas"></span></span>
+          <span id="mp-selected-price" class="payment-method-price">$0</span>
+        </button>
+        <div class="transfer-panel" aria-label="Datos de transferencia bancaria">
+          <dl class="transfer-data">
+            <div class="transfer-row is-total"><dt>Total a transferir</dt><dd id="transfer-total-detail">$0</dd></div>
+            <div class="transfer-row">
+              <dt>Alias</dt>
+              <dd><button type="button" class="transfer-alias" onclick="copyTransferAlias(this)" aria-label="Copiar alias dimension3"><span class="transfer-alias-valor">dimension3</span><span class="material-symbols-outlined" aria-hidden="true">content_copy</span><span class="transfer-alias-texto">Copiar</span></button></dd>
+            </div>
+            <div class="transfer-row"><dt>Titular</dt><dd>Carlos Priarollo</dd></div>
+          </dl>
+          <p class="transfer-note">Después de transferir, enviá el comprobante por WhatsApp. Preparamos el pedido cuando se acredite el pago.</p>
+          <button type="button" onclick="checkoutBankTransfer(this)" class="transfer-whatsapp">Enviar comprobante por WhatsApp</button>
+        </div>
+      </div>
+      <a class="dt-cart-back" href="catalogo.html">Seguir comprando</a>
+    </aside>
+  </div>
+</main>
+
+<footer></footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="shared.js?v=invid-20261202a"></script>
+<script src="cookie-notice.js?v=ps-20261102a"></script>
+<script src="nav.js?v=ps-20261102a"></script>
+<script src="menu-categorias.js?v=ps-20261102a"></script>
+<script src="config.js?v=invid-1570-30-20261104"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="img/producto-imagenes-ml.js?v=ml-csv-20260603"></script>
+<script src="img/producto-imagenes-dixgamer.js?v=dixgamer-gta5-foto-20260710"></script>
+<script src="img/producto-imagenes-juegos-extra.js?v=map-juegos-ps4-hitman-20260812"></script>
+<script src="img/producto-imagenes-local.js?v=local-images-20260810c"></script>
+<script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
+<script src="supabase-client.js?v=fotos-invid-20261105"></script>
+<script src="search-ranking.js?v=buscador-20261001"></script>
+<script src="search-global.js?v=ps-20261102a"></script>
+<script src="cart.js?v=invid-20261202a"></script>
+<script src="carrito.js?v=invid-20261202a"></script>
+
+</body>
+</html>

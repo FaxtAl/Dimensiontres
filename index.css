@@ -9,7 +9,7 @@
 
 /* Brillo de texto */
 .neon-text-glow {
-  text-shadow: 0 0 10px rgba(77,163,255, 0.5);
+  text-shadow: 0 0 10px rgba(0, 174, 239, 0.5);
 }
 
 /* Grilla de categorías */
@@ -44,12 +44,12 @@
   font-weight: 900;
   font-size: clamp(0.95rem, 2.2vw, 1.6rem);
   letter-spacing: -0.03em;
-  color: #adaaaa;
+  color: #5f6b7a;
   transition: color 0.3s;
   flex-shrink: 0;
   cursor: default;
 }
-.marquee-item:hover { color: #4da3ff; }
+.marquee-item:hover { color: #00629c; }
 
 /* Logos de marcas. Cada logo define su alto en --h para que todos
    tengan un tamaño visual parecido. */
@@ -75,12 +75,12 @@
 }
 
 #categorias .group {
-  border: 1px solid rgba(255,255,255,0.04);
+  border: 1px solid rgba(0, 28, 68, 0.12);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
 }
 
 #categorias .group:hover {
-  border-color: rgba(77,163,255,0.22);
+  border-color: rgba(0, 174, 239, 0.22);
 }
 
 #home-category-grid {
@@ -96,8 +96,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.12) 35%, rgba(11,11,11,0.68) 72%, rgba(11,11,11,0.94) 100%),
-    linear-gradient(0deg, rgba(77,163,255,0.12) 0%, rgba(77,163,255,0) 50%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 255, 255, 0.68) 72%, rgba(255, 255, 255, 0.94) 100%),
+    linear-gradient(0deg, rgba(0, 174, 239, 0.12) 0%, rgba(0, 174, 239, 0) 50%);
 }
 
 .home-category-card > div:last-child {
@@ -127,7 +127,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #f2f5f5;
+  color: #001c44;
   text-decoration: none;
   background: transparent;
   border: 0;
@@ -139,14 +139,14 @@
 #home-category-grid .home-category-card::after { display: none; }
 
 #home-category-grid .home-category-card:hover {
-  color: #4da3ff;
+  color: #00629c;
   background: transparent;
   box-shadow: none;
 }
 
 #home-category-grid .home-category-card:focus-visible {
   z-index: 2;
-  outline: 2px solid #4da3ff;
+  outline: 2px solid #00aeef;
   outline-offset: -3px;
 }
 
@@ -222,15 +222,15 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.34);
-  box-shadow: 0 0 0 1px rgba(26,133,255, 0.18);
+  background: rgba(0, 28, 68, 0.22);
+  box-shadow: 0 0 0 1px rgba(0, 174, 239, 0.18);
   transition: width 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .home-hero-carousel-dots span.is-active {
   width: 1.65rem;
-  background: #1a85ff;
-  box-shadow: 0 0 14px rgba(26,133,255, 0.7);
+  background: #008fd4;
+  box-shadow: 0 0 14px rgba(0, 174, 239, 0.7);
 }
 
 /* Miniaturas de los banners, entre el carrusel y la cinta de marcas. */
@@ -240,7 +240,7 @@
   gap: 0.75rem;
   padding: 1rem 1.25rem;
   min-height: calc(54px + 2rem);
-  background: #0e0e0e;
+  background: #f8f9fa;
 }
 
 .home-hero-miniatura {
@@ -250,7 +250,7 @@
   border: 2px solid transparent;
   border-radius: 8px;
   overflow: hidden;
-  background: #1a1919;
+  background: #ffffff;
   cursor: pointer;
   opacity: 0.6;
   transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -267,10 +267,10 @@
 
 .home-hero-miniatura.is-active {
   opacity: 1;
-  border-color: #1a85ff;
+  border-color: #00aeef;
 }
 
-.home-hero-miniatura:focus-visible { outline: 2px solid #4da3ff; outline-offset: 3px; }
+.home-hero-miniatura:focus-visible { outline: 2px solid #00aeef; outline-offset: 3px; }
 
 @media (max-width: 767px) {
   .home-hero-miniaturas { gap: 0.5rem; padding: 0.75rem 1rem; min-height: calc(38px + 1.5rem); }
@@ -283,7 +283,7 @@
 
 #servicios article:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
 }
 
 #servicios article .material-symbols-outlined,
@@ -293,8 +293,8 @@
 
 @media (max-width: 640px) {
   #categorias {
-    background: #0b0b0b;
-    color: #ffffff;
+    background: #f8f9fa;
+    color: #001c44;
     padding-top: 2.25rem;
     padding-bottom: 2.5rem;
   }
@@ -313,8 +313,8 @@
 
   #home-category-grid > * {
     min-height: 138px !important;
-    background: #131313 !important;
-    border: 1px solid rgba(77,163,255, 0.14) !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 174, 239, 0.14) !important;
     border-radius: 6px !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
     overflow: hidden !important;
@@ -339,7 +339,7 @@
 
   #home-category-grid > * > div.absolute.inset-0 {
     display: block !important;
-    background: linear-gradient(to top, rgba(11, 11, 11, 0.94), rgba(11, 11, 11, 0.42), rgba(11, 11, 11, 0.12)) !important;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12)) !important;
   }
 
   #home-category-grid > * > div:last-child {
@@ -357,21 +357,21 @@
 
   #home-category-grid .material-symbols-outlined {
     display: block !important;
-    color: #85f7ff !important;
+    color: #00629c !important;
     font-size: 1.3rem !important;
     line-height: 1 !important;
     margin-bottom: 0.25rem !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65) !important;
+    text-shadow: 0 2px 10px rgba(15, 23, 42, 0.1) !important;
   }
 
   #home-category-grid h3 {
-    color: #ffffff !important;
+    color: #001c44 !important;
     font-size: 0.82rem !important;
     line-height: 1.05 !important;
     letter-spacing: 0 !important;
     text-align: left !important;
     text-transform: uppercase !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72) !important;
+    text-shadow: 0 2px 10px rgba(15, 23, 42, 0.1) !important;
   }
 
   #categorias .flex.justify-center {
@@ -441,15 +441,15 @@
 
 .home-hero-velo-lat {
   background: linear-gradient(90deg,
-    rgba(14, 14, 14, 0.95) 0%,
-    rgba(14, 14, 14, 0.55) 40%,
-    rgba(14, 14, 14, 0) 75%);
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 40%,
+    rgba(255, 255, 255, 0) 75%);
 }
 
 .home-hero-velo-abajo {
   background: linear-gradient(180deg,
-    rgba(14, 14, 14, 0) 45%,
-    rgba(14, 14, 14, 0.85) 100%);
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0.85) 100%);
 }
 
 /* Modo banner */
@@ -465,14 +465,14 @@
 
 #inicio.es-banner .home-hero-velo-lat {
   background: linear-gradient(90deg,
-    rgba(14, 14, 14, 0.35) 0%,
-    rgba(14, 14, 14, 0) 45%);
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 45%);
 }
 
 #inicio.es-banner .home-hero-velo-abajo {
   background: linear-gradient(180deg,
-    rgba(14, 14, 14, 0) 55%,
-    rgba(14, 14, 14, 0.92) 100%);
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0.92) 100%);
 }
 
 /* Texto de la portada sobre el banner. */
@@ -480,7 +480,7 @@
 #inicio.es-banner .home-hero-texto h1,
 #inicio.es-banner .home-hero-texto p,
 #inicio.es-banner .home-hero-texto > span {
-  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 3px 20px rgba(15, 23, 42, 0.1);
 }
 
 /* El texto ocupa la parte izquierda para no tapar los productos del banner. */
@@ -499,9 +499,9 @@
   /* En celular se oscurece el banner para que el texto se lea. */
   #inicio.es-banner .home-hero-velo-lat {
     background: linear-gradient(180deg,
-      rgba(14, 14, 14, 0.55) 0%,
-      rgba(14, 14, 14, 0.72) 55%,
-      rgba(14, 14, 14, 0.88) 100%);
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.72) 55%,
+      rgba(255, 255, 255, 0.88) 100%);
   }
 }
 
@@ -546,20 +546,20 @@
 .dt-seccion::before {
   top: 0;
   left: 0;
-  border-top: 1px solid #0a64c8;
-  border-left: 1px solid #0a64c8;
-  -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
-  mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
+  border-top: 1px solid #00629c;
+  border-left: 1px solid #00629c;
+  -webkit-mask-image: linear-gradient(135deg, #f8f9fa 0%, transparent 62%);
+  mask-image: linear-gradient(135deg, #f8f9fa 0%, transparent 62%);
 }
 
 /* Escuadra violeta, abajo a la derecha */
 .dt-seccion::after {
   bottom: 0;
   right: 0;
-  border-bottom: 1px solid #5b6cff;
-  border-right: 1px solid #5b6cff;
-  -webkit-mask-image: linear-gradient(315deg, #000 0%, transparent 62%);
-  mask-image: linear-gradient(315deg, #000 0%, transparent 62%);
+  border-bottom: 1px solid #00aeef;
+  border-right: 1px solid #00aeef;
+  -webkit-mask-image: linear-gradient(315deg, #f8f9fa 0%, transparent 62%);
+  mask-image: linear-gradient(315deg, #f8f9fa 0%, transparent 62%);
 }
 
 /* Halo suave detrás del título de cada sección. */
@@ -571,7 +571,7 @@
   height: 340px;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(10,100,200, 0.07) 0%, transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(0, 174, 239, 0.07) 0%, transparent 68%);
 }
 
 @media (max-width: 767px) {
@@ -606,12 +606,12 @@
 
 /* Tarjetas de servicios con fondo translúcido como el nav. */
 #servicios article {
-  background: rgba(7, 8, 9, 0.82);
-  border-color: rgba(77,163,255, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 174, 239, 0.12);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
 }
-#servicios article:hover { border-color: rgba(77,163,255, 0.4); }
+#servicios article:hover { border-color: rgba(0, 174, 239, 0.4); }
 
 /* Espacio superior del main según el alto del nav. */
 @media (min-width: 768px) {
@@ -642,9 +642,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 1.1rem;
-  border: 1px solid rgba(77,163,255, 0.35);
+  border: 1px solid rgba(0, 174, 239, 0.35);
   border-radius: 6px;
-  color: #4da3ff;
+  color: #00629c;
   font-family: "Space Grotesk", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
@@ -655,8 +655,8 @@
 #servicios .servicio-wa .material-symbols-outlined { font-size: 17px; }
 #servicios .servicio-wa:hover,
 #servicios .servicio-wa:focus-visible {
-  background: #1473e6;
-  color: #ffffff;
+  background: #008fd4;
+  color: #001c44;
 }
 #servicios article > ul { margin-bottom: 1.5rem; }
 
@@ -723,9 +723,9 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.6rem 1.2rem;
-  border: 1px solid rgba(77,163,255, 0.35);
+  border: 1px solid rgba(0, 174, 239, 0.35);
   border-radius: 6px;
-  color: #4da3ff;
+  color: #00629c;
   font-family: "Space Grotesk", sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -736,6 +736,153 @@
 .home-ver-catalogo .material-symbols-outlined { font-size: 17px; }
 .home-ver-catalogo:hover,
 .home-ver-catalogo:focus-visible {
-  background: #1473e6;
-  color: #ffffff;
+  background: #008fd4;
+  color: #001c44;
+}
+
+/* ===== Detalles de movimiento (ideas tomadas de 21st.dev) ===== */
+
+/* Carrusel: barra que se llena en la miniatura activa (7 s, igual que index.js) y zoom lento de la foto. */
+.home-hero-miniatura { position: relative; overflow: hidden; }
+.home-hero-miniatura.is-active::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+  background: #008fd4; transform-origin: left; animation: dt-barra-banner 7s linear forwards;
+}
+@keyframes dt-barra-banner { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+#inicio .home-hero-slide { overflow: hidden; }
+#inicio .home-hero-slide img { animation: dt-zoom-banner 12s ease-out infinite alternate; }
+@keyframes dt-zoom-banner { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* Servicios en bloques: con 2 columnas, el primero y el último ocupan todo el ancho.
+   Con 4 columnas (pantalla grande) van los 4 en una fila, parejos. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  #servicios .grid > article:nth-child(1),
+  #servicios .grid > article:nth-child(4) { grid-column: span 2 !important; }
+}
+
+/* Punto verde que late cuando el local está abierto. */
+#store-status[data-state="open"] > span:first-child {
+  display: inline-block; position: relative; width: 9px; height: 9px;
+  border-radius: 50%; background: rgba(30, 130, 62, 0.08); font-size: 0;
+}
+#store-status[data-state="open"] > span:first-child::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(30, 130, 62, 0.08); animation: dt-latido 1.6s ease-out infinite;
+}
+@keyframes dt-latido { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Reflejo que recorre los botones principales. */
+#inicio button, .feat-btn { position: relative; overflow: hidden; }
+#inicio button::after, .feat-btn::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(0, 28, 68, 0.22), transparent);
+  transform: skewX(-20deg); animation: dt-reflejo 3.5s ease-in-out infinite;
+}
+@keyframes dt-reflejo { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+/* Efectos de mouse: solo en equipos con mouse (en celular no hay hover). */
+@media (hover: hover) {
+  /* Categorías: halo azul que sigue al cursor (posición la pone index.js). */
+  #home-category-grid .home-category-card { position: relative; overflow: hidden; }
+  #home-category-grid .home-category-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 174, 239, 0.18), transparent 70%);
+  }
+  #home-category-grid .home-category-card:hover::before { opacity: 1; }
+  #home-category-grid .home-category-card:hover {
+    box-shadow: 0 0 0 1px rgba(0, 174, 239, 0.45), 0 12px 30px -10px rgba(0, 174, 239, 0.4) !important;
+  }
+
+  /* Tarjetas de producto: suben un poco y la foto se agranda. */
+  .featured-card { transition: transform .25s ease, box-shadow .25s ease; }
+  .featured-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.1); }
+  .featured-card .feat-img-wrap { overflow: hidden; }
+  .featured-card .feat-img-wrap img { transition: transform .35s ease; }
+  .featured-card:hover .feat-img-wrap img { transform: scale(1.07); }
+  .featured-card .feat-btn { transition: transform .2s ease; }
+  .featured-card:hover .feat-btn { transform: scale(1.1); }
+}
+
+/* Quien pidió menos movimiento en su equipo no ve animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-miniatura.is-active::after { animation: none; transform: none; }
+  .home-hero-slide img, #store-status > span::after,
+  #inicio button::after, .feat-btn::after { animation: none; }
+}
+
+/* Botón propio de cada banner (lo ubica index.js sobre la imagen). */
+#inicio .home-hero-track { position: relative; }
+.home-hero-boton {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.35em;
+  padding: 0 1.3em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7ff0ff, #19e3ff);
+  color: #062a3a !important;
+  font-family: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 0.4em 1.4em rgba(0, 220, 255, 0.35);
+  transition: filter .2s ease, box-shadow .2s ease;
+}
+.home-hero-boton:hover { filter: brightness(1.08); box-shadow: 0 0.5em 1.8em rgba(0, 220, 255, 0.55); }
+.home-hero-boton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* Mismo reflejo que los otros botones principales. */
+.home-hero-boton { overflow: hidden; }
+.home-hero-boton::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent);
+  transform: skewX(-20deg); animation: dt-reflejo 3.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .home-hero-boton::after { animation: none; } }
+
+/* Tarjetas de Servicios (idea de 21st.dev): halo azul que sigue al mouse,
+   la tarjeta sube un poco, la línea de arriba se completa y el ícono se pinta de azul. */
+@media (hover: hover) {
+  #servicios .grid > article {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  #servicios .grid > article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px -16px rgba(0, 98, 156, .35);
+    border-color: rgba(0, 174, 239, .45) !important;
+    background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 174, 239, .12), transparent 70%);
+  }
+  #servicios .grid > article > div:first-child {
+    transform-origin: left;
+    transition: transform .35s ease;
+  }
+  #servicios .grid > article:hover > div:first-child {
+    background: #008fd4 !important;
+  }
+  #servicios .grid > article .w-12.h-12 {
+    transition: background-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  #servicios .grid > article:hover .w-12.h-12 {
+    background-color: #008fd4 !important;
+    border-color: #008fd4 !important;
+    color: #fff !important;
+    transform: scale(1.08) rotate(-4deg);
+  }
+  #servicios .grid > article:hover .w-12.h-12 .material-symbols-outlined { color: #fff !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #servicios .grid > article:hover,
+  #servicios .grid > article:hover .w-12.h-12 { transform: none; }
+}
+
+/* Las filas de productos se desplazan de costado y recortan lo que sobresale:
+   se les da aire arriba y abajo (y se compensa con margen negativo) para que
+   la tarjeta pueda subir y mostrar su sombra sin cortarse. */
+#destacados .setup-carousel-viewport,
+#destacados .featured-products-grid {
+  padding-top: 8px;
+  padding-bottom: 18px;
+  margin-top: -8px;
+  margin-bottom: -18px;
 }

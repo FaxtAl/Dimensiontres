@@ -13,12 +13,17 @@ function handleViewCatalog() {
   window.location.href = 'catalogo.html';
 }
 
-// Carrusel de banners de inicio. Los banners incluyen su propio texto.
+// Carrusel de banners de inicio. Los banners traen su texto; el botón lo pone la web.
 // srcSmall: versión de 1000 px; srcMobile: versión vertical para celular.
+// boton: texto, enlace y posición (en píxeles de la imagen de 2000 px y de la de celular).
+var HOME_HERO_VERSION = 'comprar-20261204';
 var HOME_HERO_IMAGES = [
-  { src: 'img/banners/tienda-juegos.webp?v=boton-20261022', srcSmall: 'img/banners/tienda-juegos-1000.webp?v=boton-20261022', srcMobile: 'img/banners/tienda-juegos-celular.webp?v=boton-20261022', id: 'tienda-juegos', alt: 'Grandes juegos, historias épicas. Todo en un solo lugar en DimensionTres', banner: true },
-  { src: 'img/banners/gta6-reserva.webp?v=boton-20261022', srcSmall: 'img/banners/gta6-reserva-1000.webp?v=boton-20261022', srcMobile: 'img/banners/gta6-reserva-celular.webp?v=boton-20261022', id: 'gta6-reserva', alt: 'Reservá GTA VI digital para PS5 en DimensionTres', banner: true },
-  { src: 'img/banners/perifericos.webp?v=fondo-20261022', srcSmall: 'img/banners/perifericos-1000.webp?v=fondo-20261022', srcMobile: 'img/banners/perifericos-celular.webp?v=fondo-20261022', id: 'perifericos', alt: 'Equipá tu setup con periféricos gamer en DimensionTres', banner: true }
+  { src: 'img/banners/tienda-juegos-sin-boton.webp?v=' + HOME_HERO_VERSION, srcSmall: 'img/banners/tienda-juegos-1000-sin-boton.webp?v=' + HOME_HERO_VERSION, srcMobile: 'img/banners/tienda-juegos-celular-sin-boton.webp?v=' + HOME_HERO_VERSION, id: 'tienda-juegos', alt: 'Grandes juegos, historias épicas. Todo en un solo lugar en DimensionTres', banner: true,
+    boton: { texto: 'Comprar ahora', href: 'catalogo.html?catid=cat-juegos-fisicos', x: 111, y: 419, yCel: 1283 } },
+  { src: 'img/banners/gta6-comprar.webp?v=' + HOME_HERO_VERSION, srcSmall: 'img/banners/gta6-comprar-1000.webp?v=' + HOME_HERO_VERSION, srcMobile: 'img/banners/gta6-comprar-celular.webp?v=' + HOME_HERO_VERSION, id: 'gta6-comprar', alt: 'Comprá GTA VI digital para PS5 en DimensionTres', banner: true,
+    boton: { texto: 'Comprar', href: 'catalogo.html?q=gta%20vi', x: 124, y: 432, yCel: 1283 } },
+  { src: 'img/banners/perifericos-sin-boton.webp?v=' + HOME_HERO_VERSION, srcSmall: 'img/banners/perifericos-1000-sin-boton.webp?v=' + HOME_HERO_VERSION, srcMobile: 'img/banners/perifericos-celular-sin-boton.webp?v=' + HOME_HERO_VERSION, id: 'perifericos', alt: 'Equipá tu setup con periféricos gamer en DimensionTres', banner: true,
+    boton: { texto: 'Ver periféricos', href: 'catalogo.html?catid=cat-perifericos-pc', x: 134, y: 415, yCel: 1293 } }
 ];
 
 function initHomeHeroCarousel() {
@@ -47,6 +52,11 @@ function initHomeHeroCarousel() {
       firstPicture.dataset.banner = item.id || '';
       image.removeAttribute('id');
       image.className = '';
+      // Usa siempre las imágenes de la lista, aunque el HTML tenga otras.
+      var primeraFuente = firstPicture.querySelector('source');
+      if (primeraFuente && item.srcMobile) primeraFuente.srcset = item.srcMobile;
+      if (item.srcSmall) image.srcset = item.srcSmall + ' 1000w, ' + item.src + ' 2000w';
+      image.src = item.src;
       return firstPicture;
     }
     var picture = document.createElement('picture');
@@ -76,6 +86,43 @@ function initHomeHeroCarousel() {
   HOME_HERO_IMAGES.concat([HOME_HERO_IMAGES[0]]).forEach(function(item, index) {
     track.appendChild(slideFor(item, index));
   });
+
+  // Botón de cada banner. Va dentro de la tira para deslizarse con ella,
+  // y se ubica sobre la imagen igual que object-fit: cover.
+  var botones = [];
+  HOME_HERO_IMAGES.concat([HOME_HERO_IMAGES[0]]).forEach(function(item, index) {
+    if (!item.boton) return;
+    var a = document.createElement('a');
+    a.className = 'home-hero-boton';
+    a.href = item.boton.href;
+    a.innerHTML = '<span></span><span aria-hidden="true">→</span>';
+    a.firstChild.textContent = item.boton.texto;
+    if (index === total) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+    track.appendChild(a);
+    botones.push({ el: a, index: index, boton: item.boton });
+  });
+
+  function ubicarBotones() {
+    var ancho = track.clientWidth;
+    var alto = track.clientHeight;
+    if (!ancho || !alto) return;
+    var celular = window.matchMedia('(max-width: 767px)').matches;
+    var imgAncho = celular ? 1092 : 2000;
+    var imgAlto = celular ? 1440 : 668;
+    var escala = Math.max(ancho / imgAncho, alto / imgAlto);
+    var corteX = (ancho - imgAncho * escala) / 2;
+    var corteY = (alto - imgAlto * escala) / 2;
+    botones.forEach(function(b) {
+      var st = b.el.style;
+      st.fontSize = (celular ? 38 : 28) * escala + 'px';
+      st.top = corteY + (celular ? b.boton.yCel : b.boton.y) * escala + 'px';
+      st.left = b.index * ancho + (celular ? ancho / 2 : corteX + b.boton.x * escala) + 'px';
+      st.transform = celular ? 'translateX(-50%)' : '';
+    });
+  }
+  ubicarBotones();
+  window.addEventListener('resize', ubicarBotones);
+  window.addEventListener('load', ubicarBotones);
 
   var current = 0;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,7 +180,9 @@ function initHomeHeroCarousel() {
       void track.offsetWidth;
     }
   }
-  track.addEventListener('transitionend', normalize);
+  track.addEventListener('transitionend', function(e) {
+    if (e.target === track) normalize();
+  });
 
   function next() {
     normalize();
@@ -332,16 +381,16 @@ function checkStoreStatus() {
 
   if (status.isOpen) {
     badge.innerHTML = '<span style="color:#00f0e0">&bull;</span> Abierto ahora';
-    badge.style.color = '#00f0e0';
-    badge.style.borderColor = '#00f0e0';
-    badge.style.background = 'rgba(10,100,200,0.07)';
+    badge.style.color = '#008fd4';
+    badge.style.borderColor = '#00aeef';
+    badge.style.background = 'rgba(0, 174, 239, 0.07)';
   } else {
     var closedText = status.reason === 'holiday' ? 'Cerrado por feriado' :
                      (status.reason === 'sunday' ? 'Cerrado hoy' : 'Cerrado ahora');
     badge.innerHTML = '<span style="color:#ff716c">&bull;</span> ' + closedText;
-    badge.style.color = '#ff716c';
+    badge.style.color = '#c62828';
     badge.style.borderColor = '#ff716c';
-    badge.style.background = 'rgba(255,113,108,0.07)';
+    badge.style.background = 'rgba(198, 40, 40, 0.07)';
   }
 }
 
@@ -1313,3 +1362,12 @@ document.addEventListener('DOMContentLoaded', function() {
     arrancar();
   }
 })();
+
+// Halo azul de categorías y servicios: guarda dónde está el mouse dentro de la tarjeta.
+document.addEventListener('mousemove', function (e) {
+  var card = e.target.closest && e.target.closest('#home-category-grid .home-category-card, #servicios .grid > article');
+  if (!card) return;
+  var r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });

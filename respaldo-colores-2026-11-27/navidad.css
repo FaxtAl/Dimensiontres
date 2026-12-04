@@ -1,0 +1,403 @@
+/* navidad.css - Temática de Navidad: noche azul, dorado, nieve, luces, árbol y muñeco de nieve.
+   Solo actúa si navidad.js puso la clase "nv-activa" en <html> (hasta el 6/1/2027).
+   Para quitarla: sacar navidad.css y navidad.js de los HTML. */
+
+:root {
+  --nv-oro: #f5c76a;
+  --nv-oro-claro: #ffe2a3;
+  --nv-oro-hondo: #c8913a;
+  --nv-noche: #0b1a3a;
+}
+
+/* ---------- Fondo: cielo de noche con estrellas ---------- */
+.nv-activa .ps-fondo {
+  background:
+    radial-gradient(ellipse 60% 45% at 80% -8%, rgba(245, 199, 106, .14), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(0, 112, 209, .32), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(0, 55, 145, .45), transparent 70%),
+    linear-gradient(180deg, #070b14 0%, var(--nv-noche) 55%, #060a12 100%);
+}
+.nv-activa .ps-simbolo { opacity: .05; }
+
+.nv-estrellas {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 27% 62%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 41% 9%, rgba(255,226,163,.9), transparent 60%),
+    radial-gradient(1px 1px at 58% 34%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 69% 74%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 83% 22%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 92% 56%, rgba(255,226,163,.7), transparent 60%),
+    radial-gradient(1px 1px at 6% 84%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 49% 91%, rgba(255,255,255,.45), transparent 60%);
+  background-size: 640px 640px;
+  opacity: .8;
+  animation: nv-titilar 6s ease-in-out infinite alternate;
+}
+@keyframes nv-titilar { from { opacity: .45; } to { opacity: .9; } }
+
+/* ---------- Nieve (canvas encima del contenido, no se puede tocar) ---------- */
+.nv-nieve {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* ---------- Guirnalda de luces bajo el menú ---------- */
+.nv-luces {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 14px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  overflow: hidden;
+}
+.nv-luces::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  border-bottom: 1px solid rgba(245, 199, 106, .28);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.nv-luz {
+  position: relative;
+  top: 3px;
+  width: 5px;
+  height: 7px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--nv-color, var(--nv-oro));
+  box-shadow: 0 0 6px 1px var(--nv-color, var(--nv-oro));
+  animation: nv-luz 2.6s ease-in-out infinite;
+}
+.nv-luz:nth-child(3n+2) { --nv-color: #8cc4ff; animation-delay: -.9s; }
+.nv-luz:nth-child(3n)   { --nv-color: #fff4dc; animation-delay: -1.7s; }
+.nv-luz:nth-child(even) { top: 5px; }
+@keyframes nv-luz { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- Logo con destello dorado ---------- */
+.nv-activa .dt-nav-logo,
+.nv-activa .dt-nav-top-logo { position: relative; }
+.nv-destello {
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-left: .2em;
+  vertical-align: .55em;
+  color: var(--nv-oro);
+  filter: drop-shadow(0 0 4px rgba(245, 199, 106, .7));
+  animation: nv-giro 7s ease-in-out infinite;
+}
+.nv-destello svg { display: block; width: 100%; height: 100%; }
+@keyframes nv-giro { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(45deg) scale(.8); } }
+
+/* ---------- Portada ---------- */
+.nv-activa #inicio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 45% 55% at 12% 30%, rgba(245, 199, 106, .10), transparent 70%);
+}
+.nv-activa #inicio .home-hero-texto > span:first-child {
+  font-size: 0 !important;
+  background: rgba(245, 199, 106, .10);
+  border-left-color: var(--nv-oro);
+  color: var(--nv-oro);
+}
+.nv-activa #inicio .home-hero-texto > span:first-child::before {
+  content: "Navidad 2026 · Regalos tech";
+  font-size: .875rem;
+  letter-spacing: .1em;
+}
+.nv-activa #inicio .home-hero-texto h1 > span:last-child {
+  background: linear-gradient(180deg, var(--nv-oro-claro) 0%, var(--nv-oro) 55%, var(--nv-oro-hondo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: .08em;
+}
+
+/* ---------- Barras bajo los títulos de sección ---------- */
+.nv-activa .dt-seccion h2 + .h-1.bg-primary {
+  background: linear-gradient(90deg, var(--nv-oro), var(--nv-oro-hondo) 60%, transparent) !important;
+}
+.nv-activa .setup-section-eyebrow { color: var(--nv-oro) !important; }
+
+/* ---------- Ilustraciones ---------- */
+.nv-ilus { display: block; height: 100%; width: auto; overflow: visible; }
+.nv-titila { animation: nv-luz 2.4s ease-in-out infinite; }
+.nv-brilla { transform-box: fill-box; transform-origin: center; animation: nv-pulso 3s ease-in-out infinite; }
+@keyframes nv-pulso { 0%, 100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+.nv-muneco { transform-origin: 50% 100%; animation: nv-balanceo 5s ease-in-out infinite; }
+@keyframes nv-balanceo { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.nv-pino { display: block; height: 100%; width: auto; }
+
+/* ---------- Nieve al pie del banner ---------- */
+.nv-banner-nieve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 22px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 -2px 6px rgba(255, 255, 255, .25));
+}
+.nv-banner-nieve svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Escena "Regalos de Navidad" (inicio) ---------- */
+.nv-regalos {
+  position: relative;
+  margin: 2.5rem auto 0;
+  max-width: 1280px;
+  padding: 0 1rem;
+}
+.nv-regalos-caja {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(245, 199, 106, .22);
+  border-radius: 20px;
+  padding: 2.25rem;
+  background:
+    radial-gradient(ellipse 55% 90% at 100% 0%, rgba(245, 199, 106, .12), transparent 70%),
+    radial-gradient(ellipse 60% 90% at 0% 100%, rgba(0, 112, 209, .22), transparent 70%),
+    linear-gradient(135deg, rgba(14, 26, 54, .95), rgba(8, 13, 26, .95));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 226, 163, .08);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+.nv-regalos-texto { position: relative; z-index: 1; }
+.nv-regalos-eti {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--nv-oro);
+  margin-bottom: .75rem;
+}
+.nv-regalos-eti svg { width: 14px; height: 14px; }
+.nv-regalos h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: #f3f5fa;
+  margin: 0 0 .75rem;
+}
+.nv-regalos h2 em {
+  font-style: normal;
+  background: linear-gradient(180deg, var(--nv-oro-claro), var(--nv-oro) 60%, var(--nv-oro-hondo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nv-regalos p {
+  margin: 0 0 1.5rem;
+  color: #a9b3c7;
+  font-size: .98rem;
+  line-height: 1.55;
+  max-width: 40ch;
+}
+.nv-regalos-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.nv-regalo {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .035);
+  color: #e8ecf4;
+  text-decoration: none;
+  transition: border-color .25s, background .25s, transform .25s;
+}
+.nv-regalo:hover,
+.nv-regalo:focus-visible {
+  border-color: rgba(245, 199, 106, .55);
+  background: rgba(245, 199, 106, .07);
+  transform: translateY(-3px);
+  outline: none;
+}
+.nv-regalo-ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(245, 199, 106, .12);
+  color: var(--nv-oro);
+}
+.nv-regalo-ico svg { width: 22px; height: 22px; }
+.nv-regalo b {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+}
+.nv-regalo small {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin-top: .15rem;
+  font-size: .78rem;
+  color: #8f9ab0;
+}
+.nv-regalo:hover small { color: var(--nv-oro-claro); }
+
+/* La escena ocupa todo el alto del lado derecho */
+.nv-escena {
+  position: relative;
+  align-self: stretch;
+  min-height: 360px;
+  margin: -2.25rem -2.25rem -2.25rem 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(77, 163, 255, .16), transparent 70%);
+}
+.nv-escena > * { position: absolute; }
+.nv-escena-luna {
+  top: 26px;
+  right: 34px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffaf0, #ffe7b0 55%, #e9c47a);
+  box-shadow: 0 0 40px 10px rgba(255, 226, 163, .25), 0 0 120px 40px rgba(245, 199, 106, .10);
+}
+.nv-escena-copo { color: rgba(255, 255, 255, .55); animation: nv-flota 9s ease-in-out infinite; }
+.nv-escena-copo svg { width: 100%; height: 100%; display: block; }
+.nv-c1 { top: 40px; left: 14%; width: 22px; height: 22px; }
+.nv-c2 { top: 110px; left: 6%; width: 14px; height: 14px; animation-delay: -3s; }
+.nv-c3 { top: 70px; right: 30%; width: 16px; height: 16px; animation-delay: -6s; color: rgba(245, 199, 106, .6); }
+@keyframes nv-flota { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(10px) rotate(30deg); } }
+.nv-escena-pinos {
+  left: 4%;
+  bottom: 64px;
+  height: 130px;
+  display: flex;
+  align-items: flex-end;
+  opacity: .9;
+}
+.nv-escena-pinos .nv-pino:last-child { height: 76%; margin-left: -14px; }
+.nv-escena-suelo {
+  left: -12%;
+  right: -12%;
+  bottom: -40px;
+  height: 140px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(180deg, #f4f8ff 0%, #c9d8f2 55%, #9fb3d6 100%);
+  box-shadow: 0 -8px 40px rgba(201, 216, 242, .25);
+}
+.nv-escena-arbol { left: 30%; bottom: 42px; height: 270px; }
+.nv-escena-muneco { right: 4%; bottom: 34px; height: 205px; }
+.nv-escena-cajas { left: 14%; bottom: 26px; height: 72px; }
+
+/* ---------- Paisaje nevado antes del pie ---------- */
+.nv-paisaje {
+  position: relative;
+  height: 190px;
+  margin-top: 4rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nv-colinas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+}
+.nv-paisaje > span { position: absolute; }
+.nv-paisaje-pino { bottom: 34px; transform: translateX(-50%); }
+.nv-paisaje-arbol { left: 38%; bottom: 28px; height: 160px; }
+.nv-paisaje-muneco { right: 18%; bottom: 22px; height: 118px; }
+.nv-paisaje-cajas { left: 47%; bottom: 24px; height: 46px; }
+.nv-paisaje-texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #29406b;
+}
+.nv-paisaje-texto svg { width: 12px; height: 12px; }
+
+/* ---------- Tarjetas: borde dorado al pasar el mouse ---------- */
+.nv-activa .product-card:hover,
+.nv-activa .cat-card:hover { border-color: rgba(245, 199, 106, .45) !important; }
+
+/* ---------- Celular y tablet ---------- */
+@media (max-width: 900px) {
+  .nv-regalos-caja { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem; }
+  .nv-escena { order: -1; min-height: 260px; margin: -1.5rem -1.5rem 0; }
+  .nv-escena-arbol { left: 34%; height: 205px; bottom: 30px; }
+  .nv-escena-muneco { right: 6%; height: 150px; bottom: 26px; }
+  .nv-escena-cajas { left: 10%; height: 54px; bottom: 20px; }
+  .nv-escena-pinos { height: 96px; bottom: 50px; left: 2%; }
+  .nv-escena-luna { width: 42px; height: 42px; top: 18px; right: 22px; }
+  .nv-escena-suelo { height: 110px; bottom: -36px; }
+}
+@media (max-width: 767px) {
+  .nv-regalos { margin-top: 1.5rem; }
+  .nv-regalos-caja { padding: 1.25rem; border-radius: 16px; }
+  .nv-escena { min-height: 220px; margin: -1.25rem -1.25rem 0; }
+  .nv-escena-arbol { left: 30%; height: 180px; }
+  .nv-escena-muneco { right: 4%; height: 132px; }
+  .nv-escena-cajas { left: 4%; height: 46px; }
+  .nv-escena-pinos { display: none; }
+  .nv-escena-luna { right: auto; left: 8%; top: 16px; width: 36px; height: 36px; }
+  .nv-c1 { left: 26%; top: 30px; }
+  .nv-c2 { display: none; }
+  .nv-regalos-lista { gap: .6rem; }
+  .nv-regalo { flex-direction: column; align-items: flex-start; gap: .6rem; padding: .85rem .8rem; }
+  .nv-regalo-ico { width: 34px; height: 34px; }
+  .nv-regalo b { font-size: .88rem; }
+  .nv-activa #inicio .home-hero-texto > span:first-child::before { font-size: .7rem; }
+  .nv-luces { bottom: -8px; }
+  .dt-nav-logo .nv-destello { display: none; }
+  .nv-banner-nieve { height: 14px; }
+  .nv-paisaje { height: 150px; margin-top: 2.5rem; }
+  .nv-colinas { height: 110px; }
+  .nv-paisaje-pino { bottom: 26px; transform: translateX(-50%) scale(.7); transform-origin: 50% 100%; }
+  .nv-paisaje-arbol { left: 26%; height: 120px; bottom: 22px; }
+  .nv-paisaje-muneco { right: 8%; height: 92px; bottom: 20px; }
+  .nv-paisaje-cajas { left: 54%; height: 36px; bottom: 22px; }
+  .nv-paisaje-texto { font-size: .6rem; letter-spacing: .14em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-estrellas, .nv-luz, .nv-destello, .nv-titila, .nv-brilla, .nv-muneco, .nv-escena-copo { animation: none; }
+  .nv-regalo { transition: none; }
+}

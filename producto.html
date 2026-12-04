@@ -88,6 +88,12 @@ body::after {
 }
 
 .badge-new { background:#5b6cff;color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px; }
+.badge-new.badge-en-local {
+  display:inline-flex;align-items:center;gap:6px;
+  background:#b9f5cf;color:#0f4d27;border-radius:6px;
+  font-size:.72rem;padding:6px 12px;box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.badge-new.badge-en-local .material-symbols-outlined { font-size:16px; }
 .badge-hot { background:rgba(38,38,38,.85);backdrop-filter:blur(8px);border:1px solid rgba(72,72,71,.3);color:#4da3ff;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px; }
 
 .price-tag {
@@ -287,6 +293,12 @@ body::after {
   .product-image { padding:12px; }
 }
 
+/* Foto grande y cuadrada, como en las tiendas de referencia. */
+.main-img-wrap.is-square { aspect-ratio:1/1;max-height:640px; }
+.main-img-wrap.is-square .product-icon-wrap.has-product-image { padding:0; }
+.main-img-wrap.is-square .product-image-stage { width:100%;height:100%;border-radius:14px; }
+.main-img-wrap.is-square .product-image { padding:clamp(14px,3%,28px); }
+
 /* Botón de administrador para cambiar la foto desde la ficha. */
 .dt-foto-admin-btn {
   position:absolute;top:12px;right:12px;z-index:20;
@@ -340,28 +352,35 @@ body::after {
   font-family:'Space Grotesk',sans-serif;font-size:.65rem;font-weight:700;
   color:#484847;text-transform:uppercase;letter-spacing:.2em;
 }
-.prod-installments-table { width:100%;border-collapse:collapse;font-family:'Manrope',sans-serif; }
-.prod-installments-table th,
-.prod-installments-table td {
-  padding:.45rem .3rem;text-align:right;font-size:.85rem;
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.prod-installments-table th:first-child,
-.prod-installments-table td:first-child { text-align:left; }
-.prod-installments-table th {
-  font-size:.68rem;font-weight:700;color:#767575;text-transform:uppercase;letter-spacing:.1em;
-}
-.prod-installments-table td { color:#e7e7e7; }
-.prod-installments-table td:first-child { color:#adaaaa; }
-.prod-installments-table tr:last-child td { border-bottom:0; }
-.prod-installments-table .is-cuota-amount { font-weight:800;color:#fff; }
 .prod-installments-free { color:#9ff0b3;font-weight:700; }
+.prod-price-transfer {
+  margin:-.35rem 0 0;font-family:'Manrope',sans-serif;font-size:.78rem;color:#adaaaa;
+}
+.prod-pay-logos { display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .7rem; }
+.prod-pay-logo {
+  display:inline-flex;align-items:center;justify-content:center;gap:0;
+  min-width:44px;height:26px;padding:0 6px;border-radius:4px;
+  font-family:'Manrope',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.02em;
+}
+.prod-pay-logo.is-visa { background:#1a1f71;color:#fff;font-style:italic; }
+.prod-pay-logo.is-amex { background:#2e77bc;color:#fff; }
+.prod-pay-logo.is-mp { background:#00b1ea;color:#fff;font-size:.55rem;text-transform:lowercase; }
+.prod-pay-logo.is-mastercard { background:#fff; }
+.prod-pay-logo.is-mastercard i { width:14px;height:14px;border-radius:50%;display:block; }
+.prod-pay-logo.is-mastercard i:first-child { background:#eb001b; }
+.prod-pay-logo.is-mastercard i:last-child { background:#f79e1b;margin-left:-5px;opacity:.9; }
+.prod-installments-list { list-style:none;margin:0;padding:0;display:grid;gap:.35rem; }
+.prod-installments-list li { font-family:'Manrope',sans-serif;font-size:.88rem;color:#adaaaa; }
+.prod-installments-list li b { color:#fff;font-weight:800; }
+.prod-installments-list li small { color:#767575;font-size:.75rem;margin-left:.3rem; }
+.prod-installments-list.is-full { margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.07); }
+.prod-installments-toggle {
+  margin-top:.7rem;padding:0;background:none;border:0;cursor:pointer;
+  font-family:'Manrope',sans-serif;font-size:.8rem;font-weight:700;color:#4da3ff;text-decoration:underline;
+}
+.prod-installments-toggle:focus-visible { outline:2px solid #4da3ff;outline-offset:2px; }
 .prod-installments-note {
   margin:.6rem 0 0;font-family:'Manrope',sans-serif;font-size:.72rem;line-height:1.45;color:#605f5e;
-}
-@media (max-width:420px) {
-  .prod-installments-table th,
-  .prod-installments-table td { font-size:.78rem;padding:.4rem .2rem; }
 }
 
 .product-meta-grid {
@@ -444,7 +463,6 @@ body::after {
 }
 
 @media (max-width:640px) {
-  #prod-badges,
   .product-side-summary #prod-category-label,
   .product-side-summary #prod-subtitle-tag {
     display:none !important;
@@ -469,7 +487,7 @@ body::after {
 }
 .purchase-row {
   display:flex;
-  align-items:center;
+  align-items:flex-end; /* el stock queda a la altura de los botones de cantidad */
   justify-content:space-between;
   gap:1rem;
   margin-bottom:1rem;
@@ -568,6 +586,9 @@ body {
 <link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
 <link rel="stylesheet" href="playstation.css?v=ps-20261102a">
 <script src="playstation.js?v=ps-20261102a" defer></script>
+<link rel="stylesheet" href="navidad-colores.css?v=nv-20261128c">
+<link rel="stylesheet" href="navidad.css?v=nv-20261128c">
+<script src="navidad.js?v=nv-20261128c"></script>
 </head>
 <body class="bg-[#0e0e0e] text-white" style="font-family:'Manrope',sans-serif;">
 
@@ -719,7 +740,7 @@ body {
 
       <!-- Izquierda: imagen -->
       <div class="lg:col-span-6 flex flex-col gap-4 fade-up-1">
-        <div class="main-img-wrap" style="aspect-ratio:16/10;">
+        <div class="main-img-wrap is-square">
           <div class="product-icon-wrap" id="img-area">
             <span id="prod-big-icon" class="material-symbols-outlined product-big-icon" style="font-variation-settings:'FILL' 0,'wght' 100;">inventory_2</span>
           </div>
@@ -752,17 +773,23 @@ body {
         <div class="flex items-end gap-4">
           <span id="prod-price" class="price-tag"></span>
         </div>
+        <p id="prod-price-transfer" class="prod-price-transfer">Abonando con transferencia bancaria</p>
 
         <!-- Cuotas de Mercado Pago -->
         <div id="prod-installments" class="prod-installments" hidden>
-          <p class="prod-installments-title"><span id="prod-installments-head">Precio en cuotas con tarjeta</span></p>
-          <table class="prod-installments-table">
-            <thead>
-              <tr><th scope="col">Cuotas</th><th scope="col">Precio cuota</th><th scope="col">Precio final</th></tr>
-            </thead>
-            <tbody id="prod-installments-body"></tbody>
-          </table>
-          <p class="prod-installments-note">Valores de Mercado Pago para tarjeta de crédito. Pueden cambiar según el banco y la tarjeta. Por transferencia pagás el precio de arriba.</p>
+          <div class="prod-pay-logos" aria-label="Visa, Mastercard, American Express y Mercado Pago">
+            <span class="prod-pay-logo is-visa">VISA</span>
+            <span class="prod-pay-logo is-mastercard"><i></i><i></i></span>
+            <span class="prod-pay-logo is-amex">AMEX</span>
+            <span class="prod-pay-logo is-mp">mercado pago</span>
+          </div>
+          <p class="prod-installments-title"><span id="prod-installments-head">Pagá en cuotas con tarjeta</span></p>
+          <ul id="prod-installments-main" class="prod-installments-list"></ul>
+          <button type="button" id="prod-installments-toggle" class="prod-installments-toggle" aria-expanded="false" aria-controls="prod-installments-all">Ver todas las opciones</button>
+          <div id="prod-installments-all" class="prod-installments-all" hidden>
+            <ul id="prod-installments-full" class="prod-installments-list is-full"></ul>
+            <p class="prod-installments-note">Valores de Mercado Pago para tarjeta de crédito. Pueden cambiar según el banco y la tarjeta. Por transferencia pagás el precio de arriba.</p>
+          </div>
         </div>
 
         <div id="product-meta-grid" class="product-meta-grid"></div>
@@ -806,6 +833,7 @@ body {
             <span><span class="material-symbols-outlined">verified</span>Producto verificado</span>
             <span><span class="material-symbols-outlined">storefront</span>Retiro en Villa María</span>
             <span><span class="material-symbols-outlined">chat</span>Consulta por WhatsApp</span>
+            <span id="prod-code-note" hidden><span class="material-symbols-outlined">qr_code_2</span><span>Código: <b id="prod-code-value"></b></span></span>
           </div>
         </div>
         
@@ -858,7 +886,7 @@ body {
 <script src="img/producto-imagenes-juegos-extra.js?v=map-juegos-ps4-hitman-20260812"></script>
 <script src="img/producto-imagenes-local.js?v=local-images-20260810c"></script>
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
-<script src="supabase-client.js?v=fotos-invid-20261105"></script>
+<script src="supabase-client.js?v=ps5-1450-20261118"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
 <script src="search-global.js?v=ps-20261102a"></script>
 <script src="cart.js?v=ps-20261111a"></script>
@@ -1193,7 +1221,10 @@ function renderInstallments(p) {
   if (!box) return;
 
   var unitPrice = Number(p && p.price);
-  if (!Number.isFinite(unitPrice) || unitPrice <= 1 || productNeedsWhatsAppConsult(p)) {
+  var transferLine = document.getElementById('prod-price-transfer');
+  var sinPrecio = !Number.isFinite(unitPrice) || unitPrice <= 1 || productNeedsWhatsAppConsult(p);
+  if (transferLine) transferLine.hidden = sinPrecio;
+  if (sinPrecio) {
     box.hidden = true;
     return;
   }
@@ -1206,43 +1237,56 @@ function renderInstallments(p) {
   });
 }
 
+// Cuotas que se muestran siempre; el resto queda en "Ver todas las opciones".
+var INSTALLMENTS_MAIN = [3, 6, 12];
+
+function installmentLine(plan, amount, conTotal) {
+  var total = Math.round(amount * (1 + plan.rate / 100));
+  var cuota = Math.round(total / plan.installments);
+  var li = document.createElement('li');
+  var texto = plan.installments === 1 ? '1 pago de ' : plan.installments + ' cuotas'
+    + (plan.rate <= 0 ? ' sin interés' : '') + ' de ';
+  li.appendChild(document.createTextNode(texto));
+  var b = document.createElement('b');
+  b.textContent = formatPrice(cuota);
+  li.appendChild(b);
+  if (conTotal) {
+    var small = document.createElement('small');
+    small.textContent = '(total ' + formatPrice(total) + ')';
+    li.appendChild(small);
+  }
+  return li;
+}
+
 function paintInstallments() {
-  var body = document.getElementById('prod-installments-body');
+  var main = document.getElementById('prod-installments-main');
+  var full = document.getElementById('prod-installments-full');
   var head = document.getElementById('prod-installments-head');
-  if (!body || !INSTALLMENT_RATES || !PRODUCT) return;
+  var toggle = document.getElementById('prod-installments-toggle');
+  var all = document.getElementById('prod-installments-all');
+  if (!main || !full || !INSTALLMENT_RATES || !PRODUCT) return;
 
   var amount = Number(PRODUCT.price) * qty;
   head.textContent = (qty > 1
-    ? 'Precio en cuotas con tarjeta (' + qty + ' unidades)'
-    : 'Precio en cuotas con tarjeta') + (INSTALLMENT_RATES_APPROX ? ' · aproximado' : '');
+    ? 'Pagá en cuotas con tarjeta (' + qty + ' unidades)'
+    : 'Pagá en cuotas con tarjeta') + (INSTALLMENT_RATES_APPROX ? ' · aproximado' : '');
 
-  body.innerHTML = '';
+  main.innerHTML = '';
+  full.innerHTML = '';
   INSTALLMENT_RATES.forEach(function(plan) {
-    var total = amount * (1 + plan.rate / 100);
-    var cuota = total / plan.installments;
-    var tr = document.createElement('tr');
-
-    var tdCuotas = document.createElement('td');
-    tdCuotas.textContent = plan.installments === 1 ? '1 pago' : plan.installments + ' cuotas';
-    if (plan.rate <= 0 && plan.installments > 1) {
-      var libre = document.createElement('span');
-      libre.className = 'prod-installments-free';
-      libre.textContent = ' sin interés';
-      tdCuotas.appendChild(libre);
-    }
-
-    var tdCuota = document.createElement('td');
-    tdCuota.className = 'is-cuota-amount';
-    tdCuota.textContent = formatPrice(Math.round(cuota));
-
-    var tdTotal = document.createElement('td');
-    tdTotal.textContent = formatPrice(Math.round(total));
-
-    tr.appendChild(tdCuotas);
-    tr.appendChild(tdCuota);
-    tr.appendChild(tdTotal);
-    body.appendChild(tr);
+    if (INSTALLMENTS_MAIN.indexOf(plan.installments) !== -1) main.appendChild(installmentLine(plan, amount, false));
+    full.appendChild(installmentLine(plan, amount, true));
   });
+
+  if (toggle && !toggle.dataset.listo) {
+    toggle.dataset.listo = '1';
+    toggle.addEventListener('click', function() {
+      var abrir = all.hidden;
+      all.hidden = !abrir;
+      toggle.setAttribute('aria-expanded', String(abrir));
+      toggle.textContent = abrir ? 'Ocultar opciones' : 'Ver todas las opciones';
+    });
+  }
 }
 
 function renderStock(p) {
@@ -1394,22 +1438,26 @@ function renderProductMeta(p) {
 
   grid.classList.remove('is-hidden');
 
-  var meta = [
-    ['Codigo', getProductCodeText(p)],
-    [productIsProvider(p) ? 'Entrega' : 'Disponibilidad', getProductAvailabilityLabel(p)]
-  ];
+  // "En local" ya figura en el aviso de retiro y en la etiqueta de la foto.
+  // El código va debajo de "Retiro en Villa María", junto al botón de compra.
+  var code = getProductCodeText(p);
+  var codeNote = document.getElementById('prod-code-note');
+  if (codeNote) {
+    document.getElementById('prod-code-value').textContent = code || '';
+    codeNote.hidden = !code;
+  }
+  var meta = [];
+  if (productIsProvider(p)) meta.push(['Entrega', getProductAvailabilityLabel(p)]);
 
   if (!useSimpleProductDetail(p)) {
     meta.push(['Estado', getConditionLabel(p)]);
   }
 
-  if (productIsByOrder(p)) {
-    meta.push(['Venta', 'A pedido']);
-  } else {
-    meta.push(['Stock', getStockLabel(p)]);
-  }
+  // El stock ya se muestra en el recuadro de compra.
+  if (productIsByOrder(p)) meta.push(['Venta', 'A pedido']);
 
   grid.innerHTML = '';
+  grid.classList.toggle('is-hidden', meta.length === 0);
   meta.forEach(function(item) {
     var div = document.createElement('div');
     div.className = 'product-meta-item';
@@ -1697,7 +1745,7 @@ function renderProduct(p) {
   } else if (p.badge) {
     badgesEl.innerHTML = '<span class="badge-new">' + p.badge + '</span>';
   } else {
-    badgesEl.innerHTML = '<span class="badge-new" style="color:#9ff0b3;border-color:rgba(76,217,100,.28);background:rgba(76,217,100,.08);">En local</span>';
+    badgesEl.innerHTML = '<span class="badge-new badge-en-local"><span class="material-symbols-outlined" aria-hidden="true">storefront</span>En local</span>';
   }
   // Producto usado: se detecta por la palabra en el nombre.
   if (dtProductoEsUsado(p)) {

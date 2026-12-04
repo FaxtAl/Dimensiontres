@@ -966,3 +966,30 @@ body {
     radial-gradient(800px 600px at 5% 700px, rgba(123, 47, 247, 0.09), transparent 65%);
   background-repeat: no-repeat;
 }
+
+/* Transferencia bancaria: panel sobrio, con los mismos colores del carrito. */
+.transfer-panel { display: none; margin-top: 0; padding: 14px 16px; background: #131313; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; }
+.transfer-panel.is-open { display: block; }
+.transfer-data { margin: 0; display: grid; }
+.transfer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.transfer-row dt { font-family: 'Manrope', sans-serif; font-size: .75rem; color: #8a8888; }
+.transfer-row dd { margin: 0; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: #e7e7e7; text-align: right; }
+.transfer-row.is-total dd { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fff; }
+.transfer-alias { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; cursor: pointer; color: #e7e7e7; font: inherit; }
+.transfer-alias .material-symbols-outlined { font-size: 15px; color: #4da3ff; }
+.transfer-alias-texto { font-size: .72rem; font-weight: 700; color: #4da3ff; }
+.transfer-alias:hover .transfer-alias-texto { text-decoration: underline; }
+.transfer-alias.is-copied .transfer-alias-texto, .transfer-alias.is-copied .material-symbols-outlined { color: #4cd964; }
+.transfer-alias:focus-visible { outline: 2px solid #4da3ff; outline-offset: 3px; }
+.transfer-note { margin: 12px 0; font-family: 'Manrope', sans-serif; font-size: .74rem; line-height: 1.45; color: #8a8888; }
+.transfer-whatsapp { width: 100%; padding: 11px 14px; border: 1px solid rgba(77,163,255,.5); border-radius: 4px; background: transparent; color: #fff; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background .2s ease, border-color .2s ease; }
+.transfer-whatsapp:hover { background: rgba(77,163,255,.12); border-color: #4da3ff; }
+.transfer-whatsapp:focus-visible { outline: 2px solid #4da3ff; outline-offset: 2px; }
+.transfer-whatsapp:disabled { opacity: .6; cursor: wait; }
+.dt-pay-logo.is-transfer { min-width: 34px; padding: 0; background: #18a97a; color: #fff; }
+.dt-pay-logo.is-transfer .material-symbols-outlined { font-size: 17px; }
+
+/* Cuotas de Mercado Pago dentro del botón. */
+.mp-cuotas { margin: 6px 0 0; display: grid; gap: 2px; }
+.mp-cuotas span { font-family: 'Manrope', sans-serif; font-size: .7rem; color: #cfcdca; letter-spacing: 0; text-transform: none; }
+.mp-cuotas span b { color: #fff; }

@@ -1584,6 +1584,9 @@
 <link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
 <link rel="stylesheet" href="playstation.css?v=ps-20261102a">
 <script src="playstation.js?v=ps-20261102a" defer></script>
+<link rel="stylesheet" href="navidad-colores.css?v=nv-20261128c">
+<link rel="stylesheet" href="navidad.css?v=nv-20261128c">
+<script src="navidad.js?v=nv-20261128c"></script>
 </head>
 <body>
 
@@ -1609,11 +1612,12 @@
       <!-- Ingresar -->
       <form id="panel-login" class="form-card" onsubmit="event.preventDefault();handleDniLogin();">
         <h2 class="form-title">Iniciar sesión</h2>
-        <p class="form-subtitle">Ingresá con tu DNI y contraseña. Si ya pasaste por el local, tus datos pueden estar cargados para activar la cuenta.</p>
+        <p class="form-subtitle">Ingresá con tu DNI y contraseña.</p>
 
         <div id="login-status" class="status-msg"></div>
 
-        <button class="google-btn" type="button" onclick="handleGoogleLogin()" aria-label="Continuar con Google">
+        <!-- Google oculto hasta activarlo en Supabase: quitar style="display:none" -->
+        <button class="google-btn" type="button" onclick="handleGoogleLogin()" aria-label="Continuar con Google" style="display:none">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.91h5.38a4.6 4.6 0 0 1-2 3.02v2.54h3.24c1.9-1.75 2.98-4.33 2.98-7.4Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.37l-3.24-2.54c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.62A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.39 13.92A6.02 6.02 0 0 1 6.08 12c0-.67.12-1.31.31-1.92V7.46H3.04A10 10 0 0 0 2 12c0 1.61.38 3.14 1.04 4.54l3.35-2.62Z"/><path fill="#EA4335" d="M12 5.95c1.47 0 2.78.5 3.82 1.49l2.87-2.87A9.63 9.63 0 0 0 12 2a10 10 0 0 0-8.96 5.46l3.35 2.62C7.18 7.71 9.39 5.95 12 5.95Z"/></svg>
           Continuar con Google
         </button>
@@ -1649,7 +1653,7 @@
       <!-- Activar cuenta -->
       <form id="panel-register" class="form-card" style="display:none;" onsubmit="event.preventDefault();handleDniRegister();">
         <h2 class="form-title">Activar DNI</h2>
-        <p class="form-subtitle">Si ya fuiste al local y te registraron, ingresá tu DNI para encontrar tus datos y crear tu contraseña.</p>
+        <p class="form-subtitle">¿Ya fuiste al local? Poné tu DNI y, si estás en el sistema, creá tu contraseña.</p>
 
         <div id="register-status" class="status-msg"></div>
 
@@ -1679,7 +1683,7 @@
       <!-- Crear cuenta -->
       <form id="panel-create" class="form-card" style="display:none;" onsubmit="event.preventDefault();handleNormalRegister();">
         <h2 class="form-title">Crear cuenta</h2>
-        <p class="form-subtitle">Creá una cuenta nueva con tus datos. Si tu DNI ya está cargado, usá Activar DNI para vincularlo.</p>
+        <p class="form-subtitle">Creá tu cuenta con tus datos.</p>
 
         <div id="create-status" class="status-msg"></div>
 
@@ -1707,7 +1711,6 @@
         <div class="input-group">
           <label class="input-label">DNI</label>
           <input class="input-field" type="text" id="create-dni" placeholder="Ej: 30111222" inputmode="numeric" autocomplete="off"/>
-          <span class="input-hint">Si tu DNI ya está cargado en el sistema, usá Activar DNI para vincular tus datos del local.</span>
         </div>
 
         <div class="input-group">
@@ -1998,7 +2001,7 @@
 <script src="img/producto-imagenes-juegos-extra.js?v=map-juegos-ps4-hitman-20260812"></script>
 <script src="img/producto-imagenes-local.js?v=local-images-20260810c"></script>
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
-<script src="supabase-client.js?v=fotos-invid-20261105"></script>
+<script src="supabase-client.js?v=ps5-1450-20261118"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
 <script src="search-global.js?v=ps-20261102a"></script>
 <script src="cart.js?v=ps-20261111a"></script>
@@ -2153,7 +2156,7 @@ async function handleDniLogin() {
     return;
   }
   if (!window.SupabaseStore || !window.SupabaseStore.loginCustomerByDni) {
-    showStatus(status, 'Supabase no está disponible.', 'error');
+    showStatus(status, 'El servicio no está disponible. Probá de nuevo en un rato.', 'error');
     return;
   }
 
@@ -2161,7 +2164,7 @@ async function handleDniLogin() {
   try {
     const result = await withAccountTimeout(
       window.SupabaseStore.loginCustomerByDni(dni, pass),
-      'La validacion quedo sin respuesta. Revisá que Supabase/túnel esté prendido y probá de nuevo.',
+      'No pudimos validar tus datos. Probá de nuevo en un rato.',
       15000
     );
     if (result.error) {
@@ -2199,7 +2202,7 @@ async function handleDniRegister() {
     return;
   }
   if (!window.SupabaseStore || !window.SupabaseStore.registerCustomerByDni) {
-    showStatus(status, 'Supabase no está disponible.', 'error');
+    showStatus(status, 'El servicio no está disponible. Probá de nuevo en un rato.', 'error');
     return;
   }
 
@@ -2253,7 +2256,7 @@ async function handleNormalRegister() {
     return;
   }
   if (!window.SupabaseStore || !window.SupabaseStore.registerEmailAccount) {
-    showStatus(status, 'Supabase no está disponible.', 'error');
+    showStatus(status, 'El servicio no está disponible. Probá de nuevo en un rato.', 'error');
     return;
   }
 
@@ -2906,7 +2909,7 @@ async function saveProfile() {
       savedAccountUser = accountResult.user || null;
     }
   } else {
-    saveError = { message: 'Supabase no está disponible.' };
+    saveError = { message: 'El servicio no está disponible. Probá de nuevo en un rato.' };
   }
 
   if (saveError) {
@@ -2936,7 +2939,7 @@ async function saveProfile() {
     if (warning) warning.style.display = 'none';
   }
 
-  msg.textContent = '&#10003; Cambios guardados en Supabase';
+  msg.textContent = '✓ Cambios guardados';
   msg.classList.remove('error');
   msg.classList.add('visible');
   setTimeout(() => msg.classList.remove('visible'), 3000);
@@ -2981,7 +2984,7 @@ async function changePassword() {
   }
 
   if (!window.SupabaseStore || !window.SupabaseStore.changeAccountPassword) {
-    alert('Supabase no está disponible.');
+    alert('El servicio no está disponible. Probá de nuevo en un rato.');
     return;
   }
 

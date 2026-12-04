@@ -16,10 +16,13 @@
 <link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
 <link rel="stylesheet" href="shared.css?v=ps-20261102a">
 <link rel="stylesheet" href="cookie-notice.css?v=ps-20261102a">
-<link rel="stylesheet" href="carrito.css?v=sin-transferencia-20261101">
+<link rel="stylesheet" href="carrito.css?v=ps-20261118b">
 <link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
 <link rel="stylesheet" href="playstation.css?v=ps-20261102a">
 <script src="playstation.js?v=ps-20261102a" defer></script>
+<link rel="stylesheet" href="navidad-colores.css?v=nv-20261128c">
+<link rel="stylesheet" href="navidad.css?v=nv-20261128c">
+<script src="navidad.js?v=nv-20261128c"></script>
 </head>
 <body class="bg-background text-on-surface font-body">
 
@@ -212,20 +215,38 @@
           <span class="material-symbols-outlined">credit_card</span>
           <div><strong>Medios de pago y cuotas</strong><small>Elegí una opción para finalizar</small></div>
         </div>
-        <div class="dt-payment-logos" aria-label="Visa, American Express, Mastercard y Mercado Pago">
+        <div class="dt-payment-logos" aria-label="Visa, American Express, Mastercard, Mercado Pago y transferencia">
           <span class="dt-pay-logo is-visa">VISA</span>
           <span class="dt-pay-logo is-amex">AMEX</span>
           <span class="dt-pay-logo is-mastercard"><i></i><i></i><b>Mastercard</b></span>
           <span class="dt-pay-logo is-mp">mercado pago</span>
+          <span class="dt-pay-logo is-transfer"><span class="material-symbols-outlined">account_balance</span></span>
         </div>
       </div>
 
       <div class="payment-methods dt-cart-payment-methods">
-        <button type="button" onclick="checkoutMercadoPago(this)" class="payment-method is-active">
+        <button type="button" onclick="focusTransferPanel()" class="payment-method is-active" aria-expanded="false">
+          <span class="material-symbols-outlined">account_balance</span>
+          <span class="payment-method-copy"><strong>Transferencia bancaria</strong><small>Alias: dimension3 · mismo precio</small></span>
+          <span id="transfer-selected-price" class="payment-method-price">$0</span>
+        </button>
+        <button type="button" onclick="checkoutMercadoPago(this)" class="payment-method">
           <span class="material-symbols-outlined">account_balance_wallet</span>
-          <span class="payment-method-copy"><strong>Tarjeta / Mercado Pago</strong><small id="mp-selected-label">Hasta 12 cuotas en Mercado Pago</small></span>
+          <span class="payment-method-copy"><strong>Tarjeta / Mercado Pago</strong><small id="mp-selected-label">Hasta 12 cuotas en Mercado Pago</small><span id="mp-cuotas" class="mp-cuotas"></span></span>
           <span id="mp-selected-price" class="payment-method-price">$0</span>
         </button>
+        <div class="transfer-panel" aria-label="Datos de transferencia bancaria">
+          <dl class="transfer-data">
+            <div class="transfer-row is-total"><dt>Total a transferir</dt><dd id="transfer-total-detail">$0</dd></div>
+            <div class="transfer-row">
+              <dt>Alias</dt>
+              <dd><button type="button" class="transfer-alias" onclick="copyTransferAlias(this)" aria-label="Copiar alias dimension3"><span class="transfer-alias-valor">dimension3</span><span class="material-symbols-outlined" aria-hidden="true">content_copy</span><span class="transfer-alias-texto">Copiar</span></button></dd>
+            </div>
+            <div class="transfer-row"><dt>Titular</dt><dd>Carlos Priarollo</dd></div>
+          </dl>
+          <p class="transfer-note">Después de transferir, enviá el comprobante por WhatsApp. Preparamos el pedido cuando se acredite el pago.</p>
+          <button type="button" onclick="checkoutBankTransfer(this)" class="transfer-whatsapp">Enviar comprobante por WhatsApp</button>
+        </div>
       </div>
       <a class="dt-cart-back" href="catalogo.html">Seguir comprando</a>
     </aside>
@@ -245,11 +266,11 @@
 <script src="img/producto-imagenes-juegos-extra.js?v=map-juegos-ps4-hitman-20260812"></script>
 <script src="img/producto-imagenes-local.js?v=local-images-20260810c"></script>
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
-<script src="supabase-client.js?v=fotos-invid-20261105"></script>
+<script src="supabase-client.js?v=ps5-1450-20261118"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
 <script src="search-global.js?v=ps-20261102a"></script>
 <script src="cart.js?v=ps-20261111a"></script>
-<script src="carrito.js?v=sin-transferencia-20261101"></script>
+<script src="carrito.js?v=ps-20261118b"></script>
 
 </body>
 </html>

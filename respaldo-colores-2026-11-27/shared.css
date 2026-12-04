@@ -1,0 +1,1136 @@
+/* shared.css - Estilos compartidos por todas las páginas. */
+
+/* Material Symbols */
+:root {
+  --dt-product-image-bg: #ffffff;
+  --dt-product-image-border: rgba(255, 255, 255, 0.92);
+}
+
+/* Cursor de flecha en todo el sitio; el de texto solo en campos editables. */
+body, body * { cursor: default; }
+a, button, [role="button"], label[for], summary,
+select, input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: pointer; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea, [contenteditable="true"] { cursor: text; }
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Barra de desplazamiento */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0e0e0e; }
+::-webkit-scrollbar-thumb { background: #262626; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #484847; }
+
+/* Sugerencias del buscador */
+.global-search-host { position: relative; }
+
+.global-search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: none;
+  max-height: min(72vh, 560px);
+  overflow-y: auto;
+  background: rgba(14, 14, 14, 0.98);
+  border: 1px solid rgba(77,163,255, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 22px rgba(26,133,255, 0.08);
+  border-radius: 8px;
+}
+
+.global-search-suggestions.active { display: block; }
+
+.global-search-suggestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #f5f5f5;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(72, 72, 71, 0.35);
+  text-align: left;
+  cursor: pointer;
+}
+
+.global-search-suggestion:last-child { border-bottom: 0; }
+
+.global-search-suggestion:hover,
+.global-search-suggestion:focus,
+.global-search-suggestion.is-active {
+  outline: none;
+  background: rgba(77,163,255, 0.08);
+}
+.global-search-suggestion.is-active { box-shadow: inset 2px 0 0 #4da3ff; }
+
+/* Palabras buscadas resaltadas en el nombre. */
+.global-search-hl {
+  background: none;
+  color: #4da3ff;
+}
+
+/* Etiqueta de disponibilidad en las sugerencias. */
+.global-search-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.global-search-tag.is-local { color: #9ff0b3; background: rgba(76, 217, 100, 0.12); }
+.global-search-tag.is-provider { color: #ffe38a; background: rgba(255, 198, 0, 0.12); }
+.global-search-tag.is-order { color: #ffd96a; background: rgba(255, 198, 0, 0.1); }
+.global-search-tag.is-out { color: #bdbdbd; background: rgba(255, 255, 255, 0.08); }
+
+.global-search-thumb {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--dt-product-image-bg);
+  border: 1px solid rgba(77,163,255, 0.16);
+  border-radius: 6px;
+}
+
+.global-search-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.global-search-thumb .material-symbols-outlined {
+  color: #4da3ff;
+  font-size: 21px;
+  opacity: 0.72;
+}
+
+.global-search-copy { min-width: 0; flex: 1; }
+
+.global-search-name {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-search-meta {
+  margin-top: 3px;
+  display: block;
+  overflow: hidden;
+  color: #8f8f8f;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-search-price {
+  color: #4da3ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.global-search-empty {
+  padding: 12px;
+  color: #8f8f8f;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+}
+
+.global-search-view-all {
+  background: rgba(77,163,255, 0.06);
+}
+
+.global-search-view-all .global-search-name {
+  color: #4da3ff;
+}
+
+@media (max-width: 640px) {
+  .global-search-suggestions {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: min(70vh, 430px);
+    overflow-y: auto;
+  }
+
+  .global-search-suggestion {
+    display: grid !important;
+    grid-template-columns: 54px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "thumb copy"
+      "thumb price";
+    align-items: center;
+    justify-items: stretch;
+    column-gap: 0.7rem;
+    row-gap: 0.18rem;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    inline-size: 100% !important;
+    min-height: 68px;
+    padding: 0.68rem 0.72rem;
+  }
+
+  .global-search-thumb {
+    grid-area: thumb;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .global-search-copy {
+    display: block !important;
+    grid-area: copy;
+    justify-self: stretch;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .global-search-name,
+  .global-search-meta {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .global-search-name {
+    color: #fff !important;
+    line-height: 1.16;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden !important;
+  }
+
+  .global-search-meta {
+    color: #9a9999 !important;
+    line-height: 1.2;
+  }
+
+  .global-search-price {
+    display: block !important;
+    grid-area: price;
+    justify-self: start;
+    margin: 0;
+    font-size: 13px;
+  }
+}
+
+.dt-whatsapp-float {
+  position: fixed;
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(18px, 2.4vw, 30px);
+  z-index: 75;
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(135deg,#1f86f0,#0060c0);
+  border: 1px solid rgba(77,163,255, 0.58);
+  border-radius: 999px;
+  box-shadow: 0 14px 32px rgba(26,133,255, 0.18), 0 0 0 6px rgba(77,163,255, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dt-whatsapp-float:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(26,133,255, 0.26), 0 0 0 8px rgba(77,163,255, 0.07);
+}
+
+body.dt-mobile-menu-open .dt-whatsapp-float,
+body.catalog-panel-open .dt-whatsapp-float,
+body.dt-modal-open .dt-whatsapp-float {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.92);
+}
+
+.dt-whatsapp-float svg {
+  width: 29px;
+  height: 29px;
+  fill: currentColor;
+}
+
+.dt-modal-open {
+  overflow: hidden;
+}
+
+.dt-contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.dt-contact-modal.is-open {
+  display: flex;
+}
+
+.dt-contact-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.dt-contact-modal__panel {
+  position: relative;
+  width: min(560px, 100%);
+  border: 1px solid rgba(77,163,255, 0.24);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(22, 24, 24, 0.98), rgba(8, 9, 9, 0.98));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.44), 0 0 60px rgba(26,133,255, 0.08);
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.dt-contact-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: #adaaaa;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.dt-contact-modal__close:hover {
+  color: #4da3ff;
+  border-color: rgba(77,163,255, 0.35);
+}
+
+.dt-contact-modal__eyebrow {
+  margin: 0 0 8px;
+  color: #4da3ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.dt-contact-modal__title {
+  margin: 0;
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.dt-contact-modal__copy {
+  margin: 14px 0 22px;
+  max-width: 46ch;
+  color: #bdbaba;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dt-contact-modal__form {
+  display: grid;
+  gap: 14px;
+}
+
+.dt-contact-modal__form label {
+  display: grid;
+  gap: 7px;
+  color: #a9a9a9;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dt-contact-modal__form input,
+.dt-contact-modal__form textarea {
+  width: 100%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  outline: none;
+  padding: 14px 15px;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+  resize: vertical;
+}
+
+.dt-contact-modal__form input:focus,
+.dt-contact-modal__form textarea:focus {
+  border-color: rgba(77,163,255, 0.78);
+  box-shadow: 0 0 0 3px rgba(26,133,255, 0.1);
+}
+
+.dt-contact-modal__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  margin-top: 4px;
+  color: #071111;
+  background: linear-gradient(135deg,#1f86f0,#0060c0);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .dt-whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .dt-contact-modal {
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .dt-contact-modal__panel {
+    border-radius: 16px;
+  }
+}
+
+/* Nav en celular: menú y lupa a la izquierda, logo centrado,
+   carrito y cuenta a la derecha. En escritorio no cambia.
+   Se usa CSS propio porque tailwind.generated.css ya está compilado. */
+
+.dt-nav-row { position: relative; }
+
+/* Grupo izquierdo (solo celular) */
+.dt-nav-side {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Logo centrado en celular */
+@media (max-width: 767px) {
+  .dt-nav-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .dt-nav-side { display: none; }
+}
+
+/* Buscador de celular, oculto hasta tocar la lupa */
+.dt-mobile-search {
+  display: none;
+}
+
+/* .is-open solo aplica en celular. */
+@media (max-width: 767px) {
+  .dt-mobile-search.is-open {
+    display: block;
+    animation: dtSearchDrop 0.18s ease-out;
+  }
+}
+
+@media (min-width: 768px) {
+  .dt-mobile-search,
+  .dt-mobile-search.is-open { display: none; }
+}
+
+@keyframes dtSearchDrop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Menú de categorías del panel lateral (desplegable). */
+
+/* Panel en columna: cabecera y pie fijos, contenido con scroll. */
+.dt-drawer-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dt-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dt-drawer-foot { flex: 0 0 auto; }
+
+.dt-menu-titulo {
+  padding: 1rem 1.25rem 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8f8e8d;
+}
+
+.dt-cat { border-bottom: 1px solid rgba(72, 72, 71, 0.18); }
+
+.dt-cat-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e8e6e3;
+  transition: color 0.2s, background 0.2s;
+}
+
+.dt-cat-head:hover { color: #1a85ff; background: #1a1919; }
+
+.dt-cat-chevron {
+  font-size: 20px;
+  color: #8f8e8d;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dt-cat-head[aria-expanded="true"] .dt-cat-chevron {
+  transform: rotate(180deg);
+  color: #1a85ff;
+}
+
+.dt-cat-body { display: none; padding-bottom: 0.5rem; }
+.dt-cat-body.is-open { display: block; }
+
+.dt-cat-link {
+  display: block;
+  padding: 0.65rem 1.25rem 0.65rem 2.25rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  color: #adaaaa;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.dt-cat-link:hover { color: #1a85ff; background: #1a1919; }
+
+/* "Ver todo" al comienzo de cada lista. */
+.dt-cat-link-todo {
+  color: #1a85ff;
+  font-weight: 600;
+}
+
+.dt-cat-link.is-active {
+  color: #1a85ff;
+  background: rgba(26,133,255, 0.07);
+  box-shadow: inset 2px 0 0 #1a85ff;
+}
+
+/* Desplegable "Productos" del nav de escritorio. */
+
+.dt-mega-wrap { position: relative; display: none; }
+
+@media (min-width: 768px) {
+  .dt-mega-wrap { display: block; }
+}
+
+.dt-mega-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: #1a1919;
+  border: 1px solid rgba(26,133,255, 0.18);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8e6e3;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+
+.dt-mega-toggle:hover,
+.dt-mega-toggle[aria-expanded="true"] {
+  color: #1a85ff;
+  border-color: rgba(26,133,255, 0.45);
+  background: #131313;
+}
+
+.dt-mega-toggle .dt-mega-caret { font-size: 18px; transition: transform 0.2s; }
+.dt-mega-toggle[aria-expanded="true"] .dt-mega-caret { transform: rotate(180deg); }
+
+.dt-mega-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  z-index: 60;
+  display: none;
+  /* Fondo casi opaco para que el contenido de atrás no moleste la lectura. */
+  background: rgba(7, 8, 9, 0.96);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(77,163,255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.dt-mega-panel.is-open { display: block; }
+
+.dt-mega-cols { display: grid; grid-template-columns: 230px 260px; }
+
+.dt-mega-cats {
+  border-right: 1px solid rgba(72, 72, 71, 0.25);
+  padding: 0.5rem 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.dt-mega-cat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  color: #adaaaa;
+  transition: color 0.15s, background 0.15s;
+}
+
+.dt-mega-cat:hover,
+.dt-mega-cat.is-active {
+  color: #1a85ff;
+  background: #1a1919;
+}
+
+.dt-mega-arrow { font-size: 18px; opacity: 0.5; }
+.dt-mega-cat.is-active .dt-mega-arrow { opacity: 1; }
+
+.dt-mega-subs {
+  padding: 0.5rem 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.dt-mega-sub {
+  display: block;
+  padding: 0.55rem 1.1rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.83rem;
+  color: #adaaaa;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.dt-mega-sub:hover { color: #1a85ff; background: #1a1919; }
+
+.dt-mega-sub-todo {
+  color: #1a85ff;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(72, 72, 71, 0.25);
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.6rem;
+}
+
+.dt-mega-sub.is-active {
+  color: #1a85ff;
+  background: rgba(26,133,255, 0.07);
+  box-shadow: inset 2px 0 0 #1a85ff;
+}
+
+/* Nav de escritorio en dos filas: logo, buscador y redes arriba;
+   Productos, enlaces y carrito abajo. En celular solo hay una fila. */
+
+.dt-nav-top { display: none; }
+
+@media (min-width: 768px) {
+  /* Alto fijo de la fila 1 (se suma como padding del body). */
+  :root { --dt-nav-fila1: 72px; }
+
+  .dt-nav-top {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    width: 100%;
+    max-width: 1920px;
+    height: var(--dt-nav-fila1);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* El logo de la fila 2 se oculta (ya está en la fila 1). */
+  .dt-nav-logo { display: none; }
+
+  .dt-nav-row { gap: 1.25rem; }
+
+  /* La fila 2 mantiene su alto (md:h-20); solo se compensa la fila 1. */
+  body { padding-top: var(--dt-nav-fila1); }
+}
+
+.dt-nav-top-logo {
+  flex-shrink: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #1a85ff;
+  text-decoration: none;
+}
+
+.dt-nav-buscador {
+  display: flex;
+  align-items: center;
+  /* Buscador centrado entre el logo y las redes. */
+  flex: 0 1 auto;
+  width: min(50%, 540px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.dt-nav-redes {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.dt-nav-redes a {
+  display: flex;
+  color: #adaaaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.dt-nav-redes a:hover { color: #1a85ff; }
+.dt-nav-redes .material-symbols-outlined { font-size: 22px; }
+
+.dt-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #adaaaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.dt-social-link:hover { color: #1a85ff; }
+.dt-social-link:focus-visible { outline: 2px solid #4da3ff; outline-offset: 3px; }
+.dt-social-link svg { display: block; width: 22px; height: 22px; }
+
+/* Nav compacto y translúcido (alturas fijadas aquí). */
+
+body > nav.fixed {
+  background: rgba(7, 8, 9, 0.82) !important;
+  border-bottom: 1px solid rgba(77,163,255, 0.12) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+
+.dt-nav-row {
+  height: 56px !important;
+  min-height: 56px;
+}
+
+.dt-nav-row .material-symbols-outlined {
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  :root { --dt-nav-fila1: 50px; }
+
+  .dt-nav-top {
+    gap: 1.25rem;
+    padding-inline: 1.5rem;
+  }
+
+  .dt-nav-row {
+    height: 52px !important;
+    min-height: 52px;
+    padding-inline: 1.5rem !important;
+  }
+
+  .dt-nav-top-logo { font-size: 1.3rem; }
+  .dt-nav-row > .hidden.md\:flex { gap: 1.35rem; font-size: 0.78rem; }
+  .dt-nav-buscador input { height: 34px; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .dt-nav-redes { gap: 0.7rem; }
+  .dt-nav-redes .material-symbols-outlined,
+  .dt-social-link svg { width: 19px; height: 19px; font-size: 19px; }
+  .dt-mega-toggle { min-height: 34px; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-nav-row *,
+  .dt-nav-top * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mini carrito lateral (lo genera cart.js). */
+
+.dt-minicart-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.dt-minicart-fondo.is-open { opacity: 1; pointer-events: auto; }
+
+.dt-minicart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 91;
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 380px;
+  height: 100%;
+  background: rgba(7, 8, 9, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  border-left: 1px solid rgba(77,163,255, 0.12);
+  box-shadow: -6px 0 34px rgba(0, 0, 0, 0.6);
+  transform: translateX(100%);
+  transition: transform 0.28s ease;
+}
+
+.dt-minicart.is-open { transform: translateX(0); }
+
+.dt-minicart-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid rgba(26,133,255, 0.1);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e8e6e3;
+}
+
+.dt-minicart-head button {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  color: #adaaaa;
+  cursor: pointer;
+}
+
+.dt-minicart-head button:hover { color: #1a85ff; }
+
+.dt-minicart-head button:focus-visible,
+.dt-minicart-share:focus-visible,
+.dt-minicart-ver:focus-visible,
+.dt-minicart-pagar:focus-visible,
+.dt-minicart-quitar:focus-visible {
+  outline: 2px solid #4da3ff;
+  outline-offset: 3px;
+}
+
+.dt-minicart-share-wrap {
+  flex: 0 0 auto;
+  padding: 1rem 1.25rem .7rem;
+  border-bottom: 1px solid rgba(77,163,255, .08);
+}
+
+.dt-minicart-share {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border: 1px solid rgba(77,163,255, .32);
+  border-radius: 5px;
+  background: rgba(77,163,255, .1);
+  color: #4da3ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.dt-minicart-share:hover {
+  background: #1473e6;
+  border-color: #4da3ff;
+  color: #ffffff;
+}
+
+.dt-minicart-share .material-symbols-outlined { font-size: 18px; }
+
+.dt-minicart-share-status {
+  min-height: 1rem;
+  margin: .45rem 0 0;
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: .68rem;
+  color: #adaaaa;
+}
+
+.dt-minicart-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 0;
+}
+
+.dt-minicart-vacio {
+  padding: 2.5rem 1.35rem;
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  color: #8f8e8d;
+}
+
+.dt-minicart-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.35rem;
+  border-bottom: 1px solid rgba(72, 72, 71, 0.18);
+}
+
+.dt-minicart-item img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.dt-minicart-item strong {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #e8e6e3;
+  margin-bottom: 0.25rem;
+}
+
+/* Solo el span del detalle (el del botón quitar es un ícono). */
+.dt-minicart-item > div > span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1a85ff;
+}
+
+.dt-minicart-quitar {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  color: #484847;
+  cursor: pointer;
+}
+
+.dt-minicart-quitar:hover { color: #ff716c; }
+.dt-minicart-quitar .material-symbols-outlined { font-size: 18px; }
+
+.dt-minicart-foot {
+  flex: 0 0 auto;
+  padding: 1.2rem 1.35rem 1.5rem;
+  border-top: 1px solid rgba(26,133,255, 0.1);
+}
+
+.dt-minicart-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  color: #adaaaa;
+}
+
+.dt-minicart-linea strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: #e8e6e3;
+}
+
+.dt-minicart-total { margin-bottom: 1.1rem; }
+.dt-minicart-total strong { font-size: 1.35rem; color: #1a85ff; }
+
+.dt-minicart-botones { display: flex; gap: 0.6rem; }
+
+.dt-minicart-ver,
+.dt-minicart-pagar {
+  flex: 1 1 0;
+  padding: 0.8rem 0.5rem;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: filter 0.18s, background 0.18s, color 0.18s;
+}
+
+@media (max-width: 420px) {
+  /* En celular también se abre de costado. */
+  .dt-minicart { width: 86%; max-width: 360px; }
+  .dt-minicart-head { padding: 1rem; }
+  .dt-minicart-share-wrap { padding-inline: 1rem; }
+  .dt-minicart-item { padding-inline: 1rem; }
+  .dt-minicart-foot { padding: 1rem; }
+  .dt-minicart-botones { gap: .45rem; }
+  .dt-minicart-ver,
+  .dt-minicart-pagar { padding-inline: .35rem; letter-spacing: .04em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-minicart,
+  .dt-minicart-fondo { transition-duration: .01ms; }
+}
+
+.dt-minicart-ver {
+  background: #1a1919;
+  border: 1px solid rgba(72, 72, 71, 0.4);
+  color: #adaaaa;
+}
+
+.dt-minicart-ver:hover { color: #1a85ff; border-color: rgba(26,133,255, 0.4); }
+
+.dt-minicart-pagar {
+  background: linear-gradient(135deg, #1f86f0 0%, #0060c0 100%);
+  color: #ffffff;
+}
+
+.dt-minicart-pagar:hover { filter: brightness(1.08); }
+
+/* Espacio superior del main en celular (alto real del nav). */
+@media (max-width: 767px) {
+  main.pt-28 { padding-top: 64px; }
+}
+
+.dt-minicart-delay,
+.cart-item-delay {
+  display: block;
+  margin-top: 4px;
+  color: #ffd76a;
+  font: 750 .66rem/1.3 "Manrope", sans-serif;
+}
+
+/* Menú lateral con el mismo fondo translúcido que el nav. */
+#mobile-drawer {
+  background: rgba(7, 8, 9, 0.82);
+  border-right: 1px solid rgba(77,163,255, 0.12);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+#drawer-backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Contenido centrado con ancho máximo. El banner y la cinta de marcas
+   ocupan todo el ancho. Se antepone body para ganarle a Tailwind. */
+:root { --dt-ancho: 1320px; }
+body .dt-nav-top,
+body .max-w-\[1920px\],
+body .container:not([class*="max-w-"]) {
+  max-width: var(--dt-ancho);
+}
+
+/* Paneles con texto: mismo tono translúcido que el nav (carrito, ficha de
+   producto y Mi cuenta). Sin desenfoque: sobre el fondo liso se ve igual y
+   evita redibujar en cada scroll. */
+.dt-cart-products,
+.dt-cart-summary,
+.dt-checkout-order,
+.dt-checkout-payment,
+.prod-delivery-box,
+.prod-installments,
+.user-card,
+.stat-card,
+.order-item,
+.profile-form,
+.empty-state {
+  background: rgba(14, 15, 17, 0.62) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}

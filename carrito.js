@@ -7,6 +7,11 @@
 // Los precios de Access ya incluyen IVA: el carrito no suma impuestos.
 var TAX         = 0;
 var mercadoPagoInstallments = 12;
+var TRANSFER_PAYMENT = {
+  alias: 'dimension3',
+  holder: 'Carlos Priarollo',
+  email: 'carlos_p4525@hotmail.com'
+};
 
 // Cupones de descuento. El servidor (api/order-create.php) recibe el código
 // en promo_code y es quien debe validarlo y aplicarlo al total real del pedido.
@@ -101,9 +106,106 @@ function selectMercadoPagoInstallments() {
 
 function updatePaymentMethodAmounts(totals) {
   var totalText = formatMoney(totals && totals.total ? totals.total : 0);
+  var transferPrice = document.getElementById('transfer-selected-price');
   var mercadoPagoPrice = document.getElementById('mp-selected-price');
+  var transferDetail = document.getElementById('transfer-total-detail');
+  if (transferPrice) transferPrice.textContent = totalText;
   if (mercadoPagoPrice) mercadoPagoPrice.textContent = totalText;
+  if (transferDetail) transferDetail.textContent = totalText;
+  paintMercadoPagoCuotas(totals && totals.total ? totals.total : 0);
 }
+
+// Cuotas que se muestran en el botón de Mercado Pago (solo 3, 6 y 12).
+// Tasas de api/mp-cuotas.php; si falla, las de respaldo (23/09/2026).
+var MP_CUOTAS_VISIBLES = [3, 6, 12];
+var MP_TASAS_RESPALDO = { 3: 19.69, 6: 32.14, 12: 55.39 };
+var mpTasas = null;
+var mpTasasPromesa = null;
+
+function fetchMercadoPagoTasas(amount) {
+  if (mpTasas) return Promise.resolve(mpTasas);
+  if (mpTasasPromesa) return mpTasasPromesa;
+  mpTasasPromesa = fetch('api/mp-cuotas.php?amount=' + encodeURIComponent(amount))
+    .then(function(res) { return res.ok ? res.json() : null; })
+    .then(function(data) {
+      var tasas = {};
+      if (data && data.ok && data.options) {
+        data.options.forEach(function(o) { tasas[Number(o.installments)] = Number(o.rate_percent) || 0; });
+      }
+      mpTasas = MP_CUOTAS_VISIBLES.every(function(n) { return n in tasas; }) ? tasas : MP_TASAS_RESPALDO;
+      return mpTasas;
+    })
+    .catch(function() { mpTasas = MP_TASAS_RESPALDO; return mpTasas; });
+  return mpTasasPromesa;
+}
+
+function paintMercadoPagoCuotas(total) {
+  var lista = document.getElementById('mp-cuotas');
+  if (!lista) return;
+  if (!(total > 0)) { lista.innerHTML = ''; return; }
+  fetchMercadoPagoTasas(total).then(function(tasas) {
+    lista.innerHTML = '';
+    MP_CUOTAS_VISIBLES.forEach(function(n) {
+      var rate = tasas[n] || 0;
+      var cuota = Math.round(total * (1 + rate / 100) / n);
+      var li = document.createElement('span');
+      li.innerHTML = n + ' cuotas' + (rate <= 0 ? ' sin interés' : '') + ' de <b>' + formatMoney(cuota) + '</b>';
+      lista.appendChild(li);
+    });
+  });
+}
+
+function fallbackCopy(text) {
+  var input = document.createElement('textarea');
+  input.value = text;
+  input.setAttribute('readonly', 'readonly');
+  input.style.position = 'fixed';
+  input.style.left = '-9999px';
+  document.body.appendChild(input);
+  input.select();
+  try { document.execCommand('copy'); } catch (error) {}
+  document.body.removeChild(input);
+}
+
+function copyTransferAlias(button) {
+  var alias = TRANSFER_PAYMENT.alias;
+  function done() {
+    var texto = button && button.querySelector('.transfer-alias-texto');
+    if (!texto) { alert('Alias copiado: ' + alias); return; }
+    button.classList.add('is-copied');
+    texto.textContent = '¡Copiado!';
+    clearTimeout(button._copiadoTimer);
+    button._copiadoTimer = setTimeout(function() {
+      button.classList.remove('is-copied');
+      texto.textContent = 'Copiar';
+    }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(alias).then(done).catch(function() {
+      fallbackCopy(alias);
+      done();
+    });
+    return;
+  }
+  fallbackCopy(alias);
+  done();
+}
+
+// Los datos de transferencia se muestran al elegir ese medio de pago.
+function focusTransferPanel() {
+  var panel = document.querySelector('.transfer-panel');
+  if (!panel) return;
+
+  panel.classList.add('is-open');
+
+  var boton = document.querySelector('.payment-method.is-active');
+  if (boton) boton.setAttribute('aria-expanded', 'true');
+
+  if (panel.scrollIntoView) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
 
 function formatMoney(value) {
   var amount = Number(value || 0);
@@ -781,6 +883,58 @@ async function checkoutSavedOrder(button, method) {
   window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
 }
 
+// Transferencia: guarda el pedido y abre WhatsApp para enviar el comprobante.
+async function checkoutBankTransfer(button) {
+  var originalHtml = setCheckoutButtonLoading(button, 'Guardando transferencia...');
+
+  var result = await createSavedOrder(
+    'transferencia',
+    'Pedido creado desde carrito web para transferencia bancaria. Alias: ' + TRANSFER_PAYMENT.alias + '.'
+  );
+  restoreCheckoutButton(button, originalHtml);
+
+  if (!result || result.cancelled) return;
+  if (result.error || !result.saved) {
+    if (isPaymentSessionExpiredError(result.error)) {
+      await resetCheckoutSessionAndRedirect('Inicia sesion para guardar el pedido y comprar.');
+      return;
+    }
+    alert((result.error && result.error.message) || 'No se pudo guardar el pedido.');
+    return;
+  }
+
+  var saved = result.saved;
+  if (saved.error) {
+    alert(saved.error.message || 'No se pudo guardar el pedido.');
+    return;
+  }
+
+  notifyStoreOrder(saved, 'created');
+
+  var items = result.items;
+  var totals = result.totals;
+  var orderRef = saved.order && saved.order.external_reference ? saved.order.external_reference : '';
+  var lines = items.map(function(i) {
+    return '- ' + i.name + ' x' + i.qty + ' - ' + formatMoney(i.price * i.qty);
+  });
+
+  lines.push('');
+  if (orderRef) lines.push('Pedido: ' + orderRef);
+  lines.push('Pago: Transferencia bancaria');
+  lines.push('Transferir a:');
+  lines.push('Alias: ' + TRANSFER_PAYMENT.alias);
+  lines.push('Titular: ' + TRANSFER_PAYMENT.holder);
+  lines.push('Email: ' + TRANSFER_PAYMENT.email);
+  couponMessageLines(totals).forEach(function(line) { lines.push(line); });
+  lines.push('*Total a transferir: ' + formatMoney(totals.total) + '*');
+  lines.push('');
+  lines.push('Te paso el comprobante por acá 👇');
+
+  var text = 'Hola! Hice este pedido por transferencia en DimensionTres:\n\n' + lines.join('\n');
+  var phone = CONFIG.CONTACT_PHONE || '5493534019085';
+  localStorage.setItem('dt_last_order_reference', orderRef || '');
+  window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+}
 // Mercado Pago: guarda el pedido, valida la sesión y crea la preferencia de pago.
 async function checkoutMercadoPago(button) {
   var originalHtml = setCheckoutButtonLoading(button, 'Preparando pago...');

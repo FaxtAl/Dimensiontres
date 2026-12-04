@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <script src="translation-guard.js?v=20260921"></script>
-<title>DimensionTres | Hardware, Gaming y Servicio Técnico</title>
+<title>DimensionTres</title>
 <meta name="description" content="Hardware, gaming, consolas, accesorios y servicio técnico en DimensionTres.">
 <link rel="canonical" href="https://dimensiontres.com/">
 <link rel="icon" href="favicon.ico?v=d3-transparente-20261022" sizes="any">
@@ -27,16 +27,16 @@
 <link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
 
 
-  <link rel="stylesheet" href="shared.css?v=ps-20261102a">
-  <link rel="stylesheet" href="cookie-notice.css?v=ps-20261102a">
-  <link rel="stylesheet" href="index.css?v=ps-20261102a">
-  <link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
-<link rel="stylesheet" href="playstation.css?v=ps-20261102a">
-<script src="playstation.js?v=ps-20261102a" defer></script>
+  <link rel="stylesheet" href="shared.css?v=invid-20261202a">
+  <link rel="stylesheet" href="cookie-notice.css?v=invid-20261202a">
+  <link rel="stylesheet" href="index.css?v=ps-20261204i">
+  <link rel="stylesheet" href="tailwind.generated.css?v=invid-20261202a">
+<link rel="stylesheet" href="playstation.css?v=invid-20261202a">
+<script src="playstation.js?v=invid-20261202a" defer></script>
 </head>
 <body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary" data-mode="connect" style="scroll-padding-top:5rem; overflow-x:hidden;">
 <!-- Barra de navegación -->
-<nav class="fixed top-0 w-full z-50" style="background:#0e0e0e; border-bottom: 1px solid rgba(26,133,255,0.08);">
+<nav class="fixed top-0 w-full z-50" style="background:#f8f9fa; border-bottom: 1px solid rgba(0, 174, 239, 0.08);">
   <!-- Fila 1 (escritorio): logo, buscador y redes -->
   <div class="dt-nav-top">
     <a href="index.html" class="dt-nav-top-logo">DimensionTres</a>
@@ -161,7 +161,7 @@
 <!-- Menú lateral de celular -->
 <div id="drawer-backdrop" onclick="closeMenu()" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" style="transition: opacity 0.3s;"></div>
 
-<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
+<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(15, 23, 42, 0.1);">
 
   <div class="dt-drawer-shell">
 
@@ -204,10 +204,10 @@
 
 <main class="pt-28 md:pt-20">
 <!-- Portada -->
-<section id="inicio" class="relative w-full overflow-hidden flex items-center">
+<section id="inicio" class="relative w-full overflow-hidden flex items-center es-banner">
 <div class="absolute inset-0 z-0">
-<picture id="home-hero-picture"><source media="(max-width: 767px)" srcset="img/banners/tienda-juegos-celular.webp?v=boton-20261022"><img id="home-hero-image" alt="Grandes juegos, historias épicas. Todo en un solo lugar en DimensionTres" class="home-hero-rotating-image w-full h-full object-cover" data-alt="Carrusel de banners de DimensionTres." src="img/banners/tienda-juegos.webp?v=boton-20261022" srcset="img/banners/tienda-juegos-1000.webp?v=boton-20261022 1000w, img/banners/tienda-juegos.webp?v=boton-20261022 2000w" sizes="100vw" fetchpriority="high"></picture>
-<div class="absolute inset-0 pointer-events-none home-hero-tinte" style="background:rgba(10,100,200, 0.12);mix-blend-mode:color;"></div>
+<picture id="home-hero-picture"><source media="(max-width: 767px)" srcset="img/banners/tienda-juegos-celular-sin-boton.webp?v=comprar-20261204"><img id="home-hero-image" alt="Grandes juegos, historias épicas. Todo en un solo lugar en DimensionTres" class="home-hero-rotating-image w-full h-full object-cover" data-alt="Carrusel de banners de DimensionTres." src="img/banners/tienda-juegos-sin-boton.webp?v=comprar-20261204" srcset="img/banners/tienda-juegos-1000-sin-boton.webp?v=comprar-20261204 1000w, img/banners/tienda-juegos-sin-boton.webp?v=comprar-20261204 2000w" sizes="100vw" fetchpriority="high"></picture>
+<div class="absolute inset-0 pointer-events-none home-hero-tinte" style="background:rgba(0, 174, 239, 0.12);mix-blend-mode:color;"></div>
 <div class="absolute inset-0 home-hero-velo-lat"></div>
 <div class="absolute inset-0 home-hero-velo-abajo"></div>
 <div class="home-hero-carousel-dots" aria-hidden="true">
@@ -276,8 +276,8 @@
   min-height: 280px;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(77,163,255,0.12);
-  background: #121212;
+  border: 1px solid rgba(0, 174, 239, 0.12);
+  background: #ffffff;
   cursor: pointer;
 }
 .setup-promo-card img {
@@ -296,8 +296,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11,11,11,0.92) 0%, rgba(11,11,11,0.45) 55%, rgba(11,11,11,0.12) 100%),
-    linear-gradient(0deg, rgba(0,0,0,0.55), transparent 55%);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.12) 100%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.55), transparent 55%);
 }
 .setup-promo-content {
   position: absolute;
@@ -311,7 +311,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #4da3ff;
+  color: #00629c;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.72rem;
   font-weight: 900;
@@ -323,19 +323,19 @@
   content: '';
   width: 6px;
   height: 6px;
-  background: #1473e6;
-  box-shadow: 0 0 8px rgba(77,163,255,.7);
+  background: #008fd4;
+  box-shadow: 0 0 8px rgba(0, 174, 239, 0.7);
 }
 .setup-promo-title {
   font-family: 'Space Grotesk', sans-serif;
-  color: #fff;
+  color: #001c44;
   font-size: clamp(2rem, 4vw, 4.2rem);
   font-weight: 900;
   line-height: 0.9;
   text-transform: uppercase;
 }
 .setup-promo-text {
-  color: #adaaaa;
+  color: #5f6b7a;
   max-width: 31rem;
   margin-top: 0.9rem;
   font-size: 0.95rem;
@@ -345,7 +345,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #4da3ff;
+  color: #00629c;
   margin-top: 1.2rem;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.78rem;
@@ -360,8 +360,8 @@
 }
 /* Tarjeta de producto, igual a la del catálogo (catalogo.css). */
 .featured-card {
-  background: #131313;
-  border: 1px solid rgba(255,255,255,0.07);
+  background: #ffffff;
+  border: 1px solid rgba(0, 28, 68, 0.15);
   border-radius: 4px;
   overflow: hidden;
   cursor: pointer;
@@ -373,8 +373,8 @@
   container-type: inline-size;
 }
 .featured-card:hover {
-  border-color: rgba(77,163,255,0.35);
-  background: #161616;
+  border-color: rgba(0, 174, 239, 0.35);
+  background: #ffffff;
 }
 .feat-img-wrap {
   position: relative;
@@ -395,7 +395,7 @@
   transition: transform 0.45s;
 }
 .feat-icon {
-  color: #4da3ff;
+  color: #00629c;
   font-size: clamp(2.6rem, 5vw, 4rem);
   opacity: 0.7;
 }
@@ -421,13 +421,13 @@
   gap: 6px;
   padding: 0 0.55rem;
   border-radius: 2px;
-  background: rgba(14,14,14,0.85);
+  background: rgba(255, 255, 255, 0.85);
   font-family: 'Manrope', sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  color: #e7e5e4;
+  color: #3a3a3a;
 }
 .feat-availability::before {
   content: "";
@@ -435,10 +435,10 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #1473e6;
+  background: #008fd4;
 }
-.feat-availability.is-local::before { background: #4cd964; }
-.feat-availability.is-provider::before { background: #ffc600; }
+.feat-availability.is-local::before { background: rgba(30, 130, 62, 0.08); }
+.feat-availability.is-provider::before { background: rgba(138, 90, 0, 0.12); }
 /* Etiqueta de stock (el color lo define index.js). */
 .feat-stock {
   align-self: flex-start;
@@ -447,31 +447,31 @@
   min-height: 22px;
   margin-bottom: 2px;
   padding: 0 0.5rem;
-  border: 1px solid rgba(76,217,100,0.3);
+  border: 1px solid rgba(30, 130, 62, 0.08);
   border-radius: 2px;
-  background: rgba(76,217,100,0.09);
+  background: rgba(30, 130, 62, 0.08);
   font-family: 'Manrope', sans-serif;
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  color: #9ff0b3;
+  color: #1e823e;
 }
 .feat-stock.is-low {
-  border-color: rgba(255,198,0,0.38);
-  background: rgba(255,198,0,0.09);
-  color: #ffe38a;
+  border-color: rgba(138, 90, 0, 0.12);
+  background: rgba(138, 90, 0, 0.09);
+  color: #8a5a00;
 }
 .feat-stock.is-out {
-  border-color: rgba(170,170,170,0.26);
-  background: rgba(255,255,255,0.05);
-  color: #c7c7c7;
+  border-color: rgba(0, 28, 68, 0.22);
+  background: rgba(0, 28, 68, 0.13);
+  color: #5f6b7a;
 }
 .feat-note {
   margin: 2px 0 0;
   font-family: 'Manrope', sans-serif;
   font-size: 11px;
   line-height: 1.35;
-  color: #8f8c8c;
+  color: #5f6b7a;
 }
 .feat-tag {
   margin: 0;
@@ -479,7 +479,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  color: #adaaaa;
+  color: #5f6b7a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -496,7 +496,7 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
-  color: #fff;
+  color: #001c44;
 }
 .feat-foot {
   display: flex;
@@ -518,7 +518,7 @@
   font-size: 20px;
   font-weight: 800;
   line-height: 1.1;
-  color: #fff;
+  color: #001c44;
   white-space: nowrap;
 }
 /* Línea única de estado bajo el precio, con punto de color. */
@@ -530,7 +530,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  color: #adaaaa;
+  color: #5f6b7a;
 }
 .feat-state::before {
   content: "";
@@ -538,25 +538,25 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #1473e6;
+  background: #008fd4;
 }
-.feat-state.is-local::before { background: #4cd964; }
-.feat-state.is-provider::before { background: #ffc600; }
-.feat-state.is-low { color: #ffe38a; }
-.feat-state.is-low::before { background: #ffc600; }
-.feat-state.is-out { color: #8f8c8c; }
+.feat-state.is-local::before { background: rgba(30, 130, 62, 0.08); }
+.feat-state.is-provider::before { background: rgba(138, 90, 0, 0.12); }
+.feat-state.is-low { color: #8a5a00; }
+.feat-state.is-low::before { background: rgba(138, 90, 0, 0.12); }
+.feat-state.is-out { color: #5f6b7a; }
 .feat-state.is-out::before { background: #8f8c8c; }
 .feat-low {
   font-family: 'Manrope', sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: #ffe38a;
+  color: #8a5a00;
 }
 .feat-available {
   font-family: 'Manrope', sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: #9ff0b3;
+  color: #1e823e;
 }
 .feat-btn {
   flex: none;
@@ -566,8 +566,8 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  background: #1473e6;
-  color: #ffffff;
+  background: #008fd4;
+  color: #001c44;
   border: none;
   border-radius: 2px;
   cursor: pointer;
@@ -580,7 +580,7 @@
 .feat-btn span + span { display: none; }
 .feat-btn:hover { background: #ffffff; }
 .feat-btn:active { transform: scale(0.96); }
-.feat-btn:focus-visible { outline: 2px solid #4da3ff; outline-offset: 2px; }
+.feat-btn:focus-visible { outline: 2px solid #00aeef; outline-offset: 2px; }
 @container (max-width: 200px) {
   .feat-body { padding: 0.6rem 0.6rem 0.7rem; }
   .feat-name { font-size: 13px; }
@@ -673,7 +673,7 @@
 .setup-section-eyebrow {
   display: block;
   margin-bottom: .45rem;
-  color: #4da3ff;
+  color: #00629c;
   font: 800 .7rem/1 "Space Grotesk", sans-serif;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -688,7 +688,7 @@
   width: 50%;
   margin-bottom: 1rem;
   padding: 0.85rem 1.25rem;
-  background: linear-gradient(135deg,#1f86f0,#0060c0);
+  background: linear-gradient(135deg,#008fd4,#00629c);
   clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 100%, 0 100%);
 }
 .setup-cat-banner h3 {
@@ -698,7 +698,7 @@
   font-size: clamp(1.2rem, 2.2vw, 1.75rem);
   font-weight: 800;
   line-height: 1.1;
-  color: #04252a;
+  color: #008fd4;
 }
 
 .setup-group-toolbar {
@@ -712,14 +712,14 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1rem;
   font-weight: 700;
-  color: #4da3ff;
+  color: #00629c;
   text-decoration: none;
 }
-.setup-group-all:hover { color: #fff; }
+.setup-group-all:hover { color: #001c44; }
 .setup-group-rule {
   flex: 1;
   height: 1px;
-  background: rgba(77,163,255,0.28);
+  background: rgba(0, 174, 239, 0.28);
 }
 .setup-product-group-actions {
   flex: none;
@@ -737,9 +737,9 @@
 /* Columna lateral */
 .setup-group-promo {
   display: block;
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(0, 28, 68, 0.15);
   border-radius: 4px;
-  background: #0e0e0e;
+  background: #f8f9fa;
 }
 /* Fotos de Pexels (licencia libre) con velo oscuro inferior. */
 .setup-promo-procesadores,
@@ -750,9 +750,9 @@
   background-repeat: no-repeat;
   overflow: hidden;
 }
-.setup-promo-procesadores { background-image: linear-gradient(180deg, rgba(14,14,14,0.05) 45%, rgba(14,14,14,0.85) 100%), url('img/setup/procesadores.webp'); }
-.setup-promo-perifericos { background-image: linear-gradient(180deg, rgba(14,14,14,0.05) 45%, rgba(14,14,14,0.85) 100%), url('img/setup/perifericos.webp'); }
-.setup-promo-consolas { background-image: linear-gradient(180deg, rgba(14,14,14,0.05) 45%, rgba(14,14,14,0.85) 100%), url('img/setup/consolas.webp'); }
+.setup-promo-procesadores { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.85) 100%), url('img/setup/procesadores.webp'); }
+.setup-promo-perifericos { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.85) 100%), url('img/setup/perifericos.webp'); }
+.setup-promo-consolas { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.85) 100%), url('img/setup/consolas.webp'); }
 
 @media (max-width: 1023px) {
   .setup-group-row { grid-template-columns: 160px minmax(0, 1fr); }
@@ -778,18 +778,18 @@
   height: 38px;
   display: grid;
   place-items: center;
-  color: #adaaaa;
-  border: 1px solid rgba(77,163,255,.16);
+  color: #5f6b7a;
+  border: 1px solid rgba(0, 174, 239, 0.16);
   border-radius: 4px;
-  background: rgba(255,255,255,.035);
+  background: rgba(0, 28, 68, 0.115);
   cursor: pointer;
   transition: color .2s, border-color .2s, background .2s;
 }
 .setup-carousel-btn:hover,
 .setup-carousel-btn:focus-visible {
-  color: #4da3ff;
-  border-color: rgba(77,163,255,.5);
-  background: rgba(77,163,255,.08);
+  color: #00629c;
+  border-color: rgba(0, 174, 239, 0.5);
+  background: rgba(0, 174, 239, 0.08);
 }
 .setup-carousel-viewport { overflow: hidden; }
 .featured-products-grid {
@@ -1174,7 +1174,7 @@
 
 
 
-  <script src="shared.js?v=ps-20261102a"></script>
+  <script src="shared.js?v=invid-20261202a"></script>
   <script src="cookie-notice.js?v=ps-20261102a"></script>
   <script src="config.js?v=invid-1570-30-20261104"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1183,13 +1183,13 @@
   <script src="img/producto-imagenes-juegos-extra.js?v=map-juegos-ps4-hitman-20260812"></script>
   <script src="img/producto-imagenes-local.js?v=local-images-20260810c"></script>
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
-<script src="supabase-client.js?v=fotos-invid-20261105"></script>
+<script src="supabase-client.js?v=ps5-1450-20261118"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
 <script src="search-global.js?v=ps-20261102a"></script>
   <script src="nav.js?v=ps-20261102a"></script>
 <script src="menu-categorias.js?v=ps-20261102a"></script>
-  <script src="cart.js?v=ps-20261111a"></script>
-  <script src="index.js?v=ps-20261102a"></script>
+  <script src="cart.js?v=invid-20261202a"></script>
+  <script src="index.js?v=ps-20261204h"></script>
 
 </body>
 </html>

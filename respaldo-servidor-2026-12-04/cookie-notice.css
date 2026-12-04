@@ -1,0 +1,100 @@
+.dt-cookie-notice,
+.dt-cookie-notice * {
+  box-sizing: border-box;
+}
+
+.dt-cookie-settings { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+
+.dt-cookie-notice[hidden],
+.dt-map-placeholder[hidden],
+[data-dt-map-frame][hidden] {
+  display: none !important;
+}
+
+.dt-cookie-notice {
+  position: fixed;
+  z-index: 100000;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(840px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 22px;
+  border: 1px solid rgba(0, 174, 239, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.18);
+  color: #3a3a3a;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.dt-cookie-copy { flex: 1; min-width: 0; }
+.dt-cookie-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #00629c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dt-cookie-copy h2 { margin: 0 0 5px; color: #001c44; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.dt-cookie-copy p { margin: 0; color: #5f6b7a; font-size: 13px; line-height: 1.55; }
+.dt-cookie-copy a { color: #00629c; text-decoration: underline; text-underline-offset: 3px; }
+.dt-cookie-actions { display: flex; flex: none; gap: 9px; }
+.dt-cookie-actions button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 174, 239, 0.45);
+  border-radius: 3px;
+  background: transparent;
+  color: #3a3a3a;
+  font: 700 12px 'Manrope', Arial, sans-serif;
+  cursor: pointer;
+}
+.dt-cookie-actions .dt-cookie-accept { background: #008fd4; color: #ffffff; border-color: #00aeef; }
+.dt-cookie-actions button:hover { border-color: #fff; }
+.dt-cookie-actions button:focus-visible,
+.dt-cookie-copy a:focus-visible,
+.dt-map-placeholder button:focus-visible,
+.dt-map-placeholder a:focus-visible { outline: 2px solid #00aeef; outline-offset: 3px; }
+
+.dt-map-placeholder {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  background: #ffffff;
+  color: #001c44;
+  text-align: center;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+.dt-map-placeholder strong { font-size: 18px; }
+.dt-map-placeholder p { max-width: 390px; margin: 0; color: #5f6b7a; font-size: 13px; line-height: 1.5; }
+.dt-map-placeholder button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 3px;
+  background: #008fd4;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dt-map-placeholder a { color: #00629c; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .dt-cookie-notice { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; }
+  .dt-cookie-actions { width: 100%; }
+  .dt-cookie-actions button { flex: 1; }
+}
+
+@media (max-width: 380px) {
+  .dt-cookie-actions { flex-direction: column; }
+}

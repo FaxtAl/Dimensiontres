@@ -1,0 +1,135 @@
+/* navidad.css - Tema blanco (mismo blanco que Invid: página #f8f9fa, tarjetas #fff) con detalles en el azul de DimensionTres. Sin decoración.
+   Solo actúa si navidad.js puso la clase "nv-activa" en <html> (hasta el 6/1/2027).
+   El cambio general de colores está en navidad-colores.css (se carga antes); acá van los retoques.
+   Para quitarlo: sacar navidad-colores.css, navidad.css y navidad.js de los HTML. */
+
+:root {
+  --nv-azul: #0070d1;        /* azul de DimensionTres */
+  --nv-azul-hondo: #005bb0;  /* al pasar el mouse */
+  --nv-azul-logo: #1a85ff;   /* el del logo */
+  --nv-fondo: #f8f9fa;
+  --nv-borde: #f0f0f0;
+}
+
+/* ---------- Fondo liso como Invid ---------- */
+html.nv-activa,
+html.nv-activa.dark { background-color: var(--nv-fondo) !important; color-scheme: light; }
+.nv-activa .ps-fondo { background: var(--nv-fondo) !important; }
+.nv-activa .ps-ondas,
+.nv-activa .ps-simbolo,
+.nv-activa .dt-halo { display: none !important; }
+.nv-activa body { background-image: none !important; }
+.nv-activa ::-webkit-scrollbar-thumb { background-color: #ced4da !important; }
+
+/* ---------- Botones principales: azules con letra blanca ---------- */
+.nv-activa button.bg-gradient-to-br,
+.nv-activa a.bg-gradient-to-br,
+.nv-activa .feat-btn,
+.nv-activa .home-ver-catalogo {
+  background: var(--nv-azul) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(0, 112, 209, .22) !important;
+}
+.nv-activa button.bg-gradient-to-br:hover,
+.nv-activa a.bg-gradient-to-br:hover,
+.nv-activa .feat-btn:hover,
+.nv-activa .home-ver-catalogo:hover { background: var(--nv-azul-hondo) !important; }
+.nv-activa button.bg-gradient-to-br .material-symbols-outlined,
+.nv-activa a.bg-gradient-to-br .material-symbols-outlined { color: #fff !important; }
+
+/* ---------- Desplegable de "Productos": azul sólido con letras blancas ---------- */
+html.nv-activa .dt-mega-panel {
+  background: var(--nv-azul) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--nv-azul-hondo) !important;
+  box-shadow: 0 18px 40px rgba(16, 24, 40, .22) !important;
+}
+html.nv-activa .dt-mega-cats { border-right-color: rgba(255, 255, 255, .2) !important; }
+html.nv-activa .dt-mega-cat,
+html.nv-activa .dt-mega-cat .material-symbols-outlined,
+html.nv-activa .dt-mega-sub { color: #fff !important; background: transparent !important; }
+html.nv-activa .dt-mega-cat:hover,
+html.nv-activa .dt-mega-sub:hover { background: rgba(255, 255, 255, .12) !important; }
+html.nv-activa .dt-mega-cat.is-active { background: var(--nv-azul-hondo) !important; font-weight: 700; }
+html.nv-activa .dt-mega-sub-todo { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+html.nv-activa .dt-mega-panel ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, .35) !important; }
+
+/* ---------- Letra blanca sobre fondo azul (navidad.js marca esos elementos) ---------- */
+html.nv-activa .nv-sobre-acento { color: #fff !important; }
+
+/* ---------- Logo con su azul de siempre ---------- */
+.nv-activa .dt-nav-logo,
+.nv-activa .dt-nav-top-logo { color: var(--nv-azul-logo) !important; }
+
+/* ---------- Cartel "Abierto ahora" (el color lo pone index.js en línea) ---------- */
+.nv-activa #store-status[data-state="open"] {
+  color: #1f7a45 !important;
+  border-color: #1f7a45 !important;
+  background: rgba(31, 122, 69, .06) !important;
+}
+.nv-activa #store-status[data-state="open"] > span { color: #1f7a45 !important; }
+
+/* ---------- Menú lateral del celular: blanco sólido ---------- */
+.nv-activa #mobile-drawer { background: #fff !important; }
+/* Cerrado, su sombra asomaba como una franja gris en el borde izquierdo */
+.nv-activa #mobile-drawer[data-open="false"] { box-shadow: none !important; }
+.nv-activa #mobile-drawer[data-open="true"] { box-shadow: 4px 0 24px rgba(16, 24, 40, .12) !important; }
+/* Lo mismo con el panel de filtros del catálogo en celular */
+@media (max-width: 767px) {
+  .nv-activa .catalog-sidebar:not(.is-open) { box-shadow: none !important; }
+  .nv-activa .catalog-sidebar.is-open { box-shadow: 4px 0 24px rgba(16, 24, 40, .12) !important; }
+}
+
+/* ---------- Cuenta: campos y pestañas claros (venían con velo negro) ---------- */
+.nv-activa .input-field {
+  background: #fff !important;
+  border-color: #dee2e6 !important;
+}
+.nv-activa .input-field:focus { border-color: var(--nv-azul) !important; }
+.nv-activa .auth-tabs { background: var(--nv-fondo) !important; }
+.nv-activa .split-container { background: var(--nv-fondo) !important; }
+.nv-activa .form-wrapper {
+  background: #fff !important;
+  border-color: var(--nv-borde) !important;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, .06) !important;
+}
+
+/* ---------- Tarjetas como Invid ----------
+   Tarjeta blanca con borde #f0f0f0 y esquinas de 15px sobre la página #f8f9fa,
+   y adentro la foto en una caja gris #f4f4f4 con margen: eso es lo que la separa del fondo. */
+.nv-activa .product-card,
+.nv-activa .featured-card,
+.nv-activa .home-category-card {
+  background: #fff !important;
+  border: 1px solid var(--nv-borde) !important;
+  border-radius: 15px !important;
+  box-shadow: none !important;
+  transition: background-color .2s, border-color .2s !important;
+}
+.nv-activa .product-card:hover,
+.nv-activa .featured-card:hover,
+.nv-activa .home-category-card:hover {
+  background: #fafafa !important;
+  border-color: var(--nv-azul) !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.nv-activa .product-card-media,
+.nv-activa .featured-card .feat-img-wrap {
+  background: #f4f4f4 !important;
+  border-radius: 8px !important;
+  margin: 12px 12px 0 !important;
+  overflow: hidden;
+}
+.nv-activa .featured-card .feat-card-img { background: transparent !important; }
+/* El fondo blanco de las fotos toma el gris de la caja (sin recuadro blanco) */
+.nv-activa .product-card-media img,
+.nv-activa .featured-card .feat-card-img { mix-blend-mode: multiply; }
+.nv-activa .featured-card .feat-img-wrap::after { display: none !important; }
+/* Ícono que aparece cuando un producto no tiene foto: gris visible sobre la caja gris */
+.nv-activa .product-card-media .material-symbols-outlined { color: #868e96 !important; }
+.nv-activa .product-card-title,
+.nv-activa .featured-card h3,
+.nv-activa .featured-card h4 { color: #3a3a3a !important; font-weight: 500 !important; }

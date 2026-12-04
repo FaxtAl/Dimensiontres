@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="dark" lang="es" style="background:#0e0e0e;scroll-behavior:smooth;">
+<html class="dark" lang="es" style="background:#f8f9fa;scroll-behavior:smooth;">
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -51,17 +51,17 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="material-symbols-local.css?v=letras-locales-20260929">
-<link rel="stylesheet" href="shared.css?v=ps-20261102a">
-<link rel="stylesheet" href="cookie-notice.css?v=ps-20261102a">
-<link rel="stylesheet" href="catalogo.css?v=ps-20261102a">
-<link rel="stylesheet" href="tailwind.generated.css?v=ps-20261102a">
-<link rel="stylesheet" href="playstation.css?v=ps-20261102a">
-<script src="playstation.js?v=ps-20261102a" defer></script>
+<link rel="stylesheet" href="shared.css?v=invid-20261202a">
+<link rel="stylesheet" href="cookie-notice.css?v=invid-20261202a">
+<link rel="stylesheet" href="catalogo.css?v=ps-20261204f">
+<link rel="stylesheet" href="tailwind.generated.css?v=invid-20261202a">
+<link rel="stylesheet" href="playstation.css?v=invid-20261202a">
+<script src="playstation.js?v=invid-20261202a" defer></script>
 </head>
-<body style="background:#0e0e0e" class="bg-background text-on-surface font-body">
+<body style="background:#f8f9fa" class="bg-background text-on-surface font-body">
 
 <!-- Nav -->
-<nav class="fixed top-0 w-full z-50 " style="background:#0e0e0e; border-bottom: 1px solid rgba(26,133,255,0.08);">
+<nav class="fixed top-0 w-full z-50 " style="background:#f8f9fa; border-bottom: 1px solid rgba(0, 174, 239, 0.08);">
   <!-- Fila 1 (escritorio): logo, buscador y redes -->
   <div class="dt-nav-top">
     <a href="index.html" class="dt-nav-top-logo">DimensionTres</a>
@@ -149,7 +149,7 @@
 <!-- Menú lateral de celular -->
 <div id="drawer-backdrop" onclick="closeMenu()" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" style="transition: opacity 0.3s;"></div>
 
-<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(0,0,0,0.5);">
+<div id="mobile-drawer" data-open="false" class="fixed top-0 left-0 z-[70] h-full w-[85%] max-w-[320px] bg-[#0e0e0e] border-r border-[rgba(26,133,255,0.08)] transition-transform duration-300 ease-out md:hidden" style="transform: translateX(-100%); box-shadow: 4px 0 30px rgba(15, 23, 42, 0.1);">
 
   <div class="dt-drawer-shell">
 
@@ -191,12 +191,12 @@
 <main class="pt-16 md:pt-20 min-h-screen">
 
   <!-- Encabezado de la página -->
-  <section class="relative overflow-hidden" style="background: linear-gradient(180deg, #0a0a0a 0%, #0e0e0e 100%); border-bottom: 1px solid rgba(72,72,71,0.15);">
+  <section class="relative overflow-hidden" style="background: linear-gradient(180deg, #f8f9fa 0%, #f8f9fa 100%); border-bottom: 1px solid rgba(0, 28, 68, 0.22);">
     <div style="position:absolute; top:-80px; left:-80px; width:400px; height:400px;
-      background: radial-gradient(circle, rgba(26,133,255,0.06) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(0, 174, 239, 0.06) 0%, transparent 70%);
       pointer-events:none;"></div>
     <div style="position:absolute; bottom:-60px; right:5%; width:300px; height:300px;
-      background: radial-gradient(circle, rgba(77,163,255,0.04) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(0, 174, 239, 0.04) 0%, transparent 70%);
       pointer-events:none;"></div>
 
     <div id="dt-cabecera" class="dt-cabecera container mx-auto px-5 md:px-8 py-4 md:py-4 max-w-[1920px]">
@@ -216,7 +216,7 @@
       <div class="dt-cabecera-texto flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div class="flex items-center gap-3 mb-2">
-            <div style="width:3px; height:26px; background:linear-gradient(180deg,#4da3ff,#0a64c8); border-radius:2px;"></div>
+            <div style="width:3px; height:26px; background:linear-gradient(180deg,#008fd4,#00629c); border-radius:2px;"></div>
             <div>
               
               <div id="level-label"></div>
@@ -231,7 +231,7 @@
         </div>
         <div class="dt-contador-viejo flex items-center gap-3">
           <div class="px-4 py-2 font-headline text-xs uppercase tracking-widest"
-            style="background:rgba(77,163,255,0.06); border:1px solid rgba(77,163,255,0.15); border-radius:6px; color:#4da3ff;">
+            style="background:rgba(0, 174, 239, 0.06); border:1px solid rgba(0, 174, 239, 0.15); border-radius:6px; color:#00629c;">
             <span id="visible-count">7</span> <span id="count-label">categorías</span>
           </div>
         </div>
@@ -508,7 +508,7 @@
 
 <footer></footer>
 
-<script src="shared.js?v=ps-20261102a"></script>
+<script src="shared.js?v=invid-20261202a"></script>
 <script src="cookie-notice.js?v=ps-20261102a"></script>
 <script src="nav.js?v=ps-20261102a"></script>
 <script src="menu-categorias.js?v=ps-20261102a"></script>
@@ -519,9 +519,9 @@
 <script src="img/producto-imagenes-juegos-extra.js?v=map-juegos-ps4-hitman-20260812"></script>
 <script src="img/producto-imagenes-local.js?v=local-images-20260810c"></script>
 <script src="img/invid-imagenes-local.js?v=invid-fotos-20260929"></script>
-<script src="supabase-client.js?v=fotos-invid-20261105"></script>
+<script src="supabase-client.js?v=ps5-1450-20261118"></script>
 <script src="search-ranking.js?v=buscador-20261001"></script>
-<script src="cart.js?v=ps-20261111a"></script>
+<script src="cart.js?v=invid-20261202a"></script>
 
 <script>
 /* Árbol de categorías y subcategorías */
@@ -796,7 +796,7 @@ function setRootPriceSortVisible(visible) {
 }
 
 var EXAMPLE_PRODUCTS = [
-  { name: 'PS5 Slim Digital', slug: 'ps5-slim-digital', price: 1300000, rootCategory: 'consolas', section: 'consolas', category: 'playstation', icon: 'sports_esports', subtitle: 'PlayStation 5', sourceLabel: 'Consolas', image: '', stock: 1 },
+  { name: 'PS5 Slim Digital', slug: 'ps5-slim-digital', price: 1450000, rootCategory: 'consolas', section: 'consolas', category: 'playstation', icon: 'sports_esports', subtitle: 'PlayStation 5', sourceLabel: 'Consolas', image: '', stock: 1 },
   { name: 'PS4 Pro 1TB', slug: 'ps4-pro-1tb', price: 210000, rootCategory: 'consolas', section: 'consolas', category: 'playstation', icon: 'sports_esports', subtitle: 'PlayStation 4', sourceLabel: 'Consolas', image: '', stock: 2 },
   { name: 'Xbox Series X', slug: 'xbox-series-x', price: 720000, rootCategory: 'consolas', section: 'consolas', category: 'xbox', icon: 'sports_esports', subtitle: 'Xbox Series', sourceLabel: 'Consolas', image: '', stock: 1 },
   { name: 'Nintendo Switch OLED', slug: 'nintendo-switch-oled', price: 420000, rootCategory: 'consolas', section: 'consolas', category: 'nintendo', icon: 'videogame_asset', subtitle: 'Nintendo', sourceLabel: 'Consolas', image: '', stock: 1 },
@@ -5194,7 +5194,7 @@ function buildCard(item, delay) {
   // Imagen o placeholder
   var imgArea = document.createElement('div');
   imgArea.className = 'aspect-square overflow-hidden relative';
-  imgArea.style.background = '#0d0d0d';
+  imgArea.style.background = '#f8f9fa';
 
   if (displayImage) {
     var img = document.createElement('img');
